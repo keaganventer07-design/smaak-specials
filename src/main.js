@@ -2,7 +2,7 @@ import '@fontsource-variable/inter';
 import './styles.css';
 import { sastNow, sastFromMs, DAY_NAMES, daysBetween, fmtDate, fmtMin, addDays, dayOf } from './lib/time.js';
 import { enrich, applyFilters, sortResults, CATEGORIES, upcomingDays, plan, haversineKm } from './lib/query.js';
-import { renderRow, renderDetail, renderVenue, esc, statusChip, money } from './ui/render.js';
+import { renderRow, renderDetail, renderVenue, esc, statusChip, money, shareData, siteOrigin } from './ui/render.js';
 import { weekPool, compose, renderBlocks, fits } from './ui/issue.js';
 import { ui } from './ui/icons.js';
 import { STATUS } from './lib/value.js';
@@ -100,6 +100,12 @@ function currentView() {
 }
 
 function wireChrome() {
+  $('#top').insertAdjacentHTML('beforeend', `<button type="button" class="top-share" data-share-page aria-label="Share this page">${ui.share}<span>Share</span></button>`);
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-share-page]')) return;
+    e.preventDefault();
+    shareLink(pageShareData());
+  });
   scrim.addEventListener('click', () => (sheet.querySelector('.detail') ? closeDetail() : closeFilters()));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || sheet.hidden) return;
@@ -320,7 +326,10 @@ function masthead() {
   return `
   <header class="mast">
     <p class="mast-line kicker"><span>No. ${isoWeek(now.date)}</span><span>This week · ${range}</span></p>
-    <h1 class="mast-title">Smaak<span class="brand-dot">.</span></h1>
+    <div class="mast-row">
+      <h1 class="mast-title">Smaak<span class="brand-dot">.</span></h1>
+      <button type="button" class="mast-share" data-share-page aria-label="Share Smaak">${ui.share}<span>Share</span></button>
+    </div>
     <p class="mast-dek">The week’s food and drink specials in Cape Town and Stellenbosch, checked daily and ranked by value.</p>
     <p class="mast-foot kicker"><span>${esc(fmtDate(now.date, { weekday: 'long', day: 'numeric', month: 'long' }))}</span><a href="#/updates">Updated ${esc(updatedText())}</a></p>
     ${hols.length ? `<p class="mast-note">${hols.map((d) => `<b>${d === now.date ? 'Today' : `${DAY_NAMES[dayOf(d)]} ${fmtDate(d, { day: 'numeric', month: 'long' })}`}</b> is ${esc(DB.publicHolidays[d])}`).join('. ')}. Specials that don’t run on public holidays are left out on ${hols.length > 1 ? 'those days' : 'that day'}.</p>` : ''}
@@ -631,6 +640,7 @@ function openSpecial(id) {
   showSheet();
   document.title = `${sp.title} – ${sp.venueObj.name} | Smaak`;
   sheet.querySelector('[data-close]').addEventListener('click', closeDetail);
+  sheet.querySelector('[data-share-special]')?.addEventListener('click', () => shareLink(shareData(sp)));
   sheet.querySelector('[data-ics]')?.addEventListener('click', () => downloadIcs(sp));
   wireCards(sheet);
   sheet.querySelector('.sheet-body').scrollTop = 0;
@@ -868,6 +878,35 @@ function renderVenuePage(id) {
   app.innerHTML = renderVenue(v, list, { saved, now, holidays: DB.publicHolidays });
   wireCards(app);
   drawMap(list, 'venuemap', { zoom: 15, centre: v.geo, single: true });
+}
+
+// ── Sharing ───────────────────────────────────────────────────────
+// What the Share button in the header and masthead sends: a venue page, or the site itself.
+function pageShareData() {
+  const [view, id] = location.hash.replace(/^#\/?/, '').split('/');
+  const v = view === 'v' && DB.venueById[id];
+  if (v) return { title: `${v.name} on Smaak`, text: `Food and drink specials at ${v.name}.`, url: `${siteOrigin()}/#/v/${v.id}` };
+  return { title: 'Smaak', text: 'This week’s food and drink specials in Cape Town and Stellenbosch, checked daily and ranked by value.', url: `${siteOrigin()}/` };
+}
+
+// Opens the phone's share sheet. Where there isn't one, copies the link instead.
+async function shareLink(data) {
+  if (navigator.share) {
+    try { await navigator.share(data); return; } catch (e) { if (e?.name === 'AbortError') return; }
+  }
+  toast((await copyText(data.url)) ? 'Link copied' : data.url);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back below */ }
+  const ta = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove();
+  return ok;
 }
 
 // ── Utilities ─────────────────────────────────────────────────────

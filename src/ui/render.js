@@ -95,21 +95,29 @@ const SITE = 'https://smaak-specials.keagan-venter07.workers.dev';
 export function siteOrigin() {
   return typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) ? location.origin : SITE;
 }
-export function waText(sp) {
+// The facts a shared special carries: price, place, and when it runs.
+function shareLines(sp) {
   const v = sp.venueObj;
   const ps = sp.priceShow;
   const time = sp.from || sp.to ? timeLabel(sp) : 'all day';
   const lines = [
-    `*${cleanTitle(sp.title)}*`,
     `${ps.main}${ps.sub ? ` – ${ps.sub}` : ''}`,
     `${v.name}${v.branch ? ` (${v.branch})` : ''}, ${areaText(sp)}`,
     `${daysLabel(sp)}, ${time}${sp.until ? `, until ${fmtDate(sp.until)}` : ''}`,
   ];
   if (sp.fresh.status === 'check') lines.push('Not confirmed recently. Check with the venue before you go.');
-  lines.push(`${siteOrigin()}/#/s/${sp.id}`);
-  return lines.join('\n');
+  return lines;
+}
+export const specialUrl = (sp) => `${siteOrigin()}/#/s/${sp.id}`;
+export function waText(sp) {
+  return [`*${cleanTitle(sp.title)}*`, ...shareLines(sp), specialUrl(sp)].join('\n');
 }
 export const waHref = (sp) => `https://wa.me/?text=${encodeURIComponent(waText(sp))}`;
+// For the phone's own share sheet, which adds the link itself.
+export function shareData(sp) {
+  const title = cleanTitle(sp.title);
+  return { title, text: [title, ...shareLines(sp)].join('\n'), url: specialUrl(sp) };
+}
 
 function actsHTML(sp, saved) {
   return `<div class="acts">
@@ -275,7 +283,10 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
   <div class="sheet-inner detail" tabindex="-1">
     <div class="d-top">
       <p class="d-run">${esc(v.name)}${v.branch ? `\u00A0· ${esc(v.branch)}` : ''}</p>
-      <button type="button" class="icon d-close" data-close aria-label="Close">${ui.close}</button>
+      <div class="d-top-acts">
+        <button type="button" class="icon d-share" data-share-special aria-label="Share this special">${ui.share}</button>
+        <button type="button" class="icon d-close" data-close aria-label="Close">${ui.close}</button>
+      </div>
     </div>
     <div class="sheet-body">
       ${(() => { const ph = photoOf(sp); return ph ? `<figure class="ph d-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || `At ${v.name}`)}" width="1200" height="900" decoding="async"><figcaption>Photo: ${ph.sourceUrl ? `<a href="${esc(ph.sourceUrl)}" target="_blank" rel="noopener">${esc(ph.credit || v.name)}</a>` : esc(ph.credit || v.name)}</figcaption></figure>` : ''; })()}
