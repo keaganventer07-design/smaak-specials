@@ -5,7 +5,7 @@
 - **Expiry is automatic.** A special with an `until` date disappears from listings the day after, in the browser, even if nobody rebuilds the site. The next build moves it to the archive.
 - **Labels age automatically.** “Verified” turns into “Recently listed” after 30 days and “Check before you go” after 60 days unless re-checked. Old information can't masquerade as fresh.
 - **Public holidays** are in `data/areas.js` (through 2027). Add 2028 dates before the end of 2027.
-- **Bad data can't ship.** Netlify runs `npm test` before building. Any validation error (unknown venue, malformed time, missing source, coordinates outside the region, duplicate) fails the deploy and the previous version stays live.
+- **Bad data can't ship.** Cloudflare runs `npm run build`, which validates the data before building. Any validation error (unknown venue, malformed time, missing source, coordinates outside the region, duplicate) fails the deploy and the previous version stays live.
 - **History is kept.** Every data change is a git commit; `data/changelog.json` records what changed in plain English; old ids are never reused.
 
 ## The scheduled research run
@@ -15,10 +15,10 @@ A Claude Code routine runs **daily at 05:00 SAST** against this repository:
 1. **Every day:** research one slice of the map (rotating through the 21 neighbourhoods so each gets visited at least every ~10 days), plus re-check the 15 specials with the oldest `checked` dates, starting with venues' own websites/menus/Instagram/booking pages.
 2. Edit `data/*.js`: add new specials, update prices/times, set `until` on ended deals, update `checked` dates on sources that still show the deal, add `note` where sources conflict. Never invent fields.
 3. Run `npm test`. If it fails, fix the data or drop the change. Never weaken validation to get green.
-4. Run `npm run release-notes` and commit to the **`data-refresh`** branch, keeping one pull request open against `main`. Netlify builds a Deploy Preview for it.
-5. **On Mondays:** if the pull request's checks pass, squash-merge it into `main`. Netlify then publishes the week's changes. If checks fail, leave it open and say why in the PR.
+4. Run `npm run release-notes` and commit to the **`data-refresh`** branch, keeping one pull request open against `main`. Cloudflare builds a preview for it.
+5. **Every day:** if the pull request's checks pass, squash-merge it into `main`. Cloudflare then publishes the changes. If checks fail, leave it open and say why in the PR.
 
-So research happens daily and validated releases go live weekly, as briefed. Interrupted runs lose nothing: work sits on the branch until the next run picks it up, and `main` only changes through a passing merge.
+So research happens daily and validated changes go live the same day. Interrupted runs lose nothing: work sits on the branch until the next run picks it up, and `main` only changes through a passing merge.
 
 ### Running it by hand
 

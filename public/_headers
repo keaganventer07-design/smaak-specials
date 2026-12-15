@@ -1,4 +1,4 @@
-# Same headers as netlify.toml, for hosts that read a _headers file (Cloudflare Pages, Netlify).
+# Same headers as netlify.toml, for hosts that read a _headers file (Cloudflare, Netlify).
 
 /data.json
   Cache-Control: public, max-age=300, must-revalidate

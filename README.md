@@ -51,8 +51,10 @@ data/README.md         field guide for adding or editing a special
 
 ## Deploy
 
-Netlify builds on every push to `main` (`netlify.toml`): it installs, runs the tests, then builds. **If validation or tests fail, the deploy fails and the previous version stays live.**
+The site is hosted on Cloudflare (a Worker serving static assets) at https://smaak-specials.keagan-venter07.workers.dev. Cloudflare Workers Builds builds every push to `main` with `npm run build`, which validates the data first. **If validation fails, the build fails and the previous version stays live.** Other branches get preview builds. Cache and security headers are in `public/_headers`.
+
+The old address, https://smaak-specials.netlify.app, forwards every link to the new one (`netlify.toml`). Netlify skips builds unless `netlify.toml` changes, because each Netlify production deploy uses credits from a capped free plan.
 
 ## Credits
 
-Map data © OpenStreetMap contributors, map tiles © CARTO. Fonts: Bricolage Grotesque, Inter, JetBrains Mono (SIL OFL).
+Map data and tiles © OpenStreetMap contributors. Fonts: Fraunces and Inter (SIL OFL). Venue photos come from each venue’s own website or booking page and are credited on each special.

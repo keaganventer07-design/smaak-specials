@@ -91,7 +91,7 @@ function flagsHTML(sp, now, max = 2, extra = '') {
 }
 
 // ── WhatsApp sharing ───────────────────────────────────────────
-const SITE = 'https://smaak-specials.netlify.app';
+const SITE = 'https://smaak-specials.keagan-venter07.workers.dev';
 export function siteOrigin() {
   return typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) ? location.origin : SITE;
 }

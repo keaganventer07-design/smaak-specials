@@ -1,6 +1,9 @@
 [build]
   command = "npm ci && npm test && npm run build"
   publish = "dist"
+  # The site now lives on Cloudflare (Workers static assets). Netlify only forwards old links there, so
+  # skip Netlify builds unless this file changes (each Netlify production deploy uses credits).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml"
 
 [build.environment]
   NODE_VERSION = "22"
@@ -22,3 +25,10 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(self), camera=(), microphone=()"
+
+# Forward every old link, including shared #/s/... links, to the new address.
+[[redirects]]
+  from = "/*"
+  to = "https://smaak-specials.keagan-venter07.workers.dev/:splat"
+  status = 301
+  force = true
