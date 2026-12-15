@@ -28,7 +28,7 @@ const catWord = (sp) => (CAT_WORD.find(([t]) => sp.tags.includes(t)) || [null, s
 /** A photo when the venue has one. In a section where other cards have photos, a type block keeps the rhythm. */
 function visual(sp, ctx = {}, cls = '') {
   const ph = photoOf(sp);
-  if (ph) return `<figure class="ph${cls ? ` ${cls}` : ''}"><img src="${esc(ph.src)}" alt="${esc(ph.alt || `At ${sp.venueObj.name}`)}" width="1200" height="900" loading="${ctx.eager ? 'eager' : 'lazy'}" decoding="async"></figure>`;
+  if (ph) return `<figure class="ph${cls ? ` ${cls}` : ''}"><span class="ph-word" aria-hidden="true">${esc(catWord(sp))}.</span><img src="${esc(ph.src)}" alt="${esc(ph.alt || `At ${sp.venueObj.name}`)}" width="1200" height="900" loading="${ctx.eager ? 'eager' : 'lazy'}" decoding="async"></figure>`;
   if (ctx.visual) return `<div class="ph ph-type${cls ? ` ${cls}` : ''}" aria-hidden="true"><span>${esc(catWord(sp))}.</span></div>`;
   return '';
 }
