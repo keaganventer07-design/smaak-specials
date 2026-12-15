@@ -42,7 +42,7 @@ export function cleanTitle(t) {
 }
 
 export function whenText(sp) {
-  return `${daysLabel(sp)}${sp.from || sp.to ? ` · ${timeLabel(sp)}` : ''}`;
+  return `${daysLabel(sp)}${sp.from || sp.to ? `\u00A0· ${timeLabel(sp)}` : ''}`;
 }
 
 function liveHTML(live) {
@@ -52,13 +52,13 @@ function liveHTML(live) {
   return esc(live.label);
 }
 
-/** "SEA POINT · ON NOW · UNTIL 21:00" style label line. */
+/** "SEA POINT · ON NOW · UNTIL 21:00" style label line. Separators use a no-break space so a dot never starts a line. */
 export function kickerHTML(sp, { live, wide, day, today } = {}) {
   const place = esc(placeOf(sp, wide));
   // Outside today's section, only "on now" is worth saying; otherwise give the days.
-  if (live && (today || live.state === 'now' || live.state === 'ending')) return `${place} · ${liveHTML(live)}`;
-  if (day) return `${place} · ${esc(day)}${sp.from || sp.to ? ` · ${esc(timeLabel(sp))}` : ''}`;
-  return `${place} · ${esc(whenText(sp))}`;
+  if (live && (today || live.state === 'now' || live.state === 'ending')) return `${place}\u00A0· ${liveHTML(live)}`;
+  if (day) return `${place}\u00A0· ${esc(day)}${sp.from || sp.to ? `\u00A0· ${esc(timeLabel(sp))}` : ''}`;
+  return `${place}\u00A0· ${esc(whenText(sp))}`;
 }
 
 export function priceHTML(main) {
@@ -127,9 +127,9 @@ export function leadCard({ sp, live }, ctx) {
   return `<article class="lead card grain on-ink${ph ? ' has-ph' : ''}" ${cardAttrs(sp)}>
     ${ph ? visual(sp, { eager: true }, 'lead-ph') : ''}
     <div class="lead-copy">
-      <p class="kicker">${esc(ctx.label)} · ${esc(placeOf(sp, ctx.wide))}</p>
+      <p class="kicker">${esc(ctx.label)}\u00A0· ${esc(placeOf(sp, ctx.wide))}</p>
       ${titleLink(sp, 'h2', 'lead-title')}
-      <p class="lead-when">${live ? liveHTML(live) : esc(ctx.day ? `${ctx.day}${sp.from || sp.to ? ` · ${timeLabel(sp)}` : ''}` : whenText(sp))}</p>
+      <p class="lead-when">${live ? liveHTML(live) : esc(ctx.day ? `${ctx.day}${sp.from || sp.to ? `\u00A0· ${timeLabel(sp)}` : ''}` : whenText(sp))}</p>
     </div>
     <div class="lead-pricebox">${priceBlock(sp, 'lead-price')}</div>
     <div class="lead-more">
@@ -171,7 +171,7 @@ export function featureCard({ sp, live }, ctx) {
 
 export function quoteCard({ sp }, ctx) {
   return `<article class="quote card grain" ${cardAttrs(sp)}>
-    <p class="kicker">${esc(ctx.label)} · ${esc(placeOf(sp, ctx.wide))} · ${esc(whenText(sp))}</p>
+    <p class="kicker">${esc(ctx.label)}\u00A0· ${esc(placeOf(sp, ctx.wide))}\u00A0· ${esc(whenText(sp))}</p>
     <p class="price quote-deal"${lenAttr(sp.priceShow.main)}>${priceHTML(sp.priceShow.main)}</p>
     <div class="quote-body">
       ${sp.priceShow.sub ? `<p class="sub">${esc(sp.priceShow.sub)}</p>` : ''}
@@ -189,13 +189,13 @@ export function listItem({ sp, live, distance }, ctx, i) {
     ? `<p class="li-n">${sp.from ? esc(fmtTime(sp.from)) : 'All day'}${sp.to ? `<small>to ${esc(fmtTime(sp.to))}</small>` : sp.from ? '<small>onwards</small>' : ''}</p>`
     : `<p class="li-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>`;
   const onNow = live && (live.state === 'now' || live.state === 'ending');
-  const kick = t ? `${esc(placeOf(sp, ctx.wide))} · ${onNow ? liveHTML(live) : esc(daysLabel(sp))}` : kickerHTML(sp, { live, wide: ctx.wide });
+  const kick = t ? `${esc(placeOf(sp, ctx.wide))}\u00A0· ${onNow ? liveHTML(live) : esc(daysLabel(sp))}` : kickerHTML(sp, { live, wide: ctx.wide });
   return `<li class="li card" ${cardAttrs(sp)}>
     ${n}
     <div class="li-main">
       <p class="kicker">${kick}</p>
       ${titleLink(sp)}
-      <p class="c-venue">${esc(venueName(sp))}${distance != null ? ` · ${distance < 1 ? `${Math.round(distance * 1000)} m` : `${distance.toFixed(1)} km`}` : ''}</p>
+      <p class="c-venue">${esc(venueName(sp))}${distance != null ? `\u00A0· ${distance < 1 ? `${Math.round(distance * 1000)} m` : `${distance.toFixed(1)} km`}` : ''}</p>
       ${actsHTML(sp, ctx.saved)}
     </div>
     <div class="li-side">${priceBlock(sp)}</div>
@@ -209,13 +209,13 @@ export function renderRow({ sp, live, distance }, { saved, now, plan, people, sh
   if (showRegion && !wide) kick.push(v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town');
   if (distance != null) kick.push(distance < 1 ? `${Math.round(distance * 1000)} m away` : `${distance.toFixed(1)} km away`);
   const price = plan
-    ? `<p class="price"><span class="cur">R</span>${esc(money(plan.total).slice(1))}</p><p class="sub">${plan.units > 1 ? `${plan.units} × ${esc(money(sp.price))}` : sp.serves > 1 ? `1 × ${esc(sp.priceShow.main)}` : 'in total'}${people ? ` · ${esc(money(plan.perHead))} each` : ''}</p>`
+    ? `<p class="price"><span class="cur">R</span>${esc(money(plan.total).slice(1))}</p><p class="sub">${plan.units > 1 ? `${plan.units} × ${esc(money(sp.price))}` : sp.serves > 1 ? `1 × ${esc(sp.priceShow.main)}` : 'in total'}${people ? `\u00A0· ${esc(money(plan.perHead))} each` : ''}</p>`
     : priceBlock(sp);
   return `
   <li class="row card${photoOf(sp) ? ' has-ph' : ''}" ${cardAttrs(sp)}>
     ${photoOf(sp) ? visual(sp, {}, 'row-ph') : ''}
     <div class="row-main">
-      <p class="kicker">${kick.join(' · ')}</p>
+      <p class="kicker">${kick.join('\u00A0· ')}</p>
       ${titleLink(sp)}
       ${hideVenue ? '' : `<p class="c-venue">${esc(venueName(sp))}</p>`}
       ${flagsHTML(sp, now, 2, `<span class="score" title="Value score out of 100"><b>${sp.value.score}</b>value</span>`)}
@@ -274,13 +274,13 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
   return `
   <div class="sheet-inner detail" tabindex="-1">
     <div class="d-top">
-      <p class="d-run">${esc(v.name)}${v.branch ? ` · ${esc(v.branch)}` : ''}</p>
+      <p class="d-run">${esc(v.name)}${v.branch ? `\u00A0· ${esc(v.branch)}` : ''}</p>
       <button type="button" class="icon d-close" data-close aria-label="Close">${ui.close}</button>
     </div>
     <div class="sheet-body">
       ${(() => { const ph = photoOf(sp); return ph ? `<figure class="ph d-ph"><img src="${esc(ph.src)}" alt="${esc(ph.alt || `At ${v.name}`)}" width="1200" height="900" decoding="async"><figcaption>Photo: ${ph.sourceUrl ? `<a href="${esc(ph.sourceUrl)}" target="_blank" rel="noopener">${esc(ph.credit || v.name)}</a>` : esc(ph.credit || v.name)}</figcaption></figure>` : ''; })()}
       <div class="d-cover grain on-ink">
-        <p class="kicker">${esc(areaText(sp))} · ${esc(whenText(sp))}</p>
+        <p class="kicker">${esc(areaText(sp))}\u00A0· ${esc(whenText(sp))}</p>
         <h2 id="sheet-title">${esc(cleanTitle(sp.title))}</h2>
         ${priceBlock(sp, 'd-price')}
         ${liveLine}
@@ -298,7 +298,7 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
             <div class="vb-bars">
               ${bar('Price', sp.value.parts.price, pp == null ? 'No per-person price published' : null)}
               ${bar('Deal', sp.value.parts.deal, sp.value.dealWhy)}
-              ${bar('Certainty', sp.value.parts.certainty, sp.value.frictions.map((x) => x.label).join(' · ') || null)}
+              ${bar('Certainty', sp.value.parts.certainty, sp.value.frictions.map((x) => x.label).join('\u00A0· ') || null)}
             </div>
           </div>
           <p class="hint"><a href="#/about">How the score works</a></p>
@@ -306,7 +306,7 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
 
         <section class="d-sec">
           ${h('When')}
-          <p><b>${esc(daysLabel(sp))}</b> · ${esc(timeLabel(sp))}</p>
+          <p><b>${esc(daysLabel(sp))}</b>\u00A0· ${esc(timeLabel(sp))}</p>
           ${weekStrip(sp, now, holidays)}
           ${next ? `<button type="button" class="btn sm cal-link" data-ics>${ui.cal}<span>Add ${next === now.date ? 'today' : esc(fmtDate(next, { weekday: 'short', day: 'numeric', month: 'short' }))} to your calendar</span></button>` : ''}
           <p class="small">${sp.validFrom ? `Starts ${fmtDate(sp.validFrom, { day: 'numeric', month: 'long', year: 'numeric' })}. ` : ''}${sp.until ? `Ends ${fmtDate(sp.until, { day: 'numeric', month: 'long', year: 'numeric' })}.` : 'No end date published. It runs until the venue changes it.'}${next && next !== now.date ? ` Next on ${fmtDate(next, { weekday: 'long', day: 'numeric', month: 'short' })}.` : ''}</p>
@@ -321,14 +321,14 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
         <section class="d-sec">
           ${h('Where')}
           <p><b>${esc(v.name)}</b>${v.branch ? `, ${esc(v.branch)}` : ''}<br>${esc(v.addr)}</p>
-          <p class="small">${esc(v.areaObj.name)} · ${v.pin === 'street' ? 'map pin at the street address' : 'map pin is approximate'}</p>
+          <p class="small">${esc(v.areaObj.name)}\u00A0· ${v.pin === 'street' ? 'map pin at the street address' : 'map pin is approximate'}</p>
           <p class="links"><a href="${dir}" target="_blank" rel="noopener">${ui.pin} Directions</a>${v.web ? `<a href="${esc(v.web)}" target="_blank" rel="noopener">${ui.ext} Website</a>` : ''}${v.phone ? `<a href="tel:${esc(v.phone)}">Call</a>` : ''}</p>
         </section>
 
         <section class="d-sec sources">
           ${h('Sources', statusChip(f.status))}
           <p class="small">${esc(STATUS[f.status].explain)} ${f.checked ? `Most recent check: ${fmtDate(f.checked, { day: 'numeric', month: 'long', year: 'numeric' })} (${checkedAgo}).` : 'Our source for this is undated.'}</p>
-          <ul>${sp.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ${ui.ext}</a><small>${s.kind === 'official' ? 'Venue’s own' : s.kind === 'listing' ? 'Directory' : 'Publication'}${s.checked ? ` · ${fmtDate(s.checked, { day: 'numeric', month: 'short', year: 'numeric' })}` : ' · undated'}</small></li>`).join('')}</ul>
+          <ul>${sp.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ${ui.ext}</a><small>${s.kind === 'official' ? 'Venue’s own' : s.kind === 'listing' ? 'Directory' : 'Publication'}${s.checked ? `\u00A0· ${fmtDate(s.checked, { day: 'numeric', month: 'short', year: 'numeric' })}` : '\u00A0· undated'}</small></li>`).join('')}</ul>
           <p class="small">Added to Smaak ${fmtDate(sp.added, { day: 'numeric', month: 'short', year: 'numeric' })}.</p>
         </section>
 
@@ -349,9 +349,9 @@ export function renderVenue(v, list, { saved, now }) {
   const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.name}, ${v.addr}`)}`;
   return `
   <div class="page venue">
-    <p class="kicker"><a href="#/">${v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town'}</a> · ${esc(v.areaObj.name)}</p>
+    <p class="kicker"><a href="#/">${v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town'}</a>\u00A0· ${esc(v.areaObj.name)}</p>
     <h1 class="page-title">${esc(v.name)}</h1>
-    <p class="venue-meta">${v.branch ? `${esc(v.branch)} · ` : ''}${esc(v.kind)}<br>${esc(v.addr)}</p>
+    <p class="venue-meta">${v.branch ? `${esc(v.branch)}\u00A0· ` : ''}${esc(v.kind)}<br>${esc(v.addr)}</p>
     <p class="links"><a href="${dir}" target="_blank" rel="noopener">${ui.pin} Directions</a>${v.web ? `<a href="${esc(v.web)}" target="_blank" rel="noopener">${ui.ext} Website</a>` : ''}${v.phone ? `<a href="tel:${esc(v.phone)}">Call ${esc(v.phone)}</a>` : ''}</p>
     <div class="venue-grid">
       <div>
