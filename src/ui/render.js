@@ -12,7 +12,7 @@ export function statusChip(status) {
 
 function scoreDial(score) {
   const band = score >= 72 ? 'hi' : score >= 55 ? 'mid' : 'lo';
-  return `<span class="score s-${band}" aria-label="Value score ${score} out of 100"><b>${score}</b><i>value</i></span>`;
+  return `<span class="score s-${band}" title="Value score ${score} out of 100"><span class="vh">Value score </span><b>${score}</b><i aria-hidden="true">value</i></span>`;
 }
 
 function liveTag(live) {
@@ -32,6 +32,14 @@ export function renderRow({ sp, live, distance }, { saved, now, plan, people, sh
   const meta = [live ? liveTag(live) : `<span class="when">${esc(daysLabel(sp))}${sp.from || sp.to ? ` · ${esc(timeLabel(sp))}` : ''}</span>`, `<span>${esc(v.areaObj.short)}</span>`];
   if (distance != null) meta.push(`<span>${distance < 1 ? `${Math.round(distance * 1000)} m` : `${distance.toFixed(1)} km`}</span>`);
   if (showRegion) meta.push(`<span>${v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town'}</span>`);
+  const st = sp.fresh.status;
+  const tags = [
+    plan ? '' : scoreDial(sp.value.score),
+    sp.isNew ? '<span class="badge b-new">New</span>' : '',
+    st !== 'verified' ? statusChip(st) : '<span class="status st-verified">Verified</span>',
+    sp.elig === 'loyalty' ? '<span class="badge b-cond">App only</span>' : '',
+    ending, starts,
+  ].filter(Boolean).join('');
   return `
   <li class="row k-${sp.kind}" data-open="${sp.id}">
     <span class="thumb">${artFor(sp)}</span>
@@ -39,11 +47,11 @@ export function renderRow({ sp, live, distance }, { saved, now, plan, people, sh
       <p class="row-meta">${meta.join('<span class="sep">·</span>')}</p>
       <h3 class="row-title"><a class="stretch" href="#/s/${sp.id}">${esc(sp.title)}</a></h3>
       <p class="row-venue">${esc(v.name)}${v.branch ? ` <span>${esc(v.branch)}</span>` : ''}</p>
-      <p class="row-tags">${statusChip(sp.fresh.status)}${sp.badges.filter((b) => b.key !== 'top').slice(0, 3).map((b) => `<span class="badge b-${b.key}">${esc(b.label)}</span>`).join('')}${sp.elig === 'loyalty' ? '<span class="badge b-cond">App only</span>' : ''}${ending}${starts}${isNew}</p>
+      <p class="row-tags">${tags}</p>
     </div>
     <div class="row-side">
       <div class="price">${price}</div>
-      ${scoreDial(sp.value.score)}
+      ${plan ? scoreDial(sp.value.score) : ''}
       <button type="button" class="save" data-save="${sp.id}" aria-pressed="${saved.has(sp.id)}" aria-label="Save ${esc(sp.title)}">${ui.heart}</button>
     </div>
   </li>`;
@@ -151,7 +159,7 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
       <button type="button" class="btn ghost" data-save="${sp.id}" aria-pressed="${saved.has(sp.id)}">${ui.heart}<span>Save</span></button>
       <button type="button" class="btn ghost" data-share>${ui.share}<span>Share</span></button>
       ${next ? `<button type="button" class="btn ghost" data-ics>${ui.cal}<span>Calendar</span></button>` : ''}
-      <a class="btn" href="${dir}" target="_blank" rel="noopener">${ui.pin}<span>Go</span></a>
+      <a class="btn" href="${dir}" target="_blank" rel="noopener">${ui.pin}<span>Directions</span></a>
     </footer>
   </div>`;
 }

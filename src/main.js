@@ -1,6 +1,4 @@
-import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/inter';
-import '@fontsource/jetbrains-mono/400.css';
 import './styles.css';
 import { sastNow, DAY_NAMES, daysBetween, fmtDate, addDays, dayOf } from './lib/time.js';
 import { enrich, applyFilters, CATEGORIES, upcomingDays, plan, haversineKm } from './lib/query.js';
@@ -214,11 +212,11 @@ function renderDiscover(soft = false) {
       ${scene(F.region, now.minutes)}
       <div class="hero-inner">
         <p class="eyebrow">${esc(fmtDate(now.date, { weekday: 'long', day: 'numeric', month: 'long' }))}${holiday ? ` · <b>${esc(holiday)}</b>` : ''}</p>
-        <h1 class="headline">${esc(heading)}</h1>
-        <p class="lede">${onNow ? `<span class="pulse" aria-hidden="true"></span><b>${onNow}</b> special${onNow === 1 ? ' is' : 's are'} on right now · ${todayCount.length} today` : `${todayCount.length} specials today`}</p>
+        <h1 class="headline">${isHome ? `${esc(DAY_NAMES[now.day])} ${part}.<br><span class="hl-2">${onNow ? 'Here’s what’s on.' : 'Here’s what’s good.'}</span>` : esc(heading)}</h1>
+        <p class="lede">${onNow ? `<span class="pulse" aria-hidden="true"></span><b>${onNow}</b> special${onNow === 1 ? '' : 's'} on right now · ${todayCount.length} today` : `${todayCount.length} specials today`}</p>
         <form class="search" role="search" id="searchform">
           ${ui.search}
-          <input id="q" type="search" placeholder="Try “pizza under R100” or “sushi”" value="${esc(F.q)}" autocomplete="off" aria-label="Search specials" enterkeyhint="search" />
+          <input id="q" type="search" placeholder="Try “pizza under R100”" value="${esc(F.q)}" autocomplete="off" aria-label="Search specials" enterkeyhint="search" />
           ${F.q ? '<button type="button" class="clear" id="clearq" aria-label="Clear search">×</button>' : ''}
         </form>
       </div>
@@ -266,7 +264,7 @@ function renderDiscover(soft = false) {
   $('#q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value; F.preset = null; renderDiscover(true); const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 180); });
   $('#clearq')?.addEventListener('click', () => { F.q = ''; renderDiscover(true); });
   app.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
-  app.querySelectorAll('[data-crave]').forEach((b) => b.addEventListener('click', () => { const c = b.dataset.crave; F.preset = null; F.cats.has(c) ? F.cats.delete(c) : (F.cats.clear(), F.cats.add(c)); renderDiscover(true); document.querySelector('.controls')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  app.querySelectorAll('[data-crave]').forEach((b) => b.addEventListener('click', () => { const c = b.dataset.crave; F.preset = null; F.cats.has(c) ? F.cats.delete(c) : (F.cats.clear(), F.cats.add(c)); renderDiscover(true); const r = document.querySelector('.results'); if (r) { const y = r.getBoundingClientRect().top + scrollY - (document.querySelector('.controls')?.offsetHeight || 0) - 60; if (Math.abs(scrollY - y) > 40) scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } }));
   wireBanners();
   app.querySelectorAll('[data-when]').forEach((b) => b.addEventListener('click', () => { F.when = b.dataset.when; if (F.preset === 'weekend' || F.preset === 'now') F.preset = null; F.onlyNow = false; renderDiscover(true); }));
   app.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => { const a = b.dataset.area; if (!a) F.areas.clear(); else F.areas.has(a) ? F.areas.delete(a) : F.areas.add(a); renderDiscover(true); }));
@@ -276,8 +274,17 @@ function renderDiscover(soft = false) {
   $('#reset')?.addEventListener('click', () => { F = { ...defaultFilters(), region: F.region }; rerender(); });
   if (soft) { window.scrollTo(0, scroll); const r = $('.results'); if (r) r.scrollTop = listScroll; }
   // Selected day stays visible on narrow screens.
-  app.querySelector('.days [aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  // Keep the selected day visible in its row without moving the page.
+  const dayRow = app.querySelector('.days'); const daySel = dayRow?.querySelector('[aria-selected="true"]');
+  if (dayRow && daySel && (daySel.offsetLeft + daySel.offsetWidth > dayRow.scrollLeft + dayRow.clientWidth || daySel.offsetLeft < dayRow.scrollLeft)) dayRow.scrollLeft = daySel.offsetLeft - 16;
   if (window.matchMedia('(min-width: 960px)').matches) drawMap(results.map((r) => r.sp), 'map');
+  if (!soft) reveal(app.querySelectorAll('.spot, .results > .rows, .results > .group'));
+}
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+function reveal(els) {
+  if (!io || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  els.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) return; el.classList.add('reveal'); io.observe(el); });
 }
 
 
@@ -618,16 +625,16 @@ function renderUpdates() {
   const ending = all.filter((s) => s.until && s.until >= now.date && daysBetween(now.date, s.until) <= 14).sort((a, b) => a.until.localeCompare(b.until));
   const recent = all.filter((s) => s.added && daysBetween(s.added, now.date) <= 7);
   const age = daysBetween(DB.dataDate, now.date);
-  const row = (r) => `<tr><th scope="row">${r.name}</th><td>${all.filter((s) => s.region === r.id).length}</td><td>${count('verified', r.id)}</td><td>${count('listed', r.id)}</td><td>${count('check', r.id)}</td></tr>`;
   app.innerHTML = `
   <div class="page updates">
     <p class="eyebrow">Freshness</p>
     <h1 class="headline">Data last updated ${age === 0 ? 'today' : age === 1 ? 'yesterday' : `${age} days ago`}</h1>
     <p class="lede">Database release: ${fmtDate(DB.dataDate, { day: 'numeric', month: 'long', year: 'numeric' })}. Expired specials disappear automatically on their end date, even between updates.</p>
-    <table class="fresh">
-      <thead><tr><th><span class="vh">Region</span></th><th>Active</th><th>${statusChip('verified')}</th><th>${statusChip('listed')}</th><th>${statusChip('check')}</th></tr></thead>
-      <tbody>${DB.regions.map(row).join('')}</tbody>
-    </table>
+    <div class="fresh-cards">${DB.regions.map((r) => { const n = all.filter((x) => x.region === r.id).length; const parts = [['verified', count('verified', r.id)], ['listed', count('listed', r.id)], ['check', count('check', r.id)]]; return `<section class="fresh-card" aria-label="${esc(r.name)}">
+      <div class="fc-head"><h2>${esc(r.name)}</h2><span>${n} active specials</span></div>
+      <div class="stack" aria-hidden="true">${parts.filter(([, c]) => c).map(([k, c]) => `<i class="sk-${k}" style="flex:${c}"></i>`).join('')}</div>
+      <ul class="legend">${parts.map(([k, c]) => `<li><i class="sk-${k}"></i>${esc(STATUS[k].short)} <b>${c}</b></li>`).join('')}</ul>
+    </section>`; }).join('')}</div>
     <p class="hint"><a href="#/about">What these labels mean</a></p>
 
     <h2 class="group">Ending within two weeks <small>${ending.length}</small></h2>

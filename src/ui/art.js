@@ -103,6 +103,28 @@ export const ART = {
     <path d="M10 24v-6h44v6a5 5 0 0 0 0 10v6H10v-6a5 5 0 0 0 0-10Z" fill="${P.ticket}" transform="rotate(-8 32 29)"/>
     <path d="M38 17v26" stroke="#C99A1A" stroke-width="1.6" stroke-dasharray="3 2.4" transform="rotate(-8 32 29)"/>
     <path d="M20 27l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5Z" fill="#E5482B" transform="rotate(-8 32 29)"/>`),
+  fine: tile(['#ECE8FF', '#A493F2'], `
+    <ellipse cx="32" cy="47" rx="23" ry="5.5" fill="#fff"/><ellipse cx="32" cy="46" rx="18" ry="3.6" fill="#E9E6F5"/>
+    <path d="M13 45c0-11 8.5-19 19-19s19 8 19 19Z" fill="#F4F3F9"/>
+    <path d="M17 41c1-7 7-12 14-12.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M44 44c0-6-3-10-7-13" stroke="#C9C6DA" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <rect x="29" y="21.5" width="6" height="5" rx="2.5" fill="#D9D6E8"/>
+    <g fill="#fff"><path d="M50 15l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2Z"/><path d="M14 18l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z" opacity=".8"/></g>`),
+  roast: tile(['#FFE6BF', '#F2A65A'], `
+    <ellipse cx="32" cy="45" rx="24" ry="7" fill="#fff"/><ellipse cx="32" cy="44" rx="19" ry="4.6" fill="#F3EBDD"/>
+    <path d="M15 38c-1-9 7-16 17-16s18 6 17 14c-1 5-6 8-17 8-11 0-16-2-17-6Z" fill="#C8742E"/>
+    <path d="M20 31c3-4 8-6 13-6" stroke="#E5A160" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M44 32l7-6" stroke="#A85A22" stroke-width="5" stroke-linecap="round"/><circle cx="52.5" cy="24.5" r="2.6" fill="#FFF6E6"/><circle cx="50.5" cy="23" r="2.2" fill="#FFF6E6"/>
+    <path d="M18 35l-6-4" stroke="#A85A22" stroke-width="5" stroke-linecap="round"/><circle cx="10.5" cy="30" r="2.4" fill="#FFF6E6"/>
+    <g fill="#5FB84A"><ellipse cx="22" cy="44" rx="3" ry="1.4"/><ellipse cx="42" cy="44.5" rx="3" ry="1.4"/></g><circle cx="32" cy="45" r="1.8" fill="#E5482B"/>`),
+  wrap: tile(['#E4F6D2', '#86C866'], `
+    <path d="M12 30c0-10 9-17 20-17s20 7 20 17Z" fill="#5FB84A"/>
+    <g fill="#8A5A2B"><circle cx="22" cy="26" r="5"/><circle cx="32" cy="22" r="5"/><circle cx="42" cy="26" r="5"/></g>
+    <g fill="#A8733D"><circle cx="20.5" cy="24.5" r="1.6"/><circle cx="30.5" cy="20.5" r="1.6"/><circle cx="40.5" cy="24.5" r="1.6"/></g>
+    <g fill="#E5482B"><rect x="26" y="27" width="4" height="4" rx="1.2"/><rect x="36" y="28" width="4" height="4" rx="1.2"/></g>
+    <path d="M10 30h44c0 12-9.8 21-22 21S10 42 10 30Z" fill="#EFC98F"/>
+    <path d="M14 34c3 7 9 12 18 12" stroke="#F7DDB0" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M10 30h44" stroke="#D9A867" stroke-width="2"/>`),
   plate: tile(['#FFE0CC', '#FF9F7A'], `
     <ellipse cx="32" cy="36" rx="20" ry="14" fill="${P.plate}"/><ellipse cx="32" cy="36" rx="14" ry="9.5" fill="${P.plateRim}"/>
     <path d="M22 36c2-5 6-7 10-7s8 2 10 7c-4 3-16 3-20 0Z" fill="${P.meat}"/><circle cx="27" cy="33" r="2" fill="${P.lettuce}"/><circle cx="37" cy="34" r="2" fill="${P.tomato}"/>
@@ -127,6 +149,9 @@ export function artKey(sp) {
   if (has('cocktails', 'spirits')) return 'cocktail';
   if (has('beer')) return 'beer';
   if (has('wine', 'tasting')) return 'wine';
+  if (has('sunday-lunch', 'roast', 'carvery', 'chicken')) return 'roast';
+  if (has('set-menu', 'date-night', 'dinner', 'tasting-menu', 'fine-dining')) return 'fine';
+  if (has('lunch', 'takeaway', 'vegetarian', 'sandwich', 'student')) return 'wrap';
   if (sp.kind === 'experience') return 'ticket';
   if (sp.kind === 'drink') return 'cocktail';
   return 'plate';
