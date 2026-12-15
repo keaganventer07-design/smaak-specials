@@ -26,7 +26,7 @@
   --ink-3: #6B645B;
   --hair: rgba(26, 23, 20, .18);
   --red: #E0412B;          /* prices and the slider: always set large */
-  --red-deep: #C4351F;     /* the same accent where text is small or sits on red */
+  --red-deep: #B83220;     /* the same accent where text is small or sits on red */
   --on-ink: #F4EFE6;
   --on-ink-2: rgba(244, 239, 230, .74);
   --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
@@ -75,7 +75,8 @@ h1, h2, h3, h4, p, figure { margin: 0; }
   font-size: calc(var(--ps, 40px) * var(--k, 1));
 }
 .price .cur { font-size: .52em; vertical-align: .74em; letter-spacing: 0; margin-right: .03em; font-weight: 800; }
-.price .from { font: 600 .2em/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; vertical-align: 1.9em; margin-right: .3em; color: inherit; }
+.price .from { font: 700 max(.2em, 10px)/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; vertical-align: 1.9em; margin-right: .3em; color: var(--red-deep); }
+.on-ink .price .from, .quote .price .from { color: inherit; }
 .price[data-len="m"] { --k: .74; }
 .price[data-len="l"] { --k: .56; white-space: normal; line-height: .95; }
 .sub { font: 500 12.5px/1.35 var(--sans); color: var(--ink-3); margin-top: 6px; }
