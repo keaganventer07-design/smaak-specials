@@ -91,10 +91,9 @@ function flagsHTML(sp, now, max = 2, extra = '') {
 }
 
 // ── WhatsApp sharing ───────────────────────────────────────────
-const SITE = 'https://smaak-specials.keagan-venter07.workers.dev';
-export function siteOrigin() {
-  return typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) ? location.origin : SITE;
-}
+const SITE = 'https://smaak-specials.pages.dev';
+// Shared links always use the main address, whichever address or preview the page was opened on.
+export const siteOrigin = () => SITE;
 // The facts a shared special carries: price, place, and when it runs.
 function shareLines(sp) {
   const v = sp.venueObj;

@@ -675,7 +675,7 @@ function downloadIcs(sp) {
   const start = t(sp.from, '12:00');
   const end = sp.to && sp.to !== '24:00' ? t(sp.to) : String(Math.min(Number(start.slice(0, 2)) + 2, 23)).padStart(2, '0') + start.slice(2);
   const escI = (s) => s.replace(/[,;]/g, (m) => '\\' + m);
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Smaak//Specials//EN', 'BEGIN:VEVENT', `UID:${sp.id}-${ymd}@smaak`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, `DTSTART;TZID=Africa/Johannesburg:${ymd}T${start}`, `DTEND;TZID=Africa/Johannesburg:${ymd}T${end}`, `SUMMARY:${escI(sp.title)}`, `LOCATION:${escI(`${sp.venueObj.name}, ${sp.venueObj.addr}`)}`, `DESCRIPTION:${escI(sp.desc + ' Confirm with the venue before you go.')}`, `URL:${location.origin}/#/s/${sp.id}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Smaak//Specials//EN', 'BEGIN:VEVENT', `UID:${sp.id}-${ymd}@smaak`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`, `DTSTART;TZID=Africa/Johannesburg:${ymd}T${start}`, `DTEND;TZID=Africa/Johannesburg:${ymd}T${end}`, `SUMMARY:${escI(sp.title)}`, `LOCATION:${escI(`${sp.venueObj.name}, ${sp.venueObj.addr}`)}`, `DESCRIPTION:${escI(sp.desc + ' Confirm with the venue before you go.')}`, `URL:${siteOrigin()}/#/s/${sp.id}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
   a.download = `${sp.id}.ics`;

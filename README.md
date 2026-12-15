@@ -51,9 +51,12 @@ data/README.md         field guide for adding or editing a special
 
 ## Deploy
 
-The site is hosted on Cloudflare (a Worker serving static assets) at https://smaak-specials.keagan-venter07.workers.dev. Cloudflare Workers Builds builds every push to `main` with `npm run build`, which validates the data first. **If validation fails, the build fails and the previous version stays live.** Other branches get preview builds. Cache and security headers are in `public/_headers`.
+The site is hosted free on Cloudflare Pages at https://smaak-specials.pages.dev. Cloudflare builds every push to `main` with `npm run build`, which validates the data first. **If validation fails, the build fails and the previous version stays live.** Cache and security headers are in `public/_headers`.
 
-The old address, https://smaak-specials.netlify.app, forwards every link to the new one (`netlify.toml`). Netlify skips builds unless `netlify.toml` changes, because each Netlify production deploy uses credits from a capped free plan.
+Older addresses forward to it, keeping the `#/...` part of shared links:
+
+- https://smaak-specials.keagan-venter07.workers.dev is a Cloudflare Worker built from the same repo. A small script at the top of `index.html` sends visitors on to the main address.
+- https://smaak-specials.netlify.app forwards to the Worker address (`netlify.toml`), which forwards again. Netlify skips builds unless `netlify.toml` changes, because each Netlify production deploy uses credits from a capped free plan, so leave that file alone.
 
 ## Credits
 
