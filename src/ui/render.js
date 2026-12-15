@@ -1,6 +1,7 @@
 import { daysLabel, timeLabel, fmtDate, daysBetween, appliesOn, WEEK_ORDER, DAY_SHORT, nextDate, dayOf, liveStatus } from '../lib/time.js';
 import { STATUS, outlayLine } from '../lib/value.js';
-import { glyphFor, ui } from './icons.js';
+import { ui } from './icons.js';
+import { artFor } from './art.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const money = (n) => (n == null ? '—' : `R${Number.isInteger(n) ? n.toLocaleString('en-ZA') : n.toFixed(2)}`);
@@ -23,7 +24,7 @@ function liveTag(live) {
 export function renderRow({ sp, live, distance }, { saved, now, plan, people, showRegion }) {
   const v = sp.venueObj;
   const ending = sp.until && daysBetween(now.date, sp.until) <= 7 ? `<span class="flag">Ends ${daysBetween(now.date, sp.until) === 0 ? 'today' : fmtDate(sp.until)}</span>` : '';
-  const isNew = sp.added && daysBetween(sp.added, now.date) <= 7 ? '' : '';
+  const isNew = sp.isNew ? '<span class="badge b-new">New</span>' : '';
   const starts = sp.validFrom && sp.validFrom > now.date ? `<span class="flag soon">From ${fmtDate(sp.validFrom)}</span>` : '';
   const price = plan
     ? `<span class="price-main">${money(plan.total)}</span><span class="price-sub">${plan.units > 1 ? `${plan.units} × ${money(sp.price)}` : sp.serves > 1 ? `1 × ${esc(sp.priceShow.main)}` : ''}${people ? ` · ${money(plan.perHead)} each` : ''}</span>`
@@ -32,11 +33,11 @@ export function renderRow({ sp, live, distance }, { saved, now, plan, people, sh
   if (distance != null) meta.push(`<span>${distance < 1 ? `${Math.round(distance * 1000)} m` : `${distance.toFixed(1)} km`}</span>`);
   if (showRegion) meta.push(`<span>${v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town'}</span>`);
   return `
-  <li class="row k-${sp.kind}" data-open="${sp.id}" tabindex="0" role="link" aria-label="${esc(sp.title)} at ${esc(v.name)}">
-    <span class="glyph">${glyphFor(sp)}</span>
+  <li class="row k-${sp.kind}" data-open="${sp.id}">
+    <span class="thumb">${artFor(sp)}</span>
     <div class="row-main">
       <p class="row-meta">${meta.join('<span class="sep">·</span>')}</p>
-      <h3 class="row-title">${esc(sp.title)}</h3>
+      <h3 class="row-title"><a class="stretch" href="#/s/${sp.id}">${esc(sp.title)}</a></h3>
       <p class="row-venue">${esc(v.name)}${v.branch ? ` <span>${esc(v.branch)}</span>` : ''}</p>
       <p class="row-tags">${statusChip(sp.fresh.status)}${sp.badges.filter((b) => b.key !== 'top').slice(0, 3).map((b) => `<span class="badge b-${b.key}">${esc(b.label)}</span>`).join('')}${sp.elig === 'loyalty' ? '<span class="badge b-cond">App only</span>' : ''}${ending}${starts}${isNew}</p>
     </div>
@@ -91,7 +92,7 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
   return `
   <div class="sheet-inner detail k-${sp.kind}" tabindex="-1">
     <header class="sheet-head">
-      <span class="glyph big">${glyphFor(sp)}</span>
+      <span class="thumb big">${artFor(sp)}</span>
       <div>
         <p class="eyebrow"><a href="#/v/${v.id}">${esc(v.name)}${v.branch ? ` · ${esc(v.branch)}` : ''}</a></p>
         <h2 id="sheet-title">${esc(sp.title)}</h2>

@@ -6,6 +6,8 @@ import { sastNow, DAY_NAMES, daysBetween, fmtDate, addDays, dayOf } from './lib/
 import { enrich, applyFilters, CATEGORIES, upcomingDays, plan, haversineKm } from './lib/query.js';
 import { renderRow, renderDetail, renderVenue, esc, statusChip, money } from './ui/render.js';
 import { ui } from './ui/icons.js';
+import { artFor, artByKey, CRAVINGS } from './ui/art.js';
+import { scene, partOfDay } from './ui/scene.js';
 import { STATUS } from './lib/value.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -54,6 +56,10 @@ async function boot() {
     if (!res.ok) throw new Error(res.status);
     const raw = await res.json();
     DB = enrich(raw, now.date);
+    builtAt = raw.builtAt;
+    // "New" means added after launch, so the first release doesn't flag everything.
+    const launch = (raw.changelog || []).map((c) => c.date).sort()[0] || '0000';
+    for (const sp of DB.specials) sp.isNew = !!(sp.added && sp.added > launch && daysBetween(sp.added, now.date) <= 7);
   } catch (e) {
     app.innerHTML = `<div class="empty"><h2>We couldn't load the specials.</h2><p>Check your connection and <a href="">try again</a>.</p></div>`;
     return;
@@ -62,6 +68,8 @@ async function boot() {
   route();
   window.addEventListener('hashchange', route);
   // Keep "on now" honest while the page stays open.
+  setInterval(checkForUpdate, 10 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdate(); });
   setInterval(() => { const n = sastNow(); if (n.minutes !== now.minutes) { now = n; if (currentView() === 'discover') renderDiscover(true); } }, 60000);
 }
 
@@ -197,21 +205,33 @@ function renderDiscover(soft = false) {
   const scroll = soft ? window.scrollY : 0;
   const listScroll = soft ? $('.results')?.scrollTop : 0;
 
+  const isHome = !F.preset && !parsed.terms.length && !activeFilterCount() && F.when === 'today' && !F.q;
   const heading = F.preset || parsed.terms.length || activeFilterCount() || F.when !== 'today' ? resultHeading(results.length, when, date) : `${DAY_NAMES[now.day]} ${part} in ${regionName}`;
 
   app.innerHTML = `
   <div class="discover">
+    <section class="hero" data-part="${partOfDay(now.minutes)}">
+      ${scene(F.region, now.minutes)}
+      <div class="hero-inner">
+        <p class="eyebrow">${esc(fmtDate(now.date, { weekday: 'long', day: 'numeric', month: 'long' }))}${holiday ? ` · <b>${esc(holiday)}</b>` : ''}</p>
+        <h1 class="headline">${esc(heading)}</h1>
+        <p class="lede">${onNow ? `<span class="pulse" aria-hidden="true"></span><b>${onNow}</b> special${onNow === 1 ? ' is' : 's are'} on right now · ${todayCount.length} today` : `${todayCount.length} specials today`}</p>
+        <form class="search" role="search" id="searchform">
+          ${ui.search}
+          <input id="q" type="search" placeholder="Try “pizza under R100” or “sushi”" value="${esc(F.q)}" autocomplete="off" aria-label="Search specials" enterkeyhint="search" />
+          ${F.q ? '<button type="button" class="clear" id="clearq" aria-label="Clear search">×</button>' : ''}
+        </form>
+      </div>
+    </section>
+    ${banners()}
     <section class="intro">
-      <p class="eyebrow">${esc(fmtDate(now.date, { weekday: 'long', day: 'numeric', month: 'long' }))}${holiday ? ` · <b>${esc(holiday)}</b> (public holiday)` : ''}</p>
-      <h1 class="headline">${esc(heading)}</h1>
-      <p class="lede">${onNow ? `<b>${onNow}</b> special${onNow === 1 ? ' is' : 's are'} on right now, ${todayCount.length} today.` : `${todayCount.length} specials today.`} Ranked by real value, not by who paid.</p>
-      <form class="search" role="search" id="searchform">
-        ${ui.search}
-        <input id="q" type="search" placeholder="Try “pizza under R100 friday” or “sushi”" value="${esc(F.q)}" autocomplete="off" aria-label="Search specials" enterkeyhint="search" />
-        ${F.q ? '<button type="button" class="clear" id="clearq" aria-label="Clear search">×</button>' : ''}
-      </form>
-      <div class="chips presets" role="list" aria-label="Quick answers">
-        ${PRESETS[F.region].map((p) => `<button type="button" role="listitem" class="chip${F.preset === p.id ? ' on' : ''}" data-preset="${p.id}">${esc(p.label)}</button>`).join('')}
+      <div class="cravings" role="group" aria-label="What are you craving?">
+        ${CRAVINGS.map(([id, label, art]) => `<button type="button" class="crave${F.cats.has(id) ? ' on' : ''}" data-crave="${id}" aria-pressed="${F.cats.has(id)}">${artByKey(art || id)}<span>${esc(label)}</span></button>`).join('')}
+      </div>
+      ${isHome ? spotlight(todayCount) : ''}
+      <h2 class="vh">Quick answers</h2>
+      <div class="chips presets">
+        ${PRESETS[F.region].map((p) => `<button type="button" class="chip${F.preset === p.id ? ' on' : ''}" data-preset="${p.id}" aria-pressed="${F.preset === p.id}">${esc(p.label)}</button>`).join('')}
       </div>
     </section>
 
@@ -229,7 +249,7 @@ function renderDiscover(soft = false) {
         <label class="sort">Sort <select id="sort">
           ${[['value', 'Best value'], ['price', 'Lowest price per person'], ['saving', 'Biggest saving'], ['ending', 'Ending soonest'], ['new', 'Newest'], ['distance', 'Nearest']].map(([v, l]) => `<option value="${v}"${F.sort === v ? ' selected' : ''}>${l}</option>`).join('')}
         </select></label>
-        <button type="button" class="btn-filter" id="openfilters">${ui.filter}<span>Filters</span>${activeFilterCount() ? `<b>${activeFilterCount()}</b>` : ''}</button>
+        <button type="button" class="btn-filter" id="openfilters" aria-label="Filters${activeFilterCount() ? ` (${activeFilterCount()} on)` : ''}">${ui.filter}<span>Filters</span>${activeFilterCount() ? `<b>${activeFilterCount()}</b>` : ''}</button>
       </div>
     </div>
 
@@ -246,6 +266,8 @@ function renderDiscover(soft = false) {
   $('#q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value; F.preset = null; renderDiscover(true); const q = $('#q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 180); });
   $('#clearq')?.addEventListener('click', () => { F.q = ''; renderDiscover(true); });
   app.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+  app.querySelectorAll('[data-crave]').forEach((b) => b.addEventListener('click', () => { const c = b.dataset.crave; F.preset = null; F.cats.has(c) ? F.cats.delete(c) : (F.cats.clear(), F.cats.add(c)); renderDiscover(true); document.querySelector('.controls')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+  wireBanners();
   app.querySelectorAll('[data-when]').forEach((b) => b.addEventListener('click', () => { F.when = b.dataset.when; if (F.preset === 'weekend' || F.preset === 'now') F.preset = null; F.onlyNow = false; renderDiscover(true); }));
   app.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => { const a = b.dataset.area; if (!a) F.areas.clear(); else F.areas.has(a) ? F.areas.delete(a) : F.areas.add(a); renderDiscover(true); }));
   $('#sort').addEventListener('change', (e) => { if (e.target.value === 'distance' && !F.near) return locateMe(); F.sort = e.target.value; renderDiscover(true); });
@@ -256,6 +278,86 @@ function renderDiscover(soft = false) {
   // Selected day stays visible on narrow screens.
   app.querySelector('.days [aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   if (window.matchMedia('(min-width: 960px)').matches) drawMap(results.map((r) => r.sp), 'map');
+}
+
+
+function spotlight(list) {
+  const pick = list.filter((r) => ['now', 'ending', 'allday', 'later'].includes(r.live?.state) && r.sp.fresh.status !== 'check')
+    .sort((a, b) => b.sp.value.score - a.sp.value.score);
+  const seen = new Set(); const top = [];
+  for (const r of pick) { if (seen.has(r.sp.venue)) continue; seen.add(r.sp.venue); top.push(r); if (top.length === 6) break; }
+  if (!top.length) return '';
+  return `<section class="spot" aria-labelledby="spot-h">
+    <h2 class="group" id="spot-h">${now.minutes >= 16 * 60 ? 'Top picks tonight' : 'Top picks today'}</h2>
+    <ol class="spot-rail">${top.map(({ sp, live }) => `<li class="spot-card k-${sp.kind}">
+      <div class="spot-art">${artFor(sp)}<span class="live l-${live.state}">${esc(live.label)}</span></div>
+      <div class="spot-body">
+        <p class="spot-venue">${esc(sp.venueObj.name)} · ${esc(sp.venueObj.areaObj.short)}</p>
+        <h3><a class="stretch" href="#/s/${sp.id}">${esc(sp.title)}</a></h3>
+        <p class="spot-price"><b>${esc(sp.priceShow.main)}</b> <small>${esc(sp.priceShow.sub)}</small><span class="spot-score">${sp.value.score}</span></p>
+      </div></li>`).join('')}</ol>
+  </section>`;
+}
+
+// ── What's new + install banners ──────────────────────────────────
+const lastVisit = (() => {
+  const prev = store.get('lastVisit', null);
+  const today = sastNow().date;
+  if (prev !== today) { store.set('prevVisit', prev); store.set('lastVisit', today); }
+  return store.get('prevVisit', null);
+})();
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (currentView() === 'discover') renderDiscover(true); });
+
+function whatsNew() {
+  if (!lastVisit || store.get('newSeen', null) === now.date) return null;
+  const launch = (DB.changelog || []).map((c) => c.date).sort()[0] || '0000';
+  const fresh = DB.specials.filter((s) => s.added && s.added > lastVisit && s.added > launch && s.region === F.region).length;
+  const ended = DB.archived.filter((a) => a.until && a.until >= lastVisit).length;
+  if (!fresh && !ended) return null;
+  return { fresh, ended, days: Math.max(1, daysBetween(lastVisit, now.date)) };
+}
+
+function banners() {
+  const out = [];
+  const wn = whatsNew();
+  if (wn) out.push(`<div class="banner new" role="status"><span class="b-ico">✦</span><p><b>Since your last visit:</b> ${wn.fresh ? `${wn.fresh} new special${wn.fresh === 1 ? '' : 's'}` : ''}${wn.fresh && wn.ended ? ', ' : ''}${wn.ended ? `${wn.ended} ended` : ''}.</p>${wn.fresh ? `<button type="button" class="btn sm" data-bn="new" data-days="${wn.days}">Show me</button>` : ''}<button type="button" class="x" data-bn="close-new" aria-label="Dismiss">×</button></div>`);
+  if (!isStandalone() && !store.get('installDismissed', false) && (isIOS() || installEvt)) {
+    out.push(`<div class="banner install"><img src="/apple-touch-icon.png" alt="" width="40" height="40"/><p><b>Put Smaak on your home screen.</b> ${isIOS() && !installEvt ? `Tap <span class="ios-share" aria-label="Share">${ui.share}</span> then “Add to Home Screen”.` : 'One tap, opens like an app.'}</p>${installEvt ? '<button type="button" class="btn sm" data-bn="install">Install</button>' : ''}<button type="button" class="x" data-bn="close-install" aria-label="Dismiss">×</button></div>`);
+  }
+  return out.length ? `<div class="banners">${out.join('')}</div>` : '';
+}
+
+function wireBanners() {
+  app.querySelectorAll('[data-bn]').forEach((b) => b.addEventListener('click', async () => {
+    const k = b.dataset.bn;
+    if (k === 'close-new') { store.set('newSeen', now.date); return renderDiscover(true); }
+    if (k === 'close-install') { store.set('installDismissed', true); return renderDiscover(true); }
+    if (k === 'install' && installEvt) { installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; return renderDiscover(true); }
+    if (k === 'new') { store.set('newSeen', now.date); F = { ...defaultFilters(), region: F.region, preset: 'new', when: 'any', newWithin: +b.dataset.days, sort: 'new' }; return rerender(); }
+  }));
+}
+
+// ── Live updates: notice new data while the app is open ───────────
+let builtAt = null;
+async function checkForUpdate() {
+  try {
+    const r = await fetch('/data.json', { cache: 'no-cache', method: 'GET' });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (builtAt && d.builtAt !== builtAt) showUpdateToast();
+  } catch { /* offline */ }
+}
+function showUpdateToast() {
+  if ($('#upd')) return;
+  const el = document.createElement('div');
+  el.id = 'upd'; el.className = 'update-toast'; el.setAttribute('role', 'status');
+  el.innerHTML = '<span class="pulse" aria-hidden="true"></span><p><b>Fresh specials just landed.</b></p><button type="button" class="btn sm">Refresh</button>';
+  el.querySelector('button').addEventListener('click', () => location.reload());
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
 }
 
 function resultHeading(n, when, date) {
@@ -445,12 +547,13 @@ function renderMapView() {
   const days = upcomingDays(now.date);
   app.innerHTML = `
   <div class="mapview">
+    <h1 class="vh">Map of specials</h1>
     <div class="mapbar">
       <div class="days compact" role="tablist" aria-label="Day">
         ${days.slice(0, 4).map((d, i) => `<button role="tab" type="button" data-when="${i === 0 ? 'today' : d.date}" aria-selected="${(i === 0 && F.when === 'today') || F.when === d.date}">${d.label}</button>`).join('')}
         <button role="tab" type="button" data-when="any" aria-selected="${F.when === 'any'}">Any day</button>
       </div>
-      <button type="button" class="btn-filter" id="openfilters">${ui.filter}<span>Filters</span>${activeFilterCount() ? `<b>${activeFilterCount()}</b>` : ''}</button>
+      <button type="button" class="btn-filter" id="openfilters" aria-label="Filters${activeFilterCount() ? ` (${activeFilterCount()} on)` : ''}">${ui.filter}<span>Filters</span>${activeFilterCount() ? `<b>${activeFilterCount()}</b>` : ''}</button>
     </div>
     ${F.q || F.preset ? `<button type="button" class="mapq" id="mapq">${esc(F.q ? `“${F.q}”` : PRESETS[F.region].find((p) => p.id === F.preset)?.label || '')} <span aria-hidden="true">×</span><span class="sr">Clear</span></button>` : ''}
     <div id="bigmap" class="map big"></div>
@@ -480,6 +583,7 @@ function renderPlan() {
       <label><span>Type</span><select id="pkind"><option value="food"${planState.kind === 'food' ? ' selected' : ''}>Meals</option><option value="any"${planState.kind === 'any' ? ' selected' : ''}>Anything (incl. coffee & treats)</option><option value="experience"${planState.kind === 'experience' ? ' selected' : ''}>Experiences</option></select></label>
     </div>
     <p class="hint">We multiply bundles honestly: a “for two” deal for four people counts twice. Drinks-only deals, “from” prices and deals without a published price are left out, and the total excludes extra drinks and tips.</p>
+    <h2 class="vh">Matching specials</h2>
     ${list.length ? `<ol class="rows plan-rows">${list.map((p) => renderRow({ sp: p.sp, live: null }, { saved, now, plan: p, people: planState.people })).join('')}</ol>` : `<div class="empty"><h2>Nothing fits that budget${date ? ' on that day' : ''}.</h2><p>Try a bigger budget, fewer people or “Any day”.</p></div>`}
   </div>`;
   app.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => { planState.people = Math.max(1, Math.min(20, planState.people + Number(b.dataset.p))); renderPlan(); }));
@@ -521,7 +625,7 @@ function renderUpdates() {
     <h1 class="headline">Data last updated ${age === 0 ? 'today' : age === 1 ? 'yesterday' : `${age} days ago`}</h1>
     <p class="lede">Database release: ${fmtDate(DB.dataDate, { day: 'numeric', month: 'long', year: 'numeric' })}. Expired specials disappear automatically on their end date, even between updates.</p>
     <table class="fresh">
-      <thead><tr><th></th><th>Active</th><th>${statusChip('verified')}</th><th>${statusChip('listed')}</th><th>${statusChip('check')}</th></tr></thead>
+      <thead><tr><th><span class="vh">Region</span></th><th>Active</th><th>${statusChip('verified')}</th><th>${statusChip('listed')}</th><th>${statusChip('check')}</th></tr></thead>
       <tbody>${DB.regions.map(row).join('')}</tbody>
     </table>
     <p class="hint"><a href="#/about">What these labels mean</a></p>

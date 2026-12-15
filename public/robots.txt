@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smaak-specials.netlify.app/sitemap.xml
