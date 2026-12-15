@@ -1,0 +1,36 @@
+// Reusable source records. `kind`:
+//   official – the venue's own website, menu or booking page
+//   listing  – a specials directory that shows when it last checked the deal
+//   press    – an article or blog post about the deal
+// `checked` is the date the information was last confirmed by that source
+// (for listings, the date the listing says it was checked/updated).
+export const sources = {
+  'secretct-mon': { label: 'Secret Cape Town – Monday specials', url: 'https://secretcapetown.co.za/monday-food-specials-in-cape-town/', kind: 'listing', checked: '2026-12-13' },
+  'secretct-tue': { label: 'Secret Cape Town – Tuesday specials', url: 'https://secretcapetown.co.za/tuesday-food-specials-in-cape-town/', kind: 'listing', checked: '2026-12-13' },
+  'secretct-wed': { label: 'Secret Cape Town – Wednesday specials', url: 'https://secretcapetown.co.za/wednesday-night-meal-specials-in-cape-town/', kind: 'listing', checked: '2026-12-13' },
+  'secretct-thu': { label: 'Secret Cape Town – Thursday specials', url: 'https://secretcapetown.co.za/thursday-food-specials-in-cape-town/', kind: 'listing', checked: '2026-12-13' },
+  'secretct-sat': { label: 'Secret Cape Town – Saturday specials', url: 'https://secretcapetown.co.za/saturday-food-specials-in-cape-town/', kind: 'listing', checked: '2026-12-13' },
+  'secretct-sun': { label: 'Secret Cape Town – Sunday specials', url: 'https://secretcapetown.co.za/sunday-food-specials-in-cape-town/', kind: 'listing', checked: '2026-12-13' },
+  'secretct-daily': { label: 'Secret Cape Town – every-day specials', url: 'https://secretcapetown.co.za/everyday-specials-in-cape-town/', kind: 'listing', checked: '2026-12-13' },
+  'secretct-hh': { label: 'Secret Cape Town – happy hours', url: 'https://secretcapetown.co.za/happy-hour-specials-in-cape-town/', kind: 'listing', checked: '2026-12-13' },
+  'ls-stb': { label: 'LiveSpecials – Stellenbosch', url: 'https://livespecials.co.za/stellenbosch', kind: 'listing', checked: '2026-12-09' },
+  'ls-winelands': { label: 'LiveSpecials – Winelands', url: 'https://livespecials.co.za/region/winelands', kind: 'listing', checked: '2026-12-09' },
+  'ls-durbanville': { label: 'LiveSpecials – Durbanville', url: 'https://livespecials.co.za/durbanville', kind: 'listing', checked: '2026-12-09' },
+  'happyhours': { label: 'The Happy Hours (daily specials directory)', url: 'https://thehappyhours.co.za/', kind: 'listing', checked: null },
+  'wisemove': { label: 'WiseMove – budget restaurants in Stellenbosch (undated)', url: 'https://wisemove.co.za/post/affordable-restaurants-stellenbosch-for-student-budget', kind: 'press', checked: null },
+  'foodblog-ct': { label: 'FoodBlogCT – Cape Town specials', url: 'https://www.food-blog.co.za/cape-town-specials/', kind: 'press', checked: '2026-12-10' },
+  'rcz-stb': { label: 'Restaurants.co.za – Stellenbosch specials', url: 'https://www.restaurants.co.za/specials/western-cape/stellenbosch/order/date', kind: 'listing', checked: '2026-12-15' },
+  'rcz-dbv': { label: 'Restaurants.co.za – Durbanville specials', url: 'https://www.restaurants.co.za/specials/western-cape/durbanville', kind: 'listing', checked: '2026-12-15' },
+  'rcz-sw': { label: 'Restaurants.co.za – Somerset West specials', url: 'https://www.restaurants.co.za/specials/western-cape/somerset-west', kind: 'listing', checked: '2026-12-15' },
+  'insideguide': { label: 'Inside Guide – Cape Town restaurant specials', url: 'https://insideguide.co.za/cape-town/restaurant-specials/', kind: 'listing', checked: '2026-08-19' },
+
+  // Official pages checked during research on 15 Dec 2026
+  'off-ricks': { label: "Rick's Café Américain – specials page", url: 'https://rickscafe.co.za/specials', kind: 'official', checked: '2026-12-15' },
+  'off-blowfish': { label: 'Blowfish – specials page', url: 'https://blowfishrestaurant.co.za/specials/', kind: 'official', checked: '2026-12-15' },
+  'off-ironsteak': { label: 'Iron Steak – website', url: 'https://ironsteak.co.za/', kind: 'official', checked: '2026-12-15' },
+  'off-mythos': { label: 'Mythos – offers page', url: 'https://mythos.co.za/offers/', kind: 'official', checked: '2026-12-15' },
+  'off-hussar-date': { label: 'The Hussar Grill – Date Night', url: 'https://hussargrill.co.za/menu/date-night', kind: 'official', checked: '2026-12-15' },
+  'off-hussar-seasonal': { label: 'The Hussar Grill – Seasonal Lunch', url: 'https://hussargrill.co.za/menu/seasonal', kind: 'official', checked: '2026-12-15' },
+  'off-tigersmilk': { label: "Tiger's Milk – specials & offerings", url: 'https://www.tigersmilk.co.za/specials-offerings/', kind: 'official', checked: '2026-12-15' },
+  'off-bossa-hh': { label: 'Bossa – Stellenbosch happy hour menu', url: 'https://bossagoodtimes.com/south-africa/menus/happy-hour-menu-stellenbosch/', kind: 'official', checked: '2026-12-15' },
+};

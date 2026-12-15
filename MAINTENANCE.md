@@ -1,0 +1,49 @@
+# Keeping Smaak fresh
+
+## How freshness works without anyone touching it
+
+- **Expiry is automatic.** A special with an `until` date disappears from listings the day after, in the browser, even if nobody rebuilds the site. The next build moves it to the archive.
+- **Labels age automatically.** “Verified” turns into “Recently listed” after 30 days and “Check before you go” after 60 days unless re-checked. Old information can't masquerade as fresh.
+- **Public holidays** are in `data/areas.js` (through 2027). Add 2028 dates before the end of 2027.
+- **Bad data can't ship.** Netlify runs `npm test` before building. Any validation error (unknown venue, malformed time, missing source, coordinates outside the region, duplicate) fails the deploy and the previous version stays live.
+- **History is kept.** Every data change is a git commit; `data/changelog.json` records what changed in plain English; old ids are never reused.
+
+## The scheduled research run
+
+A Claude Code routine runs **daily at 05:00 SAST** against this repository:
+
+1. **Every day:** research one slice of the map (rotating through the 21 neighbourhoods so each gets visited at least every ~10 days), plus re-check the 15 specials with the oldest `checked` dates, starting with venues' own websites/menus/Instagram/booking pages.
+2. Edit `data/*.js`: add new specials, update prices/times, set `until` on ended deals, update `checked` dates on sources that still show the deal, add `note` where sources conflict. Never invent fields.
+3. Run `npm test`. If it fails, fix the data or drop the change. Never weaken validation to get green.
+4. Run `npm run release-notes` and commit to the **`data-refresh`** branch, keeping one pull request open against `main`. Netlify builds a Deploy Preview for it.
+5. **On Mondays:** if the pull request's checks pass, squash-merge it into `main`. Netlify then publishes the week's changes. If checks fail, leave it open and say why in the PR.
+
+So research happens daily and validated releases go live weekly, as briefed. Interrupted runs lose nothing: work sits on the branch until the next run picks it up, and `main` only changes through a passing merge.
+
+### Running it by hand
+
+Ask Claude in the project: *“Run the Smaak data refresh for Sea Point and Green Point”* (or any area), or edit `data/*.js` yourself and run:
+
+```bash
+npm test                  # must pass
+npm run release-notes     # writes the changelog entry
+git commit -am "Data: …" && git push
+```
+
+### Cost and switching it off
+
+Each run uses Claude usage on your plan; a daily run is roughly the cost of one medium research conversation. To reduce cost, change the routine to Mon/Wed/Fri, or pause it in Claude's scheduled tasks. The site keeps working (and keeps expiring old deals) with no runs at all; it just stops gaining new ones.
+
+## Research checklist for each special
+
+- Is the source dated and recent? Prefer the venue's own site, menu PDF, Instagram/Facebook post or DinePlan listing.
+- Which **branch**? A national promotion is only listed for branches a source names.
+- Price, what it serves, inclusions, days, times, start/end dates, booking, eligibility, exclusions (public holidays!).
+- Where sources disagree, use the venue's own figure and add a `note`.
+- Coordinates: use the street address; if you can only place it in the suburb, set `pin: 'area'`.
+
+## Known gaps to work on
+
+- Many listings rely on directories (LiveSpecials, Secret Cape Town, The Happy Hours). Upgrading them to venue-verified is the single biggest quality win.
+- Photography isn't included: we don't have rights to restaurant photos. The data model can take a `photo` field with a credit once venues supply images.
+- Some venue pins are approximate (dashed on the map).
