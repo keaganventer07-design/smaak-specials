@@ -18,10 +18,10 @@ export function draw(elId, list, { centre, zoom, near, onOpen, single, big }) {
   if (entry && entry.el !== el) { entry.map.remove(); maps.delete(elId); entry = null; }
   if (!entry) {
     const map = L.map(el, { zoomControl: false, attributionControl: true, scrollWheelZoom: big || !single, tap: true }).setView(centre, zoom);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    // OpenStreetMap's own tiles: free, no API key (CARTO now requires one on custom domains).
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      subdomains: 'abcd',
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>',
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     if (!single) L.control.zoom({ position: 'bottomright' }).addTo(map);
     const layer = L.layerGroup().addTo(map);
