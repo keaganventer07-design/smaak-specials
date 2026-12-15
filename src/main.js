@@ -53,6 +53,14 @@ let planState = { people: 4, budget: 500, when: 'today', kind: 'food' };
 let builtAt = null;
 
 // ── Boot ───────────────────────────────────────────────────────────
+// A photo that fails to load leaves its type block behind (or, on a detail cover, nothing).
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.closest('.ph')) return;
+  const fig = img.closest('.ph');
+  if (fig.classList.contains('d-ph')) fig.remove(); else img.remove();
+}, true);
+
 async function boot() {
   app.innerHTML = '<div class="loading"><p class="brand">Smaak<span class="brand-dot">.</span></p><p>Loading this week’s specials</p></div>';
   try {
