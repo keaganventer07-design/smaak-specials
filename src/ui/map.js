@@ -54,7 +54,7 @@ export function draw(elId, list, { centre, zoom, near, onOpen, single, big }) {
     bounds.push(v.geo);
   }
   if (near) {
-    L.circleMarker(near, { radius: 7, color: '#fff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).addTo(layer);
+    L.circleMarker(near, { radius: 7, color: '#F4EFE6', weight: 3, fillColor: '#C4351F', fillOpacity: 1 }).addTo(layer);
     bounds.push(near);
   }
   setTimeout(() => {
