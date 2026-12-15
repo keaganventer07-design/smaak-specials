@@ -1,0 +1,12 @@
+# Same headers as netlify.toml, for hosts that read a _headers file (Cloudflare Pages, Netlify).
+
+/data.json
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=()
