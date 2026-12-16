@@ -848,7 +848,7 @@ function renderAbout() {
     <p>Venue websites, menus and booking pages first. Then specials directories and local food publications that date their listings. A national chain promotion is only listed for a branch when a source names that branch.</p>
 
     <h2>Photos</h2>
-    <p>Photos show the venue or its food. They come from the venue’s own website or its booking and listing pages, and each one is credited on the special with a link to where it came from. Venues we don’t have a photo of yet are set in type. We don’t use stock photos or illustrations.</p>
+    <p>Every special has a photo of its food or drink. Where we can, it’s the venue’s own photo from its website or booking page. Otherwise it’s a real photo of the same kind of dish or drink, from another restaurant’s page or from Wikimedia Commons. Each photo is credited on the special with a link to where it came from. We don’t use illustrations.</p>
 
     <h2>What we don’t do</h2>
     <ul>

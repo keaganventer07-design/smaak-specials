@@ -45,5 +45,5 @@ Each run uses Claude usage on your plan; a daily run is roughly the cost of one 
 ## Known gaps to work on
 
 - Many listings rely on directories (LiveSpecials, Secret Cape Town, The Happy Hours). Upgrading them to venue-verified is the single biggest quality win.
-- Photography isn't included: we don't have rights to restaurant photos. The data model can take a `photo` field with a credit once venues supply images.
+- Photos: every special shows its food or drink. `src/lib/special-photos.js` maps each special id to a photo in `public/photos/specials/` (WebP, at most 1200px wide); venue photos are in `src/lib/photos.js`. When you add a special, add its photo too: the venue's own photo of that dish or drink from its website or booking page if there is one; otherwise a real photo of the same kind of dish or drink from another restaurant's page or Wikimedia Commons, marked `similar: true`. Credit each one and link its source. No illustrations, AI images, logos or posters. Until a new special has its own entry, the card borrows a photo of the same kind of food or drink by tag (`photoOf` in `src/ui/render.js`).
 - Some venue pins are approximate (dashed on the map).

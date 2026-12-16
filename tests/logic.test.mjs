@@ -1,7 +1,7 @@
 // Run with: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { sastFromMs, appliesOn, liveStatus, daysLabel, nthOfMonth, dayOf, nextDate } from '../src/lib/time.js';
 import { perPerson, savingPct, valueScore, priceDisplay, freshness, outlayLine } from '../src/lib/value.js';
 import { enrich, applyFilters, parseQuery, plan } from '../src/lib/query.js';
@@ -120,6 +120,15 @@ test('every special has a resolvable venue inside its region', () => {
   for (const s of DB.specials) {
     assert.ok(s.venueObj, s.id);
     assert.ok(['stellenbosch', 'cape-town'].includes(s.region));
+  }
+});
+
+test('every special shows a photo of food or drink, and every photo file exists', async () => {
+  const { photoOf } = await import('../src/ui/render.js');
+  for (const s of DB.specials) {
+    const ph = photoOf(s);
+    assert.ok(ph, `${s.id} has no photo`);
+    assert.ok(existsSync(new URL(`../public${ph.src}`, import.meta.url)), `${s.id}: ${ph.src} is missing`);
   }
 });
 
