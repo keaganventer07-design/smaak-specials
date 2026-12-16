@@ -83,6 +83,18 @@
   "validFrom": null,
   "checked": "2026-12-09"
  },
+ "java-sirloin-wine": {
+  "title": "Sirloin, chips + glass of house wine: R119",
+  "venue": "java-stellenbosch",
+  "price": 119,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "21:30",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-28"
+ },
  "java-weekend-sirloin": {
   "title": "200g sirloin meal with wine and dessert: R149",
   "venue": "java-stellenbosch",
@@ -106,6 +118,18 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-09-17"
+ },
+ "basic-bistro-breakfast": {
+  "title": "Weekday breakfast special: R65",
+  "venue": "basic-bistro",
+  "price": 65,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri",
+  "from": "07:30",
+  "to": "11:00",
+  "until": "2027-06-01",
+  "validFrom": null,
+  "checked": "2026-12-09"
  },
  "basic-bistro-curry": {
   "title": "Chicken curry special: R125",
@@ -405,7 +429,19 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
+ },
+ "hussar-stb-ribs": {
+  "title": "Hussar Classics rib special: R359 pp",
+  "venue": "hussar-stellenbosch",
+  "price": 359,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "23:00",
+  "until": "2027-01-31",
+  "validFrom": null,
+  "checked": "2026-12-09"
  },
  "hussar-stb-lunch-paused": {
   "title": "Seasonal lunch: any 2 courses R199 (returns 11 Jan 2027)",
@@ -417,7 +453,7 @@
   "to": null,
   "until": null,
   "validFrom": "2027-01-11",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  "lepommier-pizza-wine": {
   "title": "Pizza & wine pairing: R170 pp",
@@ -921,7 +957,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  "hussar-mouille-date": {
   "title": "Tuesday date night: 2 courses for two + wine, R525",
@@ -933,7 +969,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  "hussar-grandwest-date": {
   "title": "Date night (Tue & Thu): 2 courses for two + wine, R525",
@@ -945,7 +981,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  "hussar-campsbay-cocktails": {
   "title": "Sunday 2-for-1 cocktails with a main",
@@ -1164,7 +1200,7 @@
   "checked": "2026-12-13"
  },
  "extrablatt-lunch": {
-  "title": "Weekday set lunch: R99",
+  "title": "Weekday lunch specials: R99",
   "venue": "cafe-extrablatt",
   "price": 99,
   "deal": null,
@@ -1173,10 +1209,10 @@
   "to": "14:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-13"
+  "checked": "2026-12-16"
  },
  "extrablatt-monday-pizza": {
-  "title": "Monday Madness pizza bundle: R277",
+  "title": "Monday Madness: two pizzas for R277",
   "venue": "cafe-extrablatt",
   "price": 277,
   "deal": null,
@@ -1185,7 +1221,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-13"
+  "checked": "2026-12-16"
  },
  "beerhouse-daily": {
   "title": "Daily changing food specials",
@@ -1264,7 +1300,7 @@
   "venue": "clarkes",
   "price": 99,
   "deal": null,
-  "days": "tue",
+  "days": "tue,wed",
   "from": "16:00",
   "to": "18:00",
   "until": null,
@@ -1276,7 +1312,7 @@
   "venue": "aiko-bree",
   "price": 299,
   "deal": null,
-  "days": "tue",
+  "days": "tue,wed",
   "from": "12:00",
   "to": "21:00",
   "until": null,
@@ -1312,7 +1348,7 @@
   "venue": "ritas-kloof",
   "price": null,
   "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"margaritas\"}",
-  "days": "tue",
+  "days": "tue,wed",
   "from": "17:00",
   "to": "19:00",
   "until": null,
@@ -1348,7 +1384,7 @@
   "venue": "fable-bar",
   "price": 150,
   "deal": null,
-  "days": "tue",
+  "days": "tue,wed",
   "from": "12:00",
   "to": "16:00",
   "until": null,
@@ -1356,28 +1392,28 @@
   "checked": null
  },
  "redsofa-toastie": {
-  "title": "Early breakfast toastie: R79",
+  "title": "Early breakfast toastie + coffee: R79",
   "venue": "red-sofa",
   "price": 79,
   "deal": null,
-  "days": "tue",
+  "days": "daily",
   "from": "08:00",
   "to": "09:00",
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-16"
  },
  "redsofa-burger-beer": {
-  "title": "Burger + beer: R180",
+  "title": "Cheeseburger + pint: R185",
   "venue": "red-sofa",
-  "price": 180,
+  "price": 185,
   "deal": null,
-  "days": "tue",
+  "days": "daily",
   "from": "16:00",
   "to": "18:00",
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-16"
  },
  "woodlands-sip": {
   "title": "Sip & Supper Tuesday: drink on the house",
@@ -1667,6 +1703,30 @@
   "validFrom": null,
   "checked": "2026-12-13"
  },
+ "office-wed-sirloins": {
+  "title": "Wednesday date night: free wine with two sirloins",
+  "venue": "the-office-sp",
+  "price": null,
+  "deal": "{\"type\":\"free\",\"item\":\"bottle of wine\",\"with\":\"two sirloins\"}",
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": null
+ },
+ "woodlands-pasta-wed": {
+  "title": "Pasta Wednesday: half-price pasta",
+  "venue": "woodlands-eatery",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"pasta\"}",
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": null
+ },
  "upperquay-platter": {
   "title": "Bayside platter: R249",
   "venue": "upper-quay",
@@ -1780,7 +1840,7 @@
   "venue": "una-mas",
   "price": 90,
   "deal": null,
-  "days": "tue",
+  "days": "tue,wed",
   "from": "12:00",
   "to": "17:00",
   "until": null,
@@ -1804,7 +1864,7 @@
   "venue": "london-road-bistro",
   "price": 255,
   "deal": null,
-  "days": "tue",
+  "days": "tue,wed",
   "from": null,
   "to": null,
   "until": null,
@@ -1812,16 +1872,16 @@
   "checked": null
  },
  "mischu-benny": {
-  "title": "Eggs Benedict + cappuccino: R119",
+  "title": "Eggs Benedict + coffee: R119",
   "venue": "mischu",
   "price": 119,
   "deal": null,
-  "days": "tue",
+  "days": "daily",
   "from": "06:45",
   "to": "15:00",
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2025-04-07"
  },
  "hugo-braai": {
   "title": "Weekend HSC braai from R120",
@@ -2541,6 +2601,6 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  }
 }
