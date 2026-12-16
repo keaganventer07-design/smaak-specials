@@ -60,4 +60,4 @@ Older addresses forward to it, keeping the `#/...` part of shared links:
 
 ## Credits
 
-Map data and tiles © OpenStreetMap contributors. Fonts: Fraunces and Inter (SIL OFL). Venue photos come from each venue’s own website or booking page and are credited on each special.
+Map data and tiles © OpenStreetMap contributors. Fonts: Fraunces and Inter (SIL OFL). Photos come from each venue’s own website or booking page where it has one; otherwise they are real photos of the same kind of dish or drink from another restaurant’s page or Wikimedia Commons. Each is credited on its special.

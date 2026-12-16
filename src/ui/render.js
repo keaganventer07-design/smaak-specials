@@ -2,6 +2,7 @@ import { daysLabel, timeLabel, fmtDate, daysBetween, appliesOn, WEEK_ORDER, DAY_
 import { STATUS, outlayLine } from '../lib/value.js';
 import { ui } from './icons.js';
 import { photos } from '../lib/photos.js';
+import { specialPhotos } from '../lib/special-photos.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const money = (n) => (n == null ? '—' : `R${Number.isInteger(n) ? n.toLocaleString('en-ZA') : n.toFixed(2)}`);
@@ -21,11 +22,18 @@ function areaText(sp) {
   const v = sp.venueObj;
   return `${v.areaObj.short}, ${v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town'}`;
 }
-// ── Photos: the venue's own pictures, kept outside the data schema ──
-export const photoOf = (sp) => photos[sp.venue] || null;
+// ── Photos, kept outside the data schema ──
+// Every special shows its food or drink. Its own entry in special-photos.js wins (stand-ins of the same
+// kind of dish carry `similar: true`; the detail sheet's credit says where each came from).
+// A special added since then borrows a photo of the same kind of food or drink by tag, then the venue's photo,
+// then a general food or drink photo, so no card is left without one.
+const TAG_PHOTO = [['sushi', 'yatai-bento'], ['burger', 'dubliner-burgers'], ['pizza', 'java-wed-pizza'], ['steak', 'manna-sirloin'], ['mexican', 'chingadas-taco'], ['pasta', 'claycafe-date-wed'], ['seafood', 'gallo-platter'], ['grill', 'cognito-ribs'], ['breakfast', 'westcoast-breakfast'], ['sunday-lunch', 'littlestream-roast'], ['coffee', 'blackbox-earlybird'], ['dessert', 'dailycoffee-cake'], ['tapas', 'simply-greek-mezze'], ['cocktails', 'therapy-cocktails'], ['beer', 'shackleton-beers'], ['wine', 'stbkitchen-pizza-wine']];
+const borrowed = (sp) => specialPhotos[(TAG_PHOTO.find(([t]) => sp.tags.includes(t)) || [])[1]];
+const general = (sp) => specialPhotos[sp.kind === 'drink' ? 'hacienda-hh' : 'durbanvillehills-dinner'];
+export const photoOf = (sp) => specialPhotos[sp.id] || borrowed(sp) || photos[sp.venue] || general(sp) || null;
 const CAT_WORD = [['burger', 'Burgers'], ['pizza', 'Pizza'], ['sushi', 'Sushi'], ['steak', 'Steak'], ['grill', 'Grill'], ['seafood', 'Seafood'], ['pasta', 'Pasta'], ['mexican', 'Tacos'], ['breakfast', 'Breakfast'], ['brunch', 'Brunch'], ['sunday-lunch', 'Sunday lunch'], ['coffee', 'Coffee'], ['dessert', 'Dessert'], ['cocktails', 'Cocktails'], ['beer', 'Beer'], ['wine', 'Wine'], ['happy-hour', 'Happy hour'], ['tapas', 'Tapas'], ['buffet', 'Buffet'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
 const catWord = (sp) => (CAT_WORD.find(([t]) => sp.tags.includes(t)) || [null, sp.kind === 'drink' ? 'Drinks' : 'Food'])[1];
-/** A photo when the venue has one. In a section where other cards have photos, a type block keeps the rhythm. */
+/** The special’s photo. Should one ever be missing, a type block keeps the rhythm in a section where other cards have photos. */
 function visual(sp, ctx = {}, cls = '') {
   const ph = photoOf(sp);
   if (ph) return `<figure class="ph${cls ? ` ${cls}` : ''}"><span class="ph-word" aria-hidden="true">${esc(catWord(sp))}.</span><img src="${esc(ph.src)}" alt="${esc(ph.alt || `At ${sp.venueObj.name}`)}" width="1200" height="900" loading="${ctx.eager ? 'eager' : 'lazy'}" decoding="async"></figure>`;
@@ -177,8 +185,10 @@ export function featureCard({ sp, live }, ctx) {
 }
 
 export function quoteCard({ sp }, ctx) {
-  return `<article class="quote card grain" ${cardAttrs(sp)}>
+  const ph = photoOf(sp);
+  return `<article class="quote card grain${ph ? ' has-ph' : ''}" ${cardAttrs(sp)}>
     <p class="kicker">${esc(ctx.label)}\u00A0· ${esc(placeOf(sp, ctx.wide))}\u00A0· ${esc(whenText(sp))}</p>
+    ${ph ? visual(sp, ctx, 'quote-ph') : ''}
     <p class="price quote-deal"${lenAttr(sp.priceShow.main)}>${priceHTML(sp.priceShow.main)}</p>
     <div class="quote-body">
       ${sp.priceShow.sub ? `<p class="sub">${esc(sp.priceShow.sub)}</p>` : ''}
