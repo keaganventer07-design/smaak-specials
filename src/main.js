@@ -687,6 +687,16 @@ function downloadIcs(sp) {
 async function drawMap(list, elId, opts = {}) {
   try {
     mapMod = mapMod || (await import('./ui/map.js'));
+  } catch (e) {
+    // A page opened before an update asks for the old map file, which the update removed.
+    // Reload once to pick up the new version; if that doesn't help, say so below.
+    let tried = true;
+    try { tried = sessionStorage.getItem('smaak:map-reload') === '1'; if (!tried) sessionStorage.setItem('smaak:map-reload', '1'); } catch { /* private mode */ }
+    if (!tried && navigator.onLine !== false) { location.reload(); return; }
+  }
+  try {
+    if (!mapMod) throw new Error('map module unavailable');
+    try { sessionStorage.removeItem('smaak:map-reload'); } catch { /* private mode */ }
     const region = DB.regions.find((r) => r.id === (scope === 'all' ? 'cape-town' : scope));
     const focus = subArea ? DB.areas.find((a) => a.id === subArea) : null;
     mapMod.draw(elId, list, { centre: focus?.centre || region.centre, zoom: focus ? 14 : scope === 'all' ? 10 : region.zoom, near: F.near, onOpen: (id) => { location.hash = `#/s/${id}`; }, ...opts });
