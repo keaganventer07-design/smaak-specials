@@ -3,5 +3,27 @@
     "date": "2026-12-15",
     "summary": "First release: 212 specials at 156 venues",
     "items": []
+  },
+  {
+    "date": "2026-12-16",
+    "summary": "5 new, 11 changed, 0 ended or removed, 6 re-checked with no change",
+    "items": [
+      "New: Sirloin, chips + glass of house wine: R119 – Java Café & Bistro",
+      "New: Weekday breakfast special: R65 – Basic Bistro",
+      "New: Hussar Classics rib special: R359 pp – The Hussar Grill (Stellenbosch)",
+      "Changed: Weekday lunch specials: R99 – Café Extrablatt (description updated)",
+      "Changed: Monday Madness: two pizzas for R277 – Café Extrablatt (description updated)",
+      "Changed: R99 beer jugs – Clarke's Bar & Dining Room (days tue → tue,wed)",
+      "Changed: All-you-can-eat sushi: R299 – Aiko Sushi (Bree Street) (days tue → tue,wed)",
+      "Changed: Social hour: half-price margaritas – Rita's Cocktail Club (days tue → tue,wed)",
+      "Changed: Fable Fix lunch: R150 – fable cocktail bar (days tue → tue,wed)",
+      "Changed: Early breakfast toastie + coffee: R79 – Red Sofa Café & Deli (days tue → daily)",
+      "Changed: Cheeseburger + pint: R185 – Red Sofa Café & Deli (price R180 → R185; days tue → daily)",
+      "New: Wednesday date night: free wine with two sirloins – The Office",
+      "New: Pasta Wednesday: half-price pasta – The Woodlands Eatery",
+      "Changed: Lunchtime margaritas: R90 – Una Más Mezcalería (days tue → tue,wed)",
+      "Changed: Two burgers: R255 – London Road Bistro (days tue → tue,wed)",
+      "Changed: Eggs Benedict + coffee: R119 – mischu (days tue → daily)"
+    ]
   }
 ]
