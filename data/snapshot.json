@@ -9,7 +9,7 @@
   "to": null,
   "until": "2029-03-10",
   "validFrom": null,
-  "checked": "2026-12-13"
+  "checked": "2026-12-15"
  },
  "hudsons-stb-meatfree-monday": {
   "title": "Meat-free Monday: half-price plant-based burgers",
@@ -21,7 +21,7 @@
   "to": null,
   "until": "2029-02-21",
   "validFrom": null,
-  "checked": "2026-12-13"
+  "checked": "2026-12-15"
  },
  "hudsons-stb-happy-hour": {
   "title": "Weekday happy hour: 30% off",
@@ -31,9 +31,9 @@
   "days": "mon,tue,wed,thu,fri",
   "from": "16:30",
   "to": "18:30",
-  "until": null,
+  "until": "2027-04-21",
   "validFrom": null,
-  "checked": "2026-12-13"
+  "checked": "2026-12-15"
  },
  "vendettas-date-night": {
   "title": "Date night for two: R305",
@@ -45,7 +45,19 @@
   "to": "21:30",
   "until": "2027-09-24",
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-15"
+ },
+ "vendettas-happy-hour": {
+  "title": "Weekday happy hour: 30% off",
+  "venue": "vendettas-stellenbosch",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":30,\"on\":\"happy-hour menu\"}",
+  "days": "mon,tue,wed,thu,fri",
+  "from": "16:30",
+  "to": "18:30",
+  "until": "2028-11-18",
+  "validFrom": null,
+  "checked": "2026-12-15"
  },
  "vendettas-aperol-sunday": {
   "title": "Aperol Spritz Sundays: 50% off",
@@ -57,7 +69,7 @@
   "to": null,
   "until": "2028-05-10",
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-15"
  },
  "java-wed-pizza": {
   "title": "Any pizza for R89",
@@ -189,7 +201,19 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-04"
+ },
+ "dorp-bar-burgers-tue": {
+  "title": "Tuesday burger & chips special: R300",
+  "venue": "dorp-bar",
+  "price": 300,
+  "deal": null,
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-16"
  },
  "cognito-steak": {
   "title": "Any steak with chips and a side: R145",
@@ -681,7 +705,7 @@
   "to": "20:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-10"
  },
  "spekbone-seafood": {
   "title": "Friday seafood feast for two: R950",
@@ -1281,7 +1305,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-08-19"
+  "checked": "2026-12-17"
  },
  "arnolds-hh": {
   "title": "“Happy 4 Hours”: drinks & snack boards",
@@ -1989,7 +2013,7 @@
   "to": "16:00",
   "until": "2026-12-27",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-15"
  },
  "mexicola-thirsty": {
   "title": "Thirsty Thursday: 2-for-1",

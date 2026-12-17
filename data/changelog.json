@@ -25,5 +25,14 @@
       "Changed: Two burgers: R255 – London Road Bistro (days tue → tue,wed)",
       "Changed: Eggs Benedict + coffee: R119 – mischu (days tue → daily)"
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "summary": "2 new, 1 changed, 0 ended or removed, 8 re-checked with no change",
+    "items": [
+      "Changed: Weekday happy hour: 30% off – Hudsons The Burger Joint (Stellenbosch) (end date none → 2027-04-21)",
+      "New: Weekday happy hour: 30% off – Vendetta's Pizzeria",
+      "New: Tuesday burger & chips special: R300 – DORP Bar"
+    ]
   }
 ]
