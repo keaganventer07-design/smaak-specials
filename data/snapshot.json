@@ -309,7 +309,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-07"
  },
  "kapstadt-stb-kids": {
   "title": "Sunday: kids eat free",
@@ -333,7 +333,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-07"
  },
  "happyfolks-stb-burger": {
   "title": "Monday burger: R94",
@@ -345,7 +345,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-14"
  },
  "happyfolks-stb-pizza": {
   "title": "Wednesday pizza: classic R96",
@@ -357,7 +357,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-07"
  },
  "happyfolks-stb-date": {
   "title": "Thursday date-night platter for two: R234",
@@ -369,7 +369,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-07"
  },
  "happyfolks-stb-kids": {
   "title": "Sunday: kids eat free",
@@ -381,7 +381,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-07"
  },
  "bossa-stb-kids": {
   "title": "Wednesday: kids eat free",
@@ -393,7 +393,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-29"
  },
  "bossa-stb-date": {
   "title": "Thursday date night: 3 courses for two, R495",
@@ -405,7 +405,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-18"
  },
  "bossa-stb-pizza-sunday": {
   "title": "Pizza Sunday: R99",
@@ -417,7 +417,31 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-18"
+ },
+ "bossa-stb-burger-monday": {
+  "title": "Burger Monday: R95",
+  "venue": "bossa-stellenbosch",
+  "price": 95,
+  "deal": null,
+  "days": "mon",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-18"
+ },
+ "bossa-stb-tempting-tuesday": {
+  "title": "Tempting Tuesday: mushroom-melt mains from R145",
+  "venue": "bossa-stellenbosch",
+  "price": 145,
+  "deal": null,
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-18"
  },
  "bossa-stb-happy-hour": {
   "title": "Happy hour: 25% off cocktails & wine, R36 draughts",
@@ -441,7 +465,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-17"
  },
  "hussar-stb-date": {
   "title": "Tuesday date night: 2 courses for two + wine, R525",
@@ -453,7 +477,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-16"
+  "checked": "2026-12-18"
  },
  "hussar-stb-ribs": {
   "title": "Hussar Classics rib special: R359 pp",
@@ -646,18 +670,6 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-12-09"
- },
- "jordan-smeul": {
-  "title": "Collaboration dinner with wine pairing: R995 pp",
-  "venue": "jordan",
-  "price": 995,
-  "deal": null,
-  "days": "thu",
-  "from": "18:30",
-  "to": null,
-  "until": "2026-12-17",
-  "validFrom": null,
-  "checked": "2026-11-24"
  },
  "legrandjardin-grazing": {
   "title": "Sunday grazing: 3 courses R750 pp",
@@ -981,7 +993,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-16"
+  "checked": "2026-12-18"
  },
  "hussar-mouille-date": {
   "title": "Tuesday date night: 2 courses for two + wine, R525",
@@ -993,7 +1005,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-16"
+  "checked": "2026-12-18"
  },
  "hussar-grandwest-date": {
   "title": "Date night (Tue & Thu): 2 courses for two + wine, R525",
@@ -1005,7 +1017,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-16"
+  "checked": "2026-12-18"
  },
  "hussar-campsbay-cocktails": {
   "title": "Sunday 2-for-1 cocktails with a main",
@@ -1439,18 +1451,6 @@
   "validFrom": null,
   "checked": "2026-12-16"
  },
- "woodlands-sip": {
-  "title": "Sip & Supper Tuesday: drink on the house",
-  "venue": "woodlands-eatery",
-  "price": null,
-  "deal": "{\"type\":\"free\",\"item\":\"a drink\",\"with\":\"supper\"}",
-  "days": "tue",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": null
- },
  "mesopotamia-hh": {
   "title": "Weekday 2-for-1 cocktails",
   "venue": "mesopotamia",
@@ -1739,17 +1739,17 @@
   "validFrom": null,
   "checked": null
  },
- "woodlands-pasta-wed": {
-  "title": "Pasta Wednesday: half-price pasta",
+ "woodlands-sagra-chamonix": {
+  "title": "Sagra pairing night with Chamonix: R495 pp",
   "venue": "woodlands-eatery",
-  "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"pasta\"}",
+  "price": 495,
+  "deal": null,
   "days": "wed",
   "from": null,
   "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": null
+  "until": "2027-01-27",
+  "validFrom": "2027-01-27",
+  "checked": "2026-12-18"
  },
  "upperquay-platter": {
   "title": "Bayside platter: R249",
@@ -1857,7 +1857,7 @@
   "to": null,
   "until": "2028-12-30",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-15"
  },
  "unamas-margaritas": {
   "title": "Lunchtime margaritas: R90",
@@ -1917,7 +1917,7 @@
   "to": "17:00",
   "until": "2026-12-27",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-15"
  },
  "jackskye-oysters": {
   "title": "4 oysters + 2 glasses of bubbly: R199",
@@ -1953,7 +1953,7 @@
   "to": "16:00",
   "until": "2027-05-01",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-15"
  },
  "stepbrothers-lamb": {
   "title": "Lamb spit Sunday: R430",
@@ -2625,6 +2625,6 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-16"
+  "checked": "2026-12-18"
  }
 }

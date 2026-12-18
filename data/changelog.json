@@ -34,5 +34,17 @@
       "New: Weekday happy hour: 30% off – Vendetta's Pizzeria",
       "New: Tuesday burger & chips special: R300 – DORP Bar"
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "summary": "3 new, 0 changed, 3 ended or removed, 18 re-checked with no change",
+    "items": [
+      "New: Burger Monday: R95 – Bossa (Stellenbosch)",
+      "New: Tempting Tuesday: mushroom-melt mains from R145 – Bossa (Stellenbosch)",
+      "New: Sagra pairing night with Chamonix: R495 pp – The Woodlands Eatery",
+      "Ended: Collaboration dinner with wine pairing: R995 pp – The Jordan Restaurant (ended 2026-12-17)",
+      "Ended: Sip & Supper Tuesday: drink on the house – The Woodlands Eatery (ended 2026-09-30)",
+      "Ended: Pasta Wednesday: half-price pasta – The Woodlands Eatery (ended 2026-09-30)"
+    ]
   }
 ]

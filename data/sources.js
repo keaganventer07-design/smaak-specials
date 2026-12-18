@@ -29,7 +29,7 @@ export const sources = {
   'off-blowfish': { label: 'Blowfish – specials page', url: 'https://blowfishrestaurant.co.za/specials/', kind: 'official', checked: '2026-12-15' },
   'off-ironsteak': { label: 'Iron Steak – website', url: 'https://ironsteak.co.za/', kind: 'official', checked: '2026-12-15' },
   'off-mythos': { label: 'Mythos – offers page', url: 'https://mythos.co.za/offers/', kind: 'official', checked: '2026-12-15' },
-  'off-hussar-date': { label: 'The Hussar Grill – Date Night', url: 'https://hussargrill.co.za/menu/date-night', kind: 'official', checked: '2026-12-16' },
+  'off-hussar-date': { label: 'The Hussar Grill – Date Night', url: 'https://hussargrill.co.za/menu/date-night', kind: 'official', checked: '2026-12-18' },
   'off-hussar-seasonal': { label: 'The Hussar Grill – Seasonal Lunch', url: 'https://hussargrill.co.za/menu/seasonal', kind: 'official', checked: '2026-12-16' },
   'off-tigersmilk': { label: "Tiger's Milk – specials & offerings", url: 'https://www.tigersmilk.co.za/specials-offerings/', kind: 'official', checked: '2026-12-15' },
   'off-bossa-hh': { label: 'Bossa – Stellenbosch happy hour menu', url: 'https://bossagoodtimes.com/south-africa/menus/happy-hour-menu-stellenbosch/', kind: 'official', checked: '2026-12-15' },
