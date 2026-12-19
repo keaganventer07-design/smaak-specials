@@ -141,7 +141,7 @@
   "to": "11:00",
   "until": "2027-06-01",
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-13"
  },
  "basic-bistro-curry": {
   "title": "Chicken curry special: R125",
@@ -635,17 +635,17 @@
   "validFrom": null,
   "checked": "2026-12-09"
  },
- "plenitude-pairing": {
-  "title": "Friday food & wine match: R210 pp",
-  "venue": "plenitude",
-  "price": 210,
-  "deal": null,
-  "days": "fri",
-  "from": "18:00",
-  "to": "20:00",
-  "until": "2026-12-18",
-  "validFrom": null,
-  "checked": "2026-12-09"
+ "plato-paradyskloof-freezo": {
+  "title": "Advent offer: 20% off a Freezo",
+  "venue": "plato-paradyskloof",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":20,\"on\":\"standard Freezo\"}",
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": "2026-12-24",
+  "validFrom": "2026-12-23",
+  "checked": "2026-11-26"
  },
  "kleinalto-canape": {
   "title": "Summer canapé & wine pairing: R275 pp",
@@ -1404,16 +1404,40 @@
   "checked": "2026-12-13"
  },
  "mamacitas-kloof-hh": {
-  "title": "Happy hour (3–6pm)",
+  "title": "Daily happy hour (4–5pm)",
   "venue": "mamacitas-kloof",
   "price": null,
   "deal": "{\"type\":\"pct\",\"pct\":null,\"on\":\"happy-hour drinks\"}",
   "days": "daily",
+  "from": "16:00",
+  "to": "17:00",
+  "until": "2027-02-28",
+  "validFrom": null,
+  "checked": "2026-12-19"
+ },
+ "mamacitas-kloof-burger-monday": {
+  "title": "Burger Monday: free beer or margarita with a burger",
+  "venue": "mamacitas-kloof",
+  "price": null,
+  "deal": "{\"type\":\"free\",\"item\":\"beer or margarita\",\"with\":\"any burger\"}",
+  "days": "mon",
+  "from": null,
+  "to": null,
+  "until": "2027-04-25",
+  "validFrom": null,
+  "checked": "2026-12-19"
+ },
+ "mamacitas-kloof-taco-tuesday": {
+  "title": "Taco Tuesday: R65 tacos",
+  "venue": "mamacitas-kloof",
+  "price": 65,
+  "deal": null,
+  "days": "tue",
   "from": "15:00",
   "to": "18:00",
-  "until": null,
+  "until": "2027-04-27",
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-19"
  },
  "fable-fix": {
   "title": "Fable Fix lunch: R150",
@@ -2049,7 +2073,7 @@
   "to": null,
   "until": "2028-04-29",
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-15"
  },
  "lebanese-falafel": {
   "title": "2 falafel sandwiches: R79",
@@ -2064,16 +2088,28 @@
   "checked": "2026-12-13"
  },
  "moyo-seniors": {
-  "title": "Tuesday senior-citizen menus",
+  "title": "Tuesday seniors’ menu from R89, free tea or coffee",
   "venue": "moyo-kirstenbosch",
-  "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":null,\"on\":\"pensioner menus\"}",
+  "price": 89,
+  "deal": "{\"type\":\"free\",\"item\":\"tea or coffee\",\"with\":\"every meal\"}",
   "days": "tue",
   "from": null,
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-13"
+  "checked": "2026-12-19"
+ },
+ "moyo-christmas-buffet": {
+  "title": "Christmas Day buffet with garden entry: R1,250",
+  "venue": "moyo-kirstenbosch",
+  "price": 1250,
+  "deal": null,
+  "days": "fri",
+  "from": null,
+  "to": null,
+  "until": "2026-12-25",
+  "validFrom": "2026-12-25",
+  "checked": "2026-12-19"
  },
  "barristers-monday": {
   "title": "Monday night 2-for-1 mains",
