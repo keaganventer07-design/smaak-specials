@@ -38,5 +38,10 @@ export const sources = {
   'off-extrablatt': { label: 'Café Extrablatt – website specials', url: 'https://cafe-extrablatt.co.za', kind: 'official', checked: '2026-12-16' },
   'off-redsofa': { label: 'Red Sofa Café – café specials page', url: 'https://redsofa.co.za/cafe-specials/', kind: 'official', checked: '2026-12-16' },
   'ls-stb-listing': { label: 'LiveSpecials – Stellenbosch (checked against venue listing)', url: 'https://livespecials.co.za/stellenbosch', kind: 'listing', checked: '2026-12-09' },
+  // Checked during research on 19 Dec 2026
+  'off-moyo-pensioners': { label: 'Moyo Kirstenbosch – Pensioners Menu 2026 (via Kirstenbosch/SANBI)', url: 'https://www.sanbi.org/wp-content/uploads/2026/03/MOYO-Pensioners-Menu-2026.pdf', kind: 'official', checked: '2026-12-19' },
+  'off-moyo-xmas': { label: 'Moyo Kirstenbosch – Christmas Day Buffet 2026 menu (via Kirstenbosch/SANBI)', url: 'https://www.sanbi.org/wp-content/uploads/2026/03/MOYO-Christmas-Menu-2026.pdf', kind: 'official', checked: '2026-12-19' },
+  'rcz-newlands': { label: 'Restaurants.co.za – Newlands specials', url: 'https://www.restaurants.co.za/specials/western-cape/newlands', kind: 'listing', checked: '2026-12-19' },
+  'rcz-mamacitas-kloof': { label: "Restaurants.co.za – Mamacita's on Kloof specials", url: 'https://www.restaurants.co.za/mamacitas-on-kloof', kind: 'listing', checked: '2026-12-19' },
   'ls-stb-java-ig': { label: 'LiveSpecials – Stellenbosch (checked against venue Instagram)', url: 'https://livespecials.co.za/stellenbosch', kind: 'listing', checked: '2026-11-28' },
 };
