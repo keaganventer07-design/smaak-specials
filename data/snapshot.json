@@ -633,7 +633,7 @@
   "to": "21:00",
   "until": "2027-04-30",
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-12"
  },
  "plato-paradyskloof-freezo": {
   "title": "Advent offer: 20% off a Freezo",
@@ -1336,7 +1336,7 @@
   "venue": "clarkes",
   "price": 99,
   "deal": null,
-  "days": "tue,wed",
+  "days": "tue,wed,sun",
   "from": "16:00",
   "to": "18:00",
   "until": null,
@@ -1348,7 +1348,7 @@
   "venue": "aiko-bree",
   "price": 299,
   "deal": null,
-  "days": "tue,wed",
+  "days": "tue,wed,sun",
   "from": "12:00",
   "to": "21:00",
   "until": null,
@@ -1912,7 +1912,7 @@
   "venue": "london-road-bistro",
   "price": 255,
   "deal": null,
-  "days": "tue,wed",
+  "days": "tue,wed,sun",
   "from": null,
   "to": null,
   "until": null,
@@ -2217,7 +2217,7 @@
   "to": null,
   "until": "2026-12-24",
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-15"
  },
  "dimples-sushi": {
   "title": "Tuesday: half-price sushi",
