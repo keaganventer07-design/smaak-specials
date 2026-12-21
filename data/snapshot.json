@@ -549,7 +549,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-10-28"
  },
  "postcard-sunday-lunch": {
   "title": "Sunday lunch in the valley: 2 courses R465",
@@ -561,7 +561,7 @@
   "to": "16:00",
   "until": "2027-12-31",
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-15"
  },
  "duvin-wed-pizza": {
   "title": "2-for-1 large pizzas",
@@ -1557,7 +1557,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-10-11"
+  "checked": "2026-11-08"
  },
  "honeydora-brandy": {
   "title": "2 double brandy & Cokes: R69",
@@ -2183,18 +2183,6 @@
   "validFrom": null,
   "checked": "2026-11-19"
  },
- "shackleton-beers": {
-  "title": "Wednesday: 2 beers for R60",
-  "venue": "shackleton",
-  "price": 60,
-  "deal": null,
-  "days": "wed",
-  "from": "16:00",
-  "to": "18:00",
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-10-13"
- },
  "pizzaratto-pie": {
   "title": "Pie + Bashews: R45",
   "venue": "pizza-ratto",
@@ -2255,18 +2243,6 @@
   "validFrom": null,
   "checked": "2026-11-18"
  },
- "brasserie-pizza": {
-  "title": "Monday: half-price pizza",
-  "venue": "brasserie-tokai",
-  "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"pizzas\"}",
-  "days": "mon",
-  "from": "16:00",
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-10-07"
- },
  "cattlebaron-westlake-sunday": {
   "title": "Sunday lunch: R169 pp",
   "venue": "cattle-baron-westlake",
@@ -2302,6 +2278,78 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-28"
+ },
+ "limetree-xmas-eve": {
+  "title": "Christmas Eve dinner: 3 courses R495",
+  "venue": "lime-tree-bergvliet",
+  "price": 495,
+  "deal": null,
+  "days": "thu",
+  "from": "17:00",
+  "to": null,
+  "until": "2026-12-24",
+  "validFrom": "2026-12-24",
+  "checked": "2026-10-22"
+ },
+ "limetree-early-breakfast": {
+  "title": "Early breakfast: R60 (R85 with coffee)",
+  "venue": "lime-tree-bergvliet",
+  "price": 60,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": "09:30",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-09"
+ },
+ "chardonnay-uitsig-roast": {
+  "title": "Sunday roast + dessert: R195",
+  "venue": "chardonnay-deli-uitsig",
+  "price": 195,
+  "deal": null,
+  "days": "sun",
+  "from": "12:00",
+  "to": "17:30",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-10-29"
+ },
+ "brasserie-christmas-lunch": {
+  "title": "Christmas Day lunch: R975",
+  "venue": "brasserie-tokai",
+  "price": 975,
+  "deal": null,
+  "days": "fri",
+  "from": "12:00",
+  "to": "17:00",
+  "until": "2026-12-25",
+  "validFrom": "2026-12-25",
+  "checked": "2026-10-06"
+ },
+ "madeiras-burgers": {
+  "title": "Wednesday: 2 gourmet burgers R200",
+  "venue": "madeiras",
+  "price": 200,
+  "deal": null,
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-30"
+ },
+ "madeiras-lunch": {
+  "title": "R99 lunch specials",
+  "venue": "madeiras",
+  "price": 99,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "17:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-10"
  },
  "berthas-buttie": {
   "title": "Bacon & egg buttie: R45",
@@ -2507,18 +2555,6 @@
   "validFrom": null,
   "checked": "2026-12-13"
  },
- "heritage-sushi": {
-  "title": "Thursday 2-for-1 sushi",
-  "venue": "heritage-1702",
-  "price": null,
-  "deal": "{\"type\":\"bogo\",\"on\":\"sushi\"}",
-  "days": "thu",
-  "from": "16:00",
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-09-22"
- },
  "durbanvillehills-dinner": {
   "title": "Wednesday dinner: R395 pp",
   "venue": "durbanville-hills",
@@ -2567,29 +2603,17 @@
   "validFrom": null,
   "checked": "2026-12-15"
  },
- "rocomamas-dbv-waffles": {
-  "title": "Schweet Sunday: 2 waffles + 2 drinks, R129",
-  "venue": "rocomamas-durbanville",
-  "price": 129,
-  "deal": null,
-  "days": "sun",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-09-25"
- },
  "deoude-sirloin": {
-  "title": "200g sirloin + chips: R129",
+  "title": "Quiz night: 200g sirloin + chips, R129",
   "venue": "de-oude-social",
   "price": 129,
   "deal": null,
-  "days": "daily",
-  "from": null,
+  "days": "thu",
+  "from": "18:00",
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-09-23"
+  "checked": "2026-10-26"
  },
  "copperclub-platte-prawns": {
   "title": "Weekend prawns for two + bottle of rosé: R450",
@@ -2601,7 +2625,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-09-26"
+  "checked": "2026-11-13"
  },
  "threekitchens-sunday": {
   "title": "Sunday sessions: free mimosa with breakfast",
