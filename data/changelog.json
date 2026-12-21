@@ -68,5 +68,22 @@
       "Changed: All-you-can-eat sushi: R299 – Aiko Sushi (Bree Street) (days tue,wed → tue,wed,sun)",
       "Changed: Two burgers: R255 – London Road Bistro (days tue,wed → tue,wed,sun)"
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "summary": "6 new, 1 changed, 4 ended or removed, 4 re-checked with no change",
+    "items": [
+      "New: Christmas Eve dinner: 3 courses R495 – Lime Tree Café",
+      "New: Early breakfast: R60 (R85 with coffee) – Lime Tree Café",
+      "New: Sunday roast + dessert: R195 – Chardonnay Deli (Constantia Uitsig)",
+      "New: Christmas Day lunch: R975 – The Brasserie (Tokai)",
+      "New: Wednesday: 2 gourmet burgers R200 – Madeiras Bar & Bistro",
+      "New: R99 lunch specials – Madeiras Bar & Bistro",
+      "Changed: Quiz night: 200g sirloin + chips, R129 – De Oude Social Café (days daily → thu; times – → 18:00–)",
+      "Ended: Wednesday: 2 beers for R60 – Shackleton Brewing Company (ended 2026-12-20)",
+      "Ended: Monday: half-price pizza – The Brasserie (Tokai) (ended 2026-12-20)",
+      "Ended: Thursday 2-for-1 sushi – 1702 Heritage Kitchen (ended 2026-12-20)",
+      "Ended: Schweet Sunday: 2 waffles + 2 drinks, R129 – RocoMamas (Durbanville) (ended 2026-12-20)"
+    ]
   }
 ]
