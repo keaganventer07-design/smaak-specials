@@ -120,16 +120,16 @@
   "checked": "2026-12-09"
  },
  "devier-aperol-plates": {
-  "title": "Two Aperol Spritzes + two small plates: R249",
+  "title": "Two Aperol Spritzes + two small plates: R289",
   "venue": "de-vier",
-  "price": 249,
+  "price": 289,
   "deal": null,
-  "days": "daily",
+  "days": "mon,tue,wed,thu,fri,sat",
   "from": "15:00",
   "to": "18:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-09-17"
+  "checked": "2026-12-22"
  },
  "basic-bistro-breakfast": {
   "title": "Weekday breakfast special: R65",
@@ -573,7 +573,7 @@
   "to": "18:30",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-01"
  },
  "duvin-thu-burger": {
   "title": "2-for-1 burgers",
@@ -585,7 +585,7 @@
   "to": "18:30",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-01"
  },
  "duvin-fri-sushi": {
   "title": "2-for-1 sushi (selected menu)",
@@ -597,19 +597,19 @@
   "to": "18:30",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-01"
  },
  "duvin-sushi-wine": {
   "title": "Sushi & wine pairing: R220 pp",
   "venue": "du-vin",
   "price": 220,
   "deal": null,
-  "days": "daily",
+  "days": "wed,thu,fri,sat,sun",
   "from": null,
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-22"
  },
  "beyerskloof-chefs-table": {
   "title": "Friday chef’s table: R595 pp",
@@ -621,7 +621,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-11-11"
  },
  "kleinezalze-braai": {
   "title": "Friday night braai: R405 pp",
@@ -693,7 +693,7 @@
   "to": "14:30",
   "until": "2027-06-01",
   "validFrom": null,
-  "checked": "2026-12-09"
+  "checked": "2026-12-22"
  },
  "hazendal-carols": {
   "title": "Christmas Eve carols picnic: R1,500 pp",
@@ -705,7 +705,79 @@
   "to": null,
   "until": "2026-12-24",
   "validFrom": "2026-12-24",
-  "checked": "2026-12-15"
+  "checked": "2026-12-22"
+ },
+ "hazendal-garden-picnic": {
+  "title": "Festive garden picnic: R420 pp",
+  "venue": "hazendal",
+  "price": 420,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": "2026-12-31",
+  "validFrom": "2026-12-01",
+  "checked": "2026-12-22"
+ },
+ "hazendal-christmas-lunch": {
+  "title": "Seven-course Christmas lunch: R1,750 pp",
+  "venue": "hazendal",
+  "price": 1750,
+  "deal": null,
+  "days": "fri",
+  "from": "12:00",
+  "to": null,
+  "until": "2026-12-25",
+  "validFrom": "2026-12-25",
+  "checked": "2026-12-22"
+ },
+ "hazendal-nye-white": {
+  "title": "New Year’s Eve picnic in white: R1,800 pp",
+  "venue": "hazendal",
+  "price": 1800,
+  "deal": null,
+  "days": "thu",
+  "from": "19:00",
+  "to": null,
+  "until": "2026-12-31",
+  "validFrom": "2026-12-31",
+  "checked": "2026-12-22"
+ },
+ "kraal-waenhuis-lunch": {
+  "title": "Waenhuis lunch + 3 wines: R365 pp",
+  "venue": "kraal-joostenberg",
+  "price": 365,
+  "deal": null,
+  "days": "fri,sat,sun",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-22"
+ },
+ "kraal-farm-lunch": {
+  "title": "Three-course farm lunch: R590 pp",
+  "venue": "kraal-joostenberg",
+  "price": 590,
+  "deal": null,
+  "days": "fri,sat,sun",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-22"
+ },
+ "kleinjoostenberg-roast": {
+  "title": "Sunday roast: R245",
+  "venue": "klein-joostenberg",
+  "price": 245,
+  "deal": null,
+  "days": "sun",
+  "from": "12:00",
+  "to": "16:30",
+  "until": "2027-11-19",
+  "validFrom": null,
+  "checked": "2026-12-22"
  },
  "stbkitchen-pizza-wine": {
   "title": "Free glass of wine with any pizza",
@@ -1303,9 +1375,9 @@
   "days": "daily",
   "from": "17:00",
   "to": "22:00",
-  "until": "2026-12-31",
+  "until": null,
   "validFrom": null,
-  "checked": "2026-08-19"
+  "checked": "2026-12-22"
  },
  "tiki-triple-threat": {
   "title": "Triple Threat Thursday: nachos + margarita + spiked soft-serve, R180",
@@ -2040,28 +2112,136 @@
   "checked": "2026-12-15"
  },
  "mexicola-thirsty": {
-  "title": "Thirsty Thursday: 2-for-1",
+  "title": "Thirsty Thursday: 2-for-1 margarita jugs",
   "venue": "mexicola-houtbay",
   "price": null,
-  "deal": "{\"type\":\"bogo\",\"on\":\"Thirsty Thursday drinks\"}",
+  "deal": "{\"type\":\"bogo\",\"on\":\"margarita jugs\"}",
   "days": "thu",
   "from": null,
   "to": null,
   "until": "2027-01-28",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
  },
- "massimos-openmic": {
-  "title": "Open-mic Monday: 20% off pastas & pizzas",
+ "mexicola-taco-monday": {
+  "title": "Taco Monday: 2-for-1 tacos",
+  "venue": "mexicola-houtbay",
+  "price": null,
+  "deal": "{\"type\":\"bogo\",\"on\":\"all tacos\"}",
+  "days": "mon",
+  "from": "17:00",
+  "to": "20:00",
+  "until": "2027-01-31",
+  "validFrom": "2026-11-09",
+  "checked": "2026-12-22"
+ },
+ "mexicola-taco-tuesday": {
+  "title": "Taco Tuesday: 2 tacos + a margarita, R200",
+  "venue": "mexicola-houtbay",
+  "price": 200,
+  "deal": null,
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": "2026-12-29",
+  "validFrom": null,
+  "checked": "2026-12-22"
+ },
+ "massimos-pensioners": {
+  "title": "Pensioners’ Friday: 20% off the bill",
   "venue": "massimos",
   "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":20,\"on\":\"pastas & pizzas\"}",
-  "days": "mon",
-  "from": "19:00",
-  "to": "20:00",
+  "deal": "{\"type\":\"pct\",\"pct\":20,\"on\":\"the whole bill\"}",
+  "days": "fri",
+  "from": "12:00",
+  "to": "17:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-22"
+ },
+ "massimos-kids-pizza": {
+  "title": "Kids’ pizza making: R150 per child",
+  "venue": "massimos",
+  "price": 150,
+  "deal": null,
+  "days": "sat",
+  "from": "13:00",
+  "to": "17:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-25"
+ },
+ "lookout-oysters": {
+  "title": "Fresh oysters: R16.50 each",
+  "venue": "lookout-houtbay",
+  "price": 16.5,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
   "until": "2026-12-31",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-22"
+ },
+ "lookout-gordons": {
+  "title": "Double Gordon’s gin + tonic: R65",
+  "venue": "lookout-houtbay",
+  "price": 65,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-22"
+ },
+ "lookout-brandy": {
+  "title": "Double brandy + Pepsi: R75",
+  "venue": "lookout-houtbay",
+  "price": 75,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-22"
+ },
+ "woodcutters-burger": {
+  "title": "Saturday burger + chips: R120",
+  "venue": "woodcutters-arms",
+  "price": 120,
+  "deal": null,
+  "days": "sat",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-10-24"
+ },
+ "woodcutters-ribs": {
+  "title": "Saturday ribs + chips: R145",
+  "venue": "woodcutters-arms",
+  "price": 145,
+  "deal": null,
+  "days": "sat",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-10-24"
+ },
+ "houtbaymanor-hightea": {
+  "title": "Saturday high tea: R250 pp",
+  "venue": "houtbay-manor",
+  "price": 250,
+  "deal": null,
+  "days": "sat",
+  "from": "12:00",
+  "to": "16:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-22"
  },
  "hudsons-claremont-pizza": {
   "title": "Pizza Two’sday: 2-for-1 pizzas",
@@ -2325,7 +2505,7 @@
   "to": "17:00",
   "until": "2026-12-25",
   "validFrom": "2026-12-25",
-  "checked": "2026-10-06"
+  "checked": "2026-12-22"
  },
  "madeiras-burgers": {
   "title": "Wednesday: 2 gourmet burgers R200",
@@ -2604,16 +2784,16 @@
   "checked": "2026-12-15"
  },
  "deoude-sirloin": {
-  "title": "Quiz night: 200g sirloin + chips, R129",
+  "title": "Steak Thursday: 200g sirloin + chips, R129",
   "venue": "de-oude-social",
   "price": 129,
   "deal": null,
   "days": "thu",
-  "from": "18:00",
+  "from": null,
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-10-26"
+  "checked": "2026-12-22"
  },
  "copperclub-platte-prawns": {
   "title": "Weekend prawns for two + bottle of rosé: R450",
