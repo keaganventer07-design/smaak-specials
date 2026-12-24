@@ -477,7 +477,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  "hussar-stb-ribs": {
   "title": "Hussar Classics rib special: R359 pp",
@@ -885,7 +885,7 @@
   "to": "22:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  "ricks-margarita-wed": {
   "title": "Margarita Wednesday: 2 for R100",
@@ -897,7 +897,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "ricks-happy-hour": {
   "title": "Twice-daily happy hour",
@@ -909,7 +909,7 @@
   "to": "18:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-20"
+  "checked": "2026-12-24"
  },
  "ricks-brandy-coke": {
   "title": "2 double brandy & Cokes: R90",
@@ -921,7 +921,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "ricks-aperol": {
   "title": "2 Aperol Spritzes: R175",
@@ -933,7 +933,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "ricks-lamb-roast": {
   "title": "Sunday lamb roast: R195",
@@ -945,7 +945,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "ricks-sunday-bubbles": {
   "title": "Sunday platter + 2 free glasses of bubbly",
@@ -957,7 +957,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  "iron-wagyu-wed": {
   "title": "Wagyu Wednesday burger & fries: R119",
@@ -981,7 +981,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "iron-social-hour": {
   "title": "Half-price social hour",
@@ -1041,7 +1041,7 @@
   "to": "22:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  "blowfish-half-sushi": {
   "title": "Half-price belt sushi",
@@ -1053,7 +1053,7 @@
   "to": "21:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  "blowfish-prawns-thu": {
   "title": "1kg prawns with beurre blanc: R199",
@@ -1065,7 +1065,7 @@
   "to": "22:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "blowfish-oysters": {
   "title": "6 oysters + 2 glasses of bubbly: R220",
@@ -1077,7 +1077,7 @@
   "to": "22:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "blowfish-chenin": {
   "title": "Free glass of Chenin with a seafood main",
@@ -1089,7 +1089,7 @@
   "to": "22:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "blowfish-buffet-breakfast": {
   "title": "Buffet breakfast: R175",
@@ -1113,7 +1113,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-24"
  },
  "hussar-campsbay-date": {
   "title": "Tuesday date night: 2 courses for two + wine, R525",
@@ -1125,7 +1125,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-18"
+  "checked": "2026-12-24"
  },
  "hussar-mouille-date": {
   "title": "Tuesday date night: 2 courses for two + wine, R525",
@@ -1137,7 +1137,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-18"
+  "checked": "2026-12-24"
  },
  "hussar-grandwest-date": {
   "title": "Date night (Tue & Thu): 2 courses for two + wine, R525",
@@ -1149,7 +1149,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-18"
+  "checked": "2026-12-24"
  },
  "hussar-campsbay-cocktails": {
   "title": "Sunday 2-for-1 cocktails with a main",
@@ -1377,7 +1377,7 @@
   "to": "14:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  "extrablatt-monday-pizza": {
   "title": "Monday Madness: two pizzas for R277",
@@ -1389,7 +1389,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-22"
+  "checked": "2026-12-24"
  },
  "beerhouse-daily": {
   "title": "Daily changing food specials",
@@ -1447,9 +1447,9 @@
   "days": "thu",
   "from": null,
   "to": null,
-  "until": null,
+  "until": "2027-01-31",
   "validFrom": null,
-  "checked": "2026-12-17"
+  "checked": "2026-12-24"
  },
  "arnolds-hh": {
   "title": "“Happy 4 Hours”: drinks & snack boards",
@@ -1461,31 +1461,31 @@
   "to": "18:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-20"
+  "checked": "2026-12-24"
  },
  "clarkes-beer-jugs": {
   "title": "R99 beer jugs",
   "venue": "clarkes",
   "price": 99,
   "deal": null,
-  "days": "tue,wed,sun",
+  "days": "mon,tue,wed,thu,fri,sat",
   "from": "16:00",
   "to": "18:00",
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-08-23"
  },
  "aiko-aye": {
   "title": "All-you-can-eat sushi: R299",
   "venue": "aiko-bree",
   "price": 299,
   "deal": null,
-  "days": "tue,wed,sun",
+  "days": "daily",
   "from": "12:00",
   "to": "21:00",
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-24"
  },
  "chingadas-taco": {
   "title": "Taco Tuesday: two tacos R76",
@@ -1497,7 +1497,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-11-23"
  },
  "judds-tasting": {
   "title": "Tasting Tuesday: free wine tasting",
@@ -1507,21 +1507,21 @@
   "days": "tue",
   "from": "18:30",
   "to": "20:30",
-  "until": null,
+  "until": "2027-02-23",
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-24"
  },
  "ritas-margaritas": {
-  "title": "Social hour: half-price margaritas",
+  "title": "Social hour: half-price margaritas & small plates",
   "venue": "ritas-kloof",
   "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"margaritas\"}",
-  "days": "tue,wed",
+  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"margaritas & small plates\"}",
+  "days": "daily",
   "from": "17:00",
   "to": "19:00",
-  "until": null,
+  "until": "2029-06-02",
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-24"
  },
  "maru-magic-hour": {
   "title": "Magic hour: 50% off selected drinks",
@@ -1533,7 +1533,7 @@
   "to": "17:30",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-20"
+  "checked": "2026-12-24"
  },
  "mamacitas-kloof-hh": {
   "title": "Daily happy hour (4–5pm)",
@@ -1576,12 +1576,12 @@
   "venue": "fable-bar",
   "price": 150,
   "deal": null,
-  "days": "tue,wed",
+  "days": "tue,wed,thu,fri,sat,sun",
   "from": "12:00",
   "to": "16:00",
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-24"
  },
  "redsofa-toastie": {
   "title": "Early breakfast toastie + coffee: R79",
@@ -1593,7 +1593,7 @@
   "to": "09:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-16"
+  "checked": "2026-12-24"
  },
  "redsofa-burger-beer": {
   "title": "Cheeseburger + pint: R185",
@@ -1605,7 +1605,7 @@
   "to": "18:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-16"
+  "checked": "2026-12-24"
  },
  "mesopotamia-hh": {
   "title": "Weekday 2-for-1 cocktails",
@@ -1641,7 +1641,7 @@
   "to": "21:00",
   "until": "2026-12-31",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-24"
  },
  "gypsy-rabbit-smash": {
   "title": "Smash burgers & fries for two: R130",
@@ -1659,13 +1659,13 @@
   "title": "Sunday sundowners: 50% off",
   "venue": "the-emerald",
   "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"sundowner drinks\"}",
+  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"main-bar cocktails\"}",
   "days": "sun",
   "from": "18:00",
   "to": "20:00",
   "until": "2026-12-31",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-24"
  },
  "therapy-cocktails": {
   "title": "Friday 2-for-1 classic cocktails: R99",
@@ -1680,16 +1680,16 @@
   "checked": "2026-10-21"
  },
  "manhattan-burger": {
-  "title": "Monday 2-for-1 house cheeseburger",
+  "title": "Monday 2-for-1 burgers: from R135",
   "venue": "cafe-manhattan",
-  "price": 155,
-  "deal": "{\"type\":\"bogo\",\"on\":\"house cheeseburgers\"}",
+  "price": 135,
+  "deal": "{\"type\":\"bogo\",\"on\":\"burgers\"}",
   "days": "mon",
   "from": null,
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-11-08"
+  "checked": "2026-12-24"
  },
  "honeydora-brandy": {
   "title": "2 double brandy & Cokes: R69",
@@ -1702,18 +1702,6 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-30"
- },
- "lepickle-chicken": {
-  "title": "Le Chicken burger + fries: R99",
-  "venue": "le-pickle",
-  "price": 99,
-  "deal": null,
-  "days": "tue",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-10-19"
  },
  "surfarosa-pizza": {
   "title": "Second pizza half price",
@@ -1737,7 +1725,7 @@
   "to": "19:00",
   "until": "2026-12-30",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-24"
  },
  "mamacitas-harrington-bogo": {
   "title": "Tuesday 2-for-1 cocktails",
@@ -1823,6 +1811,438 @@
   "validFrom": null,
   "checked": "2026-11-11"
  },
+ "ricks-lunch": {
+  "title": "Daily lunch special: R135",
+  "venue": "ricks-cafe",
+  "price": 135,
+  "deal": null,
+  "days": "tue,wed,thu,fri,sat",
+  "from": "12:00",
+  "to": "15:00",
+  "until": "2027-02-27",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "ricks-nye": {
+  "title": "New Year’s Eve: 3 courses, welcome cocktail & bubbles, R750 pp",
+  "venue": "ricks-cafe",
+  "price": 750,
+  "deal": null,
+  "days": "thu",
+  "from": "18:00",
+  "to": null,
+  "until": "2026-12-31",
+  "validFrom": "2026-12-31",
+  "checked": "2026-12-24"
+ },
+ "dubliner-lunch": {
+  "title": "Weekday pub lunch: R125",
+  "venue": "dubliner",
+  "price": 125,
+  "deal": null,
+  "days": "tue,wed,thu,fri",
+  "from": "12:00",
+  "to": "17:00",
+  "until": "2026-12-31",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "dubliner-cocktails": {
+  "title": "Wednesday 2-for-1 cocktails",
+  "venue": "dubliner",
+  "price": null,
+  "deal": "{\"type\":\"bogo\",\"on\":\"selected cocktails\"}",
+  "days": "wed",
+  "from": "18:00",
+  "to": "21:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-24"
+ },
+ "wes-martinis": {
+  "title": "2-for-1 martinis & cocktails: from R130",
+  "venue": "the-wes",
+  "price": 130,
+  "deal": "{\"type\":\"bogo\",\"on\":\"selected martinis & cocktails\"}",
+  "days": "tue,wed,thu,fri,sat",
+  "from": "16:00",
+  "to": "18:00",
+  "until": "2026-12-31",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "blueroom-afterglow": {
+  "title": "AfterGlow: 3 cocktails + platter, R375 pp",
+  "venue": "blue-room",
+  "price": 375,
+  "deal": null,
+  "days": "thu,fri,sat",
+  "from": "15:00",
+  "to": "19:00",
+  "until": "2027-03-31",
+  "validFrom": "2026-10-01",
+  "checked": "2026-12-24"
+ },
+ "culture-winedown": {
+  "title": "Wine Down: 3 glasses + platter, R375 pp",
+  "venue": "culture-wine-bar",
+  "price": 375,
+  "deal": null,
+  "days": "thu,fri,sat",
+  "from": "15:00",
+  "to": "19:00",
+  "until": "2027-03-31",
+  "validFrom": "2026-10-01",
+  "checked": "2026-12-24"
+ },
+ "ramenhead-lunch": {
+  "title": "Summer lunch: ramen, pressed sushi & sake, R395",
+  "venue": "ramenhead-izakaya",
+  "price": 395,
+  "deal": null,
+  "days": "tue,wed,thu,fri",
+  "from": "12:00",
+  "to": "14:30",
+  "until": "2027-01-31",
+  "validFrom": "2026-12-01",
+  "checked": "2026-12-24"
+ },
+ "ramenhead-sake-sunday": {
+  "title": "Sake Sundays: 2 hours of bottomless sake cocktails, R425",
+  "venue": "ramenhead-izakaya",
+  "price": 425,
+  "deal": null,
+  "days": "sun",
+  "from": "12:00",
+  "to": "16:00",
+  "until": "2027-01-31",
+  "validFrom": "2026-12-06",
+  "checked": "2026-12-24"
+ },
+ "bouchon-tapas": {
+  "title": "Any 3 tapas dishes: R350",
+  "venue": "bouchon-bistro",
+  "price": 350,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri,sat",
+  "from": null,
+  "to": null,
+  "until": "2027-03-01",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "maru-summer-lunch": {
+  "title": "Summer sharing lunch: R349 pp",
+  "venue": "maru",
+  "price": 349,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "17:00",
+  "until": "2027-03-31",
+  "validFrom": "2027-01-05",
+  "checked": "2026-12-24"
+ },
+ "maru-buckets-bubbles": {
+  "title": "Saturday bucket menu + free bubbles: R399 pp",
+  "venue": "maru",
+  "price": 399,
+  "deal": null,
+  "days": "sat",
+  "from": "12:00",
+  "to": "16:00",
+  "until": "2028-01-05",
+  "validFrom": "2027-01-05",
+  "checked": "2026-12-24"
+ },
+ "maru-sunday-brunch": {
+  "title": "7-course Sunday brunch with bottomless drinks: R995 pp",
+  "venue": "maru",
+  "price": 995,
+  "deal": null,
+  "days": "sun",
+  "from": "12:00",
+  "to": "15:00",
+  "until": "2027-01-31",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "manhattan-pizza-lunch": {
+  "title": "2-for-1 pizza lunch",
+  "venue": "cafe-manhattan",
+  "price": null,
+  "deal": "{\"type\":\"bogo\",\"on\":\"pizzas\"}",
+  "days": "daily",
+  "from": "12:00",
+  "to": "14:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "manhattan-hh": {
+  "title": "Happy hour: 2 double spirits & mix, R99",
+  "venue": "cafe-manhattan",
+  "price": 99,
+  "deal": null,
+  "days": "daily",
+  "from": "16:00",
+  "to": "18:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "manhattan-date-night": {
+  "title": "Tuesday date night for two: from R395",
+  "venue": "cafe-manhattan",
+  "price": 395,
+  "deal": null,
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "manhattan-shots": {
+  "title": "Thursday tequila & Jägermeister: R21 a shot",
+  "venue": "cafe-manhattan",
+  "price": 21,
+  "deal": null,
+  "days": "thu",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "fable-hh": {
+  "title": "Weekend happy hour",
+  "venue": "fable-bar",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":null,\"on\":\"selected food & drinks\"}",
+  "days": "fri,sat,sun",
+  "from": "16:00",
+  "to": "19:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "fable-tequila-tue": {
+  "title": "Tequila Tuesday: cocktails from R80",
+  "venue": "fable-bar",
+  "price": 80,
+  "deal": null,
+  "days": "tue",
+  "from": "16:00",
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "fable-thirsty-thu": {
+  "title": "Thirsty Thursday: cocktails from R80",
+  "venue": "fable-bar",
+  "price": 80,
+  "deal": null,
+  "days": "thu",
+  "from": "16:00",
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "tiki-marg-wed": {
+  "title": "Marg + Marg Wednesday: R60 margaritas, R100 margheritas",
+  "venue": "tiki-tomb",
+  "price": 60,
+  "deal": null,
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": "2027-01-06",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "tiki-hh": {
+  "title": "Happy hour: R60 drinks",
+  "venue": "tiki-tomb",
+  "price": 60,
+  "deal": null,
+  "days": "wed,thu,fri,sat",
+  "from": "17:00",
+  "to": "18:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "villa-hh": {
+  "title": "Daily happy hour, all day on Mondays",
+  "venue": "villa-portuguese",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":null,\"on\":\"happy-hour drinks\"}",
+  "days": "daily",
+  "from": "17:00",
+  "to": "19:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "cappello-brunch": {
+  "title": "Brunch Club: any meal + 3 mimosas, R99",
+  "venue": "cappello-long",
+  "price": 99,
+  "deal": null,
+  "days": "daily",
+  "from": "11:00",
+  "to": "15:00",
+  "until": "2027-02-28",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "pepperclub-dinner-movie": {
+  "title": "Dinner & a movie: R350 pp",
+  "venue": "pepperclub-copa",
+  "price": 350,
+  "deal": null,
+  "days": "thu,fri,sat",
+  "from": "18:00",
+  "to": "22:00",
+  "until": "2026-12-31",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "noah-pasta-wed": {
+  "title": "Wednesday pasta + wine or lager: R230",
+  "venue": "noah-charles-hope",
+  "price": 230,
+  "deal": null,
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": "2026-12-30",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "noah-saturday-pizza": {
+  "title": "Saturday: 2 pizzas + bottle of Boschendal, R595",
+  "venue": "noah-charles-hope",
+  "price": 595,
+  "deal": null,
+  "days": "sat",
+  "from": null,
+  "to": null,
+  "until": "2026-12-26",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "florentin-mezze-hour": {
+  "title": "Mezze hour: dips & flatbread R145, cocktails R85",
+  "venue": "florentin",
+  "price": 85,
+  "deal": null,
+  "days": "tue,wed,thu,fri,sat",
+  "from": "16:00",
+  "to": "18:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-26"
+ },
+ "florentin-sharing": {
+  "title": "Summer sharing menu for two: R595",
+  "venue": "florentin",
+  "price": 595,
+  "deal": null,
+  "days": "tue,wed,thu,fri,sat",
+  "from": "17:30",
+  "to": "21:00",
+  "until": "2027-02-28",
+  "validFrom": null,
+  "checked": "2026-11-21"
+ },
+ "ksh-summer-lunch": {
+  "title": "Summer set lunch: 2 courses R285",
+  "venue": "kloof-street-house",
+  "price": 285,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri,sat",
+  "from": "12:00",
+  "to": "16:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-16"
+ },
+ "bare-burger-brew": {
+  "title": "Burger, fries + beer: R100",
+  "venue": "bare-shortmarket",
+  "price": 100,
+  "deal": null,
+  "days": "tue,wed,thu,fri,sat,sun",
+  "from": "12:00",
+  "to": "17:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-24"
+ },
+ "obi-bento": {
+  "title": "Bento box lunch + lager: R150",
+  "venue": "obi",
+  "price": 150,
+  "deal": null,
+  "days": "tue,wed,thu,fri,sat",
+  "from": "12:00",
+  "to": "14:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-26"
+ },
+ "surfarosa-hh": {
+  "title": "Happy hour: 2 pints R99.99 + 40% off pouring spirits",
+  "venue": "surfarosa",
+  "price": 99.99,
+  "deal": null,
+  "days": "daily",
+  "from": "16:00",
+  "to": "19:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-29"
+ },
+ "carlyles-ribs": {
+  "title": "Wednesday ribs: 600g + 2 sides, R199",
+  "venue": "carlyles",
+  "price": 199,
+  "deal": null,
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-17"
+ },
+ "idiot-double-double": {
+  "title": "Double Double: 2 house doubles & mix, R95",
+  "venue": "village-idiot",
+  "price": 95,
+  "deal": null,
+  "days": "wed,thu,fri,sat",
+  "from": "18:00",
+  "to": "21:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-29"
+ },
+ "emerald-christmas-lunch": {
+  "title": "Christmas Day lunch buffet: R850 pp",
+  "venue": "the-emerald",
+  "price": 850,
+  "deal": null,
+  "days": "fri",
+  "from": "13:00",
+  "to": "16:00",
+  "until": "2026-12-25",
+  "validFrom": "2026-12-25",
+  "checked": "2026-12-24"
+ },
  "peachtree-shisa": {
   "title": "Shisa nyama & beer special",
   "venue": "peach-tree-cullinan",
@@ -1857,7 +2277,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-08-23"
  },
  "mitchells-pie": {
   "title": "Steak & ale pie: R159",
@@ -1881,7 +2301,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-24"
  },
  "woodlands-sagra-chamonix": {
   "title": "Sagra pairing night with Chamonix: R495 pp",
@@ -1893,19 +2313,43 @@
   "to": null,
   "until": "2027-01-27",
   "validFrom": "2027-01-27",
-  "checked": "2026-12-18"
+  "checked": "2026-12-24"
  },
  "upperquay-platter": {
-  "title": "Bayside platter: R249",
+  "title": "Bayside platter: R289",
   "venue": "upper-quay",
-  "price": 249,
+  "price": 289,
   "deal": null,
   "days": "daily",
   "from": null,
   "to": null,
+  "until": "2027-04-30",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "upperquay-breakfast": {
+  "title": "Harbour-view breakfast: R59",
+  "venue": "upper-quay",
+  "price": 59,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": "2027-04-30",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "office-free-meat-monday": {
+  "title": "Free Meat Monday: 2-for-1 on the CEO",
+  "venue": "the-office-sp",
+  "price": null,
+  "deal": "{\"type\":\"bogo\",\"on\":\"the CEO steak meal\"}",
+  "days": "mon",
+  "from": "17:00",
+  "to": null,
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-24"
  },
  "radisson-sunday-lunch": {
   "title": "Sunday lunch at RED Roof: R350 pp",
@@ -1966,30 +2410,6 @@
   "until": "2027-01-31",
   "validFrom": "2026-12-01",
   "checked": "2026-12-23"
- },
- "balducci-prawns": {
-  "title": "16 prince prawns + fries: R250",
-  "venue": "balducci-sp",
-  "price": 250,
-  "deal": null,
-  "days": "daily",
-  "from": null,
-  "to": null,
-  "until": "2026-12-23",
-  "validFrom": null,
-  "checked": "2026-12-10"
- },
- "balducci-cocktails": {
-  "title": "2-for-1 cocktails + R199 bottomless mimosas",
-  "venue": "balducci-sp",
-  "price": null,
-  "deal": "{\"type\":\"bogo\",\"on\":\"cocktails\"}",
-  "days": "daily",
-  "from": "17:00",
-  "to": "19:00",
-  "until": "2026-12-23",
-  "validFrom": null,
-  "checked": "2026-12-10"
  },
  "crumbs-deluxe-box": {
   "title": "Deluxe box: 10 cookies + gelato tub, R255",
@@ -2056,12 +2476,12 @@
   "venue": "una-mas",
   "price": 90,
   "deal": null,
-  "days": "tue,wed",
+  "days": "mon,tue,wed,thu,fri",
   "from": "12:00",
   "to": "17:00",
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-08-23"
  },
  "office-burgers": {
   "title": "Two burgers: R160",
@@ -2073,19 +2493,19 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-12-24"
  },
  "londonroad-burgers": {
   "title": "Two burgers: R255",
   "venue": "london-road-bistro",
   "price": 255,
   "deal": null,
-  "days": "tue,wed,sun",
+  "days": "daily",
   "from": null,
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": null
+  "checked": "2026-08-23"
  },
  "mischu-benny": {
   "title": "Eggs Benedict + coffee: R119",
@@ -2097,7 +2517,7 @@
   "to": "15:00",
   "until": null,
   "validFrom": null,
-  "checked": "2025-04-07"
+  "checked": "2026-08-23"
  },
  "hugo-braai": {
   "title": "Weekend HSC braai from R120",
@@ -2494,18 +2914,6 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-24"
- },
- "jackblack-burgers": {
-  "title": "Wednesday: 2 classic burgers for R160",
-  "venue": "jack-black-taproom",
-  "price": 160,
-  "deal": null,
-  "days": "wed",
-  "from": null,
-  "to": null,
-  "until": "2026-12-23",
-  "validFrom": null,
-  "checked": "2026-12-02"
  },
  "madeiras-prego": {
   "title": "Thursday 2 prego rolls + side: R200",
@@ -2907,13 +3315,13 @@
   "title": "Burger Monday: 50% off",
   "venue": "cattle-baron-blouberg",
   "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"burgers\"}",
+  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"selected burgers\"}",
   "days": "mon",
   "from": "12:00",
   "to": "22:00",
   "until": "2026-12-31",
   "validFrom": null,
-  "checked": "2026-12-08"
+  "checked": "2026-12-24"
  },
  "mamacitas-blouberg-bogo": {
   "title": "Tuesday 2-for-1 cocktails",
@@ -3010,6 +3418,366 @@
   "until": "2027-01-31",
   "validFrom": "2026-12-01",
   "checked": "2026-12-23"
+ },
+ "cattlebaron-blouberg-steak-tue": {
+  "title": "Tuesday steak: 20% off",
+  "venue": "cattle-baron-blouberg",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":20,\"on\":\"fillet, sirloin & rump\"}",
+  "days": "tue",
+  "from": "16:00",
+  "to": "22:00",
+  "until": "2026-12-31",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "cattlebaron-blouberg-date": {
+  "title": "Wednesday date night for two + wine: R545",
+  "venue": "cattle-baron-blouberg",
+  "price": 545,
+  "deal": null,
+  "days": "wed",
+  "from": "16:00",
+  "to": "21:00",
+  "until": "2026-12-31",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "cattlebaron-blouberg-ribs": {
+  "title": "Thursday ribs & wings: R239",
+  "venue": "cattle-baron-blouberg",
+  "price": 239,
+  "deal": null,
+  "days": "thu",
+  "from": "16:00",
+  "to": "22:00",
+  "until": "2027-09-23",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "cattlebaron-blouberg-sunday": {
+  "title": "Sunday steak + dessert: R299",
+  "venue": "cattle-baron-blouberg",
+  "price": 299,
+  "deal": null,
+  "days": "sun",
+  "from": "12:00",
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "cattlebaron-blouberg-cocktails": {
+  "title": "Long Island or Paloma: R69",
+  "venue": "cattle-baron-blouberg",
+  "price": 69,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "cattlebaron-blouberg-lunch": {
+  "title": "Value lunch + free cappuccino or wine: from R89",
+  "venue": "cattle-baron-blouberg",
+  "price": 89,
+  "deal": "{\"type\":\"free\",\"item\":\"cappuccino or glass of wine\",\"with\":\"a value-lunch main\"}",
+  "days": "mon,tue,wed,thu,fri,sat",
+  "from": "12:00",
+  "to": "16:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "cattlebaron-blouberg-christmas": {
+  "title": "Christmas Day two-course lunch: R495 pp",
+  "venue": "cattle-baron-blouberg",
+  "price": 495,
+  "deal": null,
+  "days": "fri",
+  "from": "11:00",
+  "to": null,
+  "until": "2026-12-25",
+  "validFrom": "2026-12-25",
+  "checked": "2026-12-24"
+ },
+ "saltsage-sunday-roast": {
+  "title": "Sunday roast with live music: R275 pp",
+  "venue": "salt-sage-blouberg",
+  "price": 275,
+  "deal": null,
+  "days": "sun",
+  "from": "12:00",
+  "to": "15:00",
+  "until": "2027-12-31",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "saltsage-christmas": {
+  "title": "Christmas Day lunch: R895 pp",
+  "venue": "salt-sage-blouberg",
+  "price": 895,
+  "deal": null,
+  "days": "fri",
+  "from": "12:00",
+  "to": "17:00",
+  "until": "2026-12-25",
+  "validFrom": "2026-12-25",
+  "checked": "2026-12-24"
+ },
+ "saltsage-nye": {
+  "title": "New Year’s Eve masquerade dinner: R1250 pp",
+  "venue": "salt-sage-blouberg",
+  "price": 1250,
+  "deal": null,
+  "days": "thu",
+  "from": "18:30",
+  "to": null,
+  "until": "2026-12-31",
+  "validFrom": "2026-12-31",
+  "checked": "2026-12-24"
+ },
+ "mamacitas-blouberg-burger-monday": {
+  "title": "Burger Monday: free beer or margarita with a burger",
+  "venue": "mamacitas-blouberg",
+  "price": null,
+  "deal": "{\"type\":\"free\",\"item\":\"beer or margarita\",\"with\":\"any burger\"}",
+  "days": "mon",
+  "from": null,
+  "to": null,
+  "until": "2027-04-26",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "mamacitas-blouberg-taco-tuesday": {
+  "title": "Taco Tuesday: R65 tacos",
+  "venue": "mamacitas-blouberg",
+  "price": 65,
+  "deal": null,
+  "days": "tue",
+  "from": "15:00",
+  "to": "18:00",
+  "until": "2027-04-27",
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "petiscos-espetada-tue": {
+  "title": "Tuesday espetada + side: R165",
+  "venue": "petiscos",
+  "price": 165,
+  "deal": null,
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "petiscos-prawns-wed": {
+  "title": "Wednesday: 12 prawns + side, R155",
+  "venue": "petiscos",
+  "price": 155,
+  "deal": null,
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "petiscos-ribs-thu": {
+  "title": "Thursday 600g ribs + side: R195",
+  "venue": "petiscos",
+  "price": 195,
+  "deal": null,
+  "days": "thu",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-24"
+ },
+ "gallo-weekend-prawns": {
+  "title": "Weekend: 12 prawns + chips or rice, R139",
+  "venue": "gallo-milnerton",
+  "price": 139,
+  "deal": null,
+  "days": "sat,sun",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-25"
+ },
+ "gallo-breakfast": {
+  "title": "All-day breakfast + coffee: R55",
+  "venue": "gallo-milnerton",
+  "price": 55,
+  "deal": null,
+  "days": "daily",
+  "from": "09:00",
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-27"
+ },
+ "gallo-weekday-platter": {
+  "title": "Weekday seafood platter for one: R165",
+  "venue": "gallo-milnerton",
+  "price": 165,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-30"
+ },
+ "dimples-bigbay-sushi": {
+  "title": "Tuesday half-price sushi",
+  "venue": "dimples-bigbay",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"8-piece sushi plates & platters\"}",
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-23"
+ },
+ "dimples-bigbay-hh": {
+  "title": "Midweek happy hour: R65 cocktails",
+  "venue": "dimples-bigbay",
+  "price": 65,
+  "deal": null,
+  "days": "tue,wed,thu",
+  "from": "15:00",
+  "to": "19:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-16"
+ },
+ "dimples-bigbay-date": {
+  "title": "Thursday date night for two: R500",
+  "venue": "dimples-bigbay",
+  "price": 500,
+  "deal": null,
+  "days": "thu",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-16"
+ },
+ "royaloak-sunday": {
+  "title": "Sunday roast: R160",
+  "venue": "royal-oak-tv",
+  "price": 160,
+  "deal": null,
+  "days": "sun",
+  "from": "12:00",
+  "to": "16:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-28"
+ },
+ "royaloak-ribs-sat": {
+  "title": "Saturday 500g ribs, chips + Heineken: R180",
+  "venue": "royal-oak-tv",
+  "price": 180,
+  "deal": null,
+  "days": "sat",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-27"
+ },
+ "royaloak-eisbein-wed": {
+  "title": "Wednesday eisbein: R150",
+  "venue": "royal-oak-tv",
+  "price": 150,
+  "deal": null,
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-10"
+ },
+ "tonysroma-burger": {
+  "title": "Monday & Tuesday burger + chips: R75",
+  "venue": "tonys-roma-tv",
+  "price": 75,
+  "deal": null,
+  "days": "mon,tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-22"
+ },
+ "tonysroma-steak": {
+  "title": "Monday & Tuesday 250g steak + chips: R135",
+  "venue": "tonys-roma-tv",
+  "price": 135,
+  "deal": null,
+  "days": "mon,tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-22"
+ },
+ "happyfolks-bigbay-burger": {
+  "title": "Monday burger: R94",
+  "venue": "happyfolks-bigbay",
+  "price": 94,
+  "deal": null,
+  "days": "mon",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-08"
+ },
+ "happyfolks-bigbay-sushi": {
+  "title": "Tuesday sushi: 50% off classic sushi",
+  "venue": "happyfolks-bigbay",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"classic sushi\"}",
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-08"
+ },
+ "happyfolks-bigbay-pizza": {
+  "title": "Wednesday pizza: classic R96",
+  "venue": "happyfolks-bigbay",
+  "price": 96,
+  "deal": null,
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-08"
+ },
+ "copperclub-sandown-draughts": {
+  "title": "Weekday: buy 2 draughts, get a third: R90",
+  "venue": "copper-club-sandown",
+  "price": 90,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri",
+  "from": "11:00",
+  "to": "16:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-15"
  },
  "colcacchio-bambini": {
   "title": "Free Bambini kids’ meal",
@@ -3153,6 +3921,6 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-18"
+  "checked": "2026-12-24"
  }
 }
