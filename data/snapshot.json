@@ -155,18 +155,6 @@
   "validFrom": null,
   "checked": "2026-12-09"
  },
- "basic-bistro-lunch-for-two": {
-  "title": "Lunch for two with drinks: R125",
-  "venue": "basic-bistro",
-  "price": 125,
-  "deal": null,
-  "days": "daily",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": null
- },
  "stoke-chef-special": {
   "title": "Chef's special of the day: R99",
   "venue": "stoke-coffee",
@@ -214,90 +202,6 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-16"
- },
- "cognito-steak": {
-  "title": "Any steak with chips and a side: R145",
-  "venue": "cognito",
-  "price": 145,
-  "deal": null,
-  "days": "wed",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": null
- },
- "cognito-ribs": {
-  "title": "800g–1kg pork ribs: R200",
-  "venue": "cognito",
-  "price": 200,
-  "deal": null,
-  "days": "sat",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": null
- },
- "cognito-cocktails": {
-  "title": "R40 cocktails",
-  "venue": "cognito",
-  "price": 40,
-  "deal": null,
-  "days": "daily",
-  "from": "14:00",
-  "to": "18:00",
-  "until": null,
-  "validFrom": null,
-  "checked": null
- },
- "craft-burger-beer": {
-  "title": "Burger + 500ml lager: R99",
-  "venue": "craft-wheat-hops",
-  "price": 99,
-  "deal": null,
-  "days": "mon,tue,wed,thu,fri",
-  "from": "12:00",
-  "to": "17:00",
-  "until": null,
-  "validFrom": null,
-  "checked": null
- },
- "julians-daily": {
-  "title": "Daily R60–R95 meal deals",
-  "venue": "julians-stellenbosch",
-  "price": 60,
-  "deal": null,
-  "days": "mon,tue,wed,thu,fri,sat",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": null
- },
- "simply-greek-mezze": {
-  "title": "Mezze platter for two + bottle of Chenin: R550",
-  "venue": "simply-greek-stb",
-  "price": 550,
-  "deal": null,
-  "days": "daily",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": null
- },
- "watami-belt": {
-  "title": "30% off coloured belt plates",
-  "venue": "watami-stellenbosch",
-  "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":30,\"on\":\"coloured belt plates\"}",
-  "days": "daily",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": null
  },
  "kapstadt-stb-schnitzel": {
   "title": "Monday schnitzel: R94–R118",
