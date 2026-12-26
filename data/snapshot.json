@@ -1463,18 +1463,6 @@
   "validFrom": null,
   "checked": "2026-12-24"
  },
- "clarkes-beer-jugs": {
-  "title": "R99 beer jugs",
-  "venue": "clarkes",
-  "price": 99,
-  "deal": null,
-  "days": "mon,tue,wed,thu,fri,sat",
-  "from": "16:00",
-  "to": "18:00",
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-08-23"
- },
  "aiko-aye": {
   "title": "All-you-can-eat sushi: R299",
   "venue": "aiko-bree",
@@ -2243,18 +2231,6 @@
   "validFrom": null,
   "checked": "2026-12-22"
  },
- "denanker-mussels": {
-  "title": "Two mussel pots: R500",
-  "venue": "den-anker",
-  "price": 500,
-  "deal": null,
-  "days": "tue",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-08-23"
- },
  "mitchells-pie": {
   "title": "Steak & ale pie: R159",
   "venue": "mitchells",
@@ -2723,18 +2699,6 @@
   "validFrom": null,
   "checked": "2026-12-26"
  },
- "unamas-margaritas": {
-  "title": "Lunchtime margaritas: R90",
-  "venue": "una-mas",
-  "price": 90,
-  "deal": null,
-  "days": "mon,tue,wed,thu,fri",
-  "from": "12:00",
-  "to": "17:00",
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-08-23"
- },
  "office-burgers": {
   "title": "Two burgers: R160",
   "venue": "the-office-sp",
@@ -2746,30 +2710,6 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-12-26"
- },
- "londonroad-burgers": {
-  "title": "Two burgers: R255",
-  "venue": "london-road-bistro",
-  "price": 255,
-  "deal": null,
-  "days": "daily",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-08-23"
- },
- "mischu-benny": {
-  "title": "Eggs Benedict + coffee: R119",
-  "venue": "mischu",
-  "price": 119,
-  "deal": null,
-  "days": "daily",
-  "from": "06:45",
-  "to": "15:00",
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-08-23"
  },
  "hugo-braai": {
   "title": "Weekend HSC braai from R120",
@@ -3454,18 +3394,6 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-26"
- },
- "brassbell-hh": {
-  "title": "Sea-view happy hour: R50 cocktails, R30 draughts",
-  "venue": "brass-bell",
-  "price": 30,
-  "deal": null,
-  "days": "mon,tue,wed,thu,fri",
-  "from": "17:00",
-  "to": "20:00",
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-06-24"
  },
  "brassbell-tuesday": {
   "title": "Tuesday 2-course chef’s special: R129",
