@@ -128,4 +128,13 @@ export const sources = {
   'dp-bovine-cb': { label: 'Bo-Vine Camps Bay – specials on its Dineplan booking page', url: 'https://www.dineplan.com/restaurant/bo-vine-camps-bay', kind: 'official', checked: '2026-12-27' },
   'rcz-campsbay': { label: 'Restaurants.co.za – Camps Bay specials', url: 'https://www.restaurants.co.za/specials/western-cape/camps-bay', kind: 'listing', checked: '2026-12-27' },
   'rcz-clifton': { label: 'Restaurants.co.za – Clifton specials', url: 'https://www.restaurants.co.za/specials/western-cape/clifton', kind: 'listing', checked: '2026-12-27' },
+  // Checked during research on 28 Dec 2026
+  'off-two4one': { label: 'Two4One Kitchen & Bar – website', url: 'https://two4one.co.za/', kind: 'official', checked: '2026-12-28' },
+  'off-taproom-sr': { label: 'The Taproom Salt River – events & specials', url: 'https://taproomsaltriver.co.za/', kind: 'official', checked: '2026-12-28' },
+  'off-b74': { label: 'B74 – 2026 food menu', url: 'https://b74cptcom.squarespace.com/s/BISTRO-74-FOOD-MENU-2026.pdf', kind: 'official', checked: '2026-12-28' },
+  'off-b74-web': { label: 'B74 – website and cocktail menu', url: 'https://b74cptcom.squarespace.com/', kind: 'official', checked: '2026-12-28' },
+  'off-lifeisgood': { label: 'Life is Good Café – website', url: 'https://lifeisgoodcafe.co.za/', kind: 'official', checked: '2026-12-28' },
+  'dp-reverie': { label: 'Reverie Social Table – Dineplan booking page', url: 'https://www.dineplan.com/restaurant/reverie-social-table', kind: 'official', checked: '2026-12-28' },
+  'off-kapstadt': { label: 'Kapstadt Brauhaus – specials & promos', url: 'https://www.kapstadtbrauhaus.co.za/#promos', kind: 'official', checked: '2026-12-28' },
+  'off-idiom-thu': { label: 'Idiom – Thursday themed evenings', url: 'https://idiom.co.za/idiom-events/thursday-themed-evenings', kind: 'official', checked: '2026-12-28' },
 };
