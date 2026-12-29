@@ -32,7 +32,7 @@ export const sources = {
   'off-hussar-date': { label: 'The Hussar Grill – Date Night', url: 'https://hussargrill.co.za/menu/date-night', kind: 'official', checked: '2026-12-27' },
   'off-hussar-seasonal': { label: 'The Hussar Grill – Seasonal Lunch', url: 'https://hussargrill.co.za/menu/seasonal', kind: 'official', checked: '2026-12-26' },
   'off-tigersmilk': { label: "Tiger's Milk – specials & offerings", url: 'https://www.tigersmilk.co.za/specials-offerings/', kind: 'official', checked: '2026-12-15' },
-  'off-bossa-hh': { label: 'Bossa – Stellenbosch happy hour menu', url: 'https://bossagoodtimes.com/south-africa/menus/happy-hour-menu-stellenbosch/', kind: 'official', checked: '2026-12-15' },
+  'off-bossa-hh': { label: 'Bossa – Stellenbosch happy hour menu', url: 'https://bossagoodtimes.com/south-africa/menus/happy-hour-menu-stellenbosch/', kind: 'official', checked: '2026-12-29' },
 
   // Official pages checked during research on 16 Dec 2026
   'off-extrablatt': { label: 'Café Extrablatt – website specials', url: 'https://cafe-extrablatt.co.za', kind: 'official', checked: '2026-12-26' },
@@ -54,7 +54,7 @@ export const sources = {
   'dp-hudsons-kloof': { label: 'Hudsons Kloof Street – specials on its Dineplan booking page', url: 'https://www.dineplan.com/restaurant/hudsons-kloof-street', kind: 'official', checked: '2026-12-23' },
   'dp-klein-alto': { label: 'Klein Alto – specials on its Dineplan booking page', url: 'https://www.dineplan.com/restaurant/klein-alto-restaurant', kind: 'official', checked: '2026-12-23' },
   'dp-geuwels': { label: 'Geuwels – specials on its Dineplan booking page', url: 'https://www.dineplan.com/restaurant/geuwels', kind: 'official', checked: '2026-12-23' },
-  'off-vriesenhof': { label: 'Die Stoep at Vriesenhof – website', url: 'https://www.vriesenhof.co.za/pages/die-stoep', kind: 'official', checked: '2026-12-23' },
+  'off-vriesenhof': { label: 'Die Stoep at Vriesenhof – website', url: 'https://www.vriesenhof.co.za/pages/die-stoep', kind: 'official', checked: '2026-12-29' },
   'off-kleinezalze-braai': { label: 'Kleine Zalze – Friday Night Braai menu', url: 'https://kleinezalze.co.za/wp-content/uploads/2026/12/Friday_Night_Braai_2026.pdf', kind: 'official', checked: '2026-12-23' },
   'off-ctfm': { label: 'Cape Town Fish Market – weekly specials & promos', url: 'https://ctfm.co.za/#promos', kind: 'official', checked: '2026-12-27' },
   // Checked during research on 24 Dec 2026
@@ -137,4 +137,15 @@ export const sources = {
   'dp-reverie': { label: 'Reverie Social Table – Dineplan booking page', url: 'https://www.dineplan.com/restaurant/reverie-social-table', kind: 'official', checked: '2026-12-28' },
   'off-kapstadt': { label: 'Kapstadt Brauhaus – specials & promos', url: 'https://www.kapstadtbrauhaus.co.za/#promos', kind: 'official', checked: '2026-12-28' },
   'off-idiom-thu': { label: 'Idiom – Thursday themed evenings', url: 'https://idiom.co.za/idiom-events/thursday-themed-evenings', kind: 'official', checked: '2026-12-28' },
+  // Checked during research on 29 Dec 2026
+  'dp-hudsons-claremont': { label: 'Hudsons Claremont – specials on its Dineplan booking page', url: 'https://www.dineplan.com/restaurant/hudsons-claremont1', kind: 'official', checked: '2026-12-29' },
+  'dp-hussar-rondebosch': { label: 'The Hussar Grill Rondebosch – specials on its Dineplan booking page', url: 'https://www.dineplan.com/restaurant/the-hussar-grill-rondebosch', kind: 'official', checked: '2026-12-29' },
+  'off-vineyard-morii': { label: 'The Vineyard Hotel – Morii page', url: 'https://www.vineyard.co.za/eat/morii/', kind: 'official', checked: '2026-12-29' },
+  'off-vineyard-lounge': { label: 'The Vineyard Hotel – Garden Lounge page', url: 'https://www.vineyard.co.za/eat/garden-lounge/', kind: 'official', checked: '2026-12-29' },
+  'off-mykonos': { label: 'Mykonos Cavendish – Monday special poster', url: 'https://mykonosrestaurant.co.za/wp-content/uploads/2026/09/MondaySpecial_Poster1_PRINT_June26.pdf', kind: 'official', checked: '2026-12-29' },
+  'off-forries': { label: 'Foresters Arms (Forries) – 2026 menu', url: 'https://forries.co.za/wp-content/uploads/2017/07/Menu-2627.pdf', kind: 'official', checked: '2026-12-29' },
+  'off-happyfolks': { label: 'Happy Folks – specials & promos', url: 'https://www.happyfolks.co.za/#promos', kind: 'official', checked: '2026-12-29' },
+  'off-bossa-kids': { label: 'Bossa – Kids Eat Free', url: 'https://bossagoodtimes.com/south-africa/weekly-specials/kids-eat-free/', kind: 'official', checked: '2026-12-29' },
+  'off-bossa-breakfast': { label: 'Bossa – Stellenbosch breakfast menu', url: 'https://bossagoodtimes.com/south-africa/menus/breakfast-menu-stellenbosch/', kind: 'official', checked: '2026-12-29' },
+  'rcz-vineyard': { label: 'Restaurants.co.za – The Vineyard Hotel specials', url: 'https://www.restaurants.co.za/specials/western-cape/newlands', kind: 'listing', checked: '2026-12-29' },
 };
