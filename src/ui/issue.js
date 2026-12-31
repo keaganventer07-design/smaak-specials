@@ -6,11 +6,14 @@ import { haversineKm } from '../lib/query.js';
 import { costOf, esc, photoOf, leadCard, pairCard, tileCard, quoteCard, featureCard, listItem } from './render.js';
 import { ui } from './icons.js';
 
-const DRIVE = new Set(['stb-estates-east', 'stb-estates-north', 'stb-estates-south', 'ct-constantia', 'ct-houtbay', 'ct-south', 'ct-helderberg']);
+const DRIVE = new Set(['stb-estates-east', 'stb-estates-north', 'stb-estates-south', 'ct-constantia', 'ct-houtbay', 'ct-south', 'ct-helderberg', 'gr-sedgefield', 'gr-wilderness', 'gr-keurbooms']);
 const CAMPUS = {
   'cape-town': { landmark: 'uct', km: 3, title: 'Near UCT', dek: 'Within 3 km of upper campus.' },
+  'garden-route': { landmark: 'nmu-george', km: 8.5, title: 'Near campus', dek: 'In George, a short drive from Nelson Mandela University.' },
   stellenbosch: { landmark: 'su', km: 1.5, title: 'Near campus', dek: 'A short walk from the Rooiplein.' },
 };
+// Doubtful deals stay in the issue, but never as its headline picks.
+const doubtful = (sp) => sp.fresh.status === 'check' || sp.fresh.status === 'unconfirmed';
 const GROUP_TAGS = ['sharing', 'family', 'groups', 'buffet', 'all-you-can-eat'];
 
 export const fits = (sp, budget) => {
@@ -70,9 +73,11 @@ export function compose(all, { DB, budget, scope, area, now }) {
     day = 'Tomorrow';
   }
   todays.sort(byValue);
+  const sure = todays.filter((x) => x.sp.fresh.status !== 'unconfirmed');
+  if (sure.length >= 5) todays = sure;
 
-  const leadPick = take(todays.filter((x) => x.sp.fresh.status !== 'check' && x.cost != null && isMeal(x.sp)), 1)[0]
-    || take(todays.filter((x) => x.sp.fresh.status !== 'check' && x.cost != null), 1)[0]
+  const leadPick = take(todays.filter((x) => !doubtful(x.sp) && x.cost != null && isMeal(x.sp)), 1)[0]
+    || take(todays.filter((x) => !doubtful(x.sp) && x.cost != null), 1)[0]
     || take(todays, 1)[0]
     || take([...pool].sort(byValue), 1)[0];
   const leadIsToday = todays.some((x) => x.sp.id === leadPick.sp.id);
@@ -94,17 +99,19 @@ export function compose(all, { DB, budget, scope, area, now }) {
     if (cheap.length >= 3) blocks.push({ type: 'section', key: 'under50', layout: 'strip', items: cheap, title: 'Under R50', dek: 'The cheapest specials this week, cheapest first. Prices per person.' });
   }
 
-  const deals = pool.filter((x) => x.sp.deal?.type === 'bogo' || (x.sp.savePct ?? 0) >= 40).sort(byValue);
+  const deals = pool.filter((x) => x.sp.fresh.status !== 'unconfirmed' && (x.sp.deal?.type === 'bogo' || (x.sp.savePct ?? 0) >= 40)).sort(byValue);
   const dealPick = take(deals, 1)[0];
   if (dealPick) blocks.push({ type: 'quote', item: dealPick, label: dealPick.sp.deal?.type === 'bogo' ? 'The 2-for-1 of the week' : 'The discount of the week' });
   else {
-    const low = take(pool.filter((x) => x.cost != null && isMeal(x.sp) && x.sp.fresh.status !== 'check').sort(byCost), 1)[0];
+    const low = take(pool.filter((x) => x.cost != null && isMeal(x.sp) && !doubtful(x.sp)).sort(byCost), 1)[0];
     if (low) blocks.push({ type: 'quote', item: low, label: 'Lowest-priced meal this week' });
   }
 
   if (scope === 'all') {
     const stb = take(pool.filter((x) => x.sp.region === 'stellenbosch').sort(byValue), 5);
     if (stb.length >= 2) blocks.push({ type: 'section', key: 'stellenbosch', layout: 'list', items: stb, wide: false, title: 'Stellenbosch', dek: 'The best of town and the winelands this week.' });
+    const gr = take(pool.filter((x) => x.sp.region === 'garden-route' && x.sp.fresh.status !== 'unconfirmed').sort(byValue), 5);
+    if (gr.length >= 2) blocks.push({ type: 'section', key: 'garden-route', layout: 'list', items: gr, wide: false, title: 'Garden Route', dek: 'Knysna, Plett, George and the towns between them.' });
   } else {
     const c = CAMPUS[scope];
     const lm = DB.landmarks.find((l) => l.id === c.landmark);
@@ -114,11 +121,11 @@ export function compose(all, { DB, budget, scope, area, now }) {
   }
 
   const destination = (sp) => sp.kind === 'experience' || sp.tags.some((t) => ['lunch', 'dinner', 'sunday-lunch', 'set-menu', 'tasting', 'pairing', 'seafood', 'steak', 'wine', 'date-night'].includes(t));
-  const drive = take(pool.filter((x) => DRIVE.has(x.sp.area) && x.sp.kind !== 'drink' && destination(x.sp) && !x.sp.tags.includes('breakfast')).sort(byValue), 3);
+  const drive = take(pool.filter((x) => DRIVE.has(x.sp.area) && (scope !== 'all' || x.sp.region !== 'garden-route') && x.sp.kind !== 'drink' && destination(x.sp) && !x.sp.tags.includes('breakfast')).sort(byValue), 3);
   if (drive.length) {
     blocks.push({
       type: 'section', key: 'drive', layout: 'trio', items: drive, title: 'Worth the drive',
-      dek: scope === 'stellenbosch' ? 'Wine-farm lunches and tastings outside town.' : scope === 'cape-town' ? 'Constantia, Hout Bay, False Bay and the Helderberg.' : 'Out of town, and worth the trip.',
+      dek: scope === 'stellenbosch' ? 'Wine-farm lunches and tastings outside town.' : scope === 'cape-town' ? 'Constantia, Hout Bay, False Bay and the Helderberg.' : scope === 'garden-route' ? 'Sedgefield, Wilderness and the road past Keurbooms.' : 'Out of town, and worth the trip.',
     });
   }
 

@@ -12,6 +12,7 @@ export const costOf = (sp) => sp.pp ?? (sp.price != null && sp.unit !== 'per 100
 const costAttr = (sp) => { const c = costOf(sp); return c == null ? '' : String(c); };
 
 // Stellenbosch town areas read better as "Stellenbosch" when both regions are on screen.
+const REGION = { stellenbosch: 'Stellenbosch', 'cape-town': 'Cape Town', 'garden-route': 'Garden Route' };
 const TOWN = new Set(['stb-cbd', 'stb-dorp', 'stb-uni', 'stb-boord', 'stb-techno']);
 export function placeOf(sp, wide = false) {
   const v = sp.venueObj;
@@ -20,7 +21,7 @@ export function placeOf(sp, wide = false) {
 }
 function areaText(sp) {
   const v = sp.venueObj;
-  return `${v.areaObj.short}, ${v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town'}`;
+  return `${v.areaObj.short}, ${REGION[v.region]}`;
 }
 // ── Photos, kept outside the data schema ──
 // Every special shows its food or drink. Its own entry in special-photos.js wins (stand-ins of the same
@@ -113,6 +114,7 @@ function shareLines(sp) {
     `${daysLabel(sp)}, ${time}${sp.until ? `, until ${fmtDate(sp.until)}` : ''}`,
   ];
   if (sp.fresh.status === 'check') lines.push('Not confirmed recently. Check with the venue before you go.');
+  if (sp.fresh.status === 'unconfirmed') lines.push('We couldn’t confirm this one. Ask the venue before you go.');
   return lines;
 }
 export const specialUrl = (sp) => `${siteOrigin()}/#/s/${sp.id}`;
@@ -223,7 +225,7 @@ export function listItem({ sp, live, distance }, ctx, i) {
 export function renderRow({ sp, live, distance }, { saved, now, plan, people, showRegion, wide, hideVenue }) {
   const v = sp.venueObj;
   const kick = [live ? liveHTML(live) : esc(whenText(sp)), esc(placeOf(sp, wide || showRegion))];
-  if (showRegion && !wide) kick.push(v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town');
+  if (showRegion && !wide) kick.push(REGION[v.region]);
   if (distance != null) kick.push(distance < 1 ? `${Math.round(distance * 1000)} m away` : `${distance.toFixed(1)} km away`);
   const price = plan
     ? `<p class="price"><span class="cur">R</span>${esc(money(plan.total).slice(1))}</p><p class="sub">${plan.units > 1 ? `${plan.units} × ${esc(money(sp.price))}` : sp.serves > 1 ? `1 × ${esc(sp.priceShow.main)}` : 'in total'}${people ? `\u00A0· ${esc(money(plan.perHead))} each` : ''}</p>`
@@ -308,6 +310,7 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
       </div>
       <div class="d-body">
         <p class="d-desc">${esc(sp.desc)}</p>
+        ${sp.tip ? `<aside class="tip" aria-label="Not confirmed"><h3>We couldn’t confirm this one</h3><p>${esc(sp.tip)}</p></aside>` : ''}
         ${sp.note ? `<p class="note">${ui.info}<span>${esc(sp.note)}</span></p>` : ''}
 
         <section class="d-sec receipt" aria-label="What it costs">
@@ -347,7 +350,7 @@ export function renderDetail(sp, { now, holidays, saved, others }) {
 
         <section class="d-sec sources">
           ${h('Sources', statusChip(f.status))}
-          <p class="small">${esc(STATUS[f.status].explain)} ${f.checked ? `Most recent check: ${fmtDate(f.checked, { day: 'numeric', month: 'long', year: 'numeric' })} (${checkedAgo}).` : 'Our source for this is undated.'}</p>
+          <p class="small">${esc(STATUS[f.status].explain)} ${f.checked ? `${sp.tip ? 'Last seen' : 'Most recent check'}: ${fmtDate(f.checked, { day: 'numeric', month: 'long', year: 'numeric' })} (${checkedAgo}).` : 'Our source for this is undated.'}</p>
           <ul>${sp.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ${ui.ext}</a><small>${s.kind === 'official' ? 'Venue’s own' : s.kind === 'listing' ? 'Directory' : 'Publication'}${s.checked ? `\u00A0· ${fmtDate(s.checked, { day: 'numeric', month: 'short', year: 'numeric' })}` : '\u00A0· undated'}</small></li>`).join('')}</ul>
           <p class="small">Added to Smaak ${fmtDate(sp.added, { day: 'numeric', month: 'short', year: 'numeric' })}.</p>
         </section>
@@ -369,7 +372,7 @@ export function renderVenue(v, list, { saved, now }) {
   const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${v.name}, ${v.addr}`)}`;
   return `
   <div class="page venue">
-    <p class="kicker"><a href="#/">${v.region === 'stellenbosch' ? 'Stellenbosch' : 'Cape Town'}</a>\u00A0· ${esc(v.areaObj.name)}</p>
+    <p class="kicker"><a href="#/">${REGION[v.region]}</a>\u00A0· ${esc(v.areaObj.name)}</p>
     <h1 class="page-title">${esc(v.name)}</h1>
     <p class="venue-meta">${v.branch ? `${esc(v.branch)}\u00A0· ` : ''}${esc(v.kind)}<br>${esc(v.addr)}</p>
     <p class="links"><a href="${dir}" target="_blank" rel="noopener">${ui.pin} Directions</a>${v.web ? `<a href="${esc(v.web)}" target="_blank" rel="noopener">${ui.ext} Website</a>` : ''}${v.phone ? `<a href="tel:${esc(v.phone)}">Call ${esc(v.phone)}</a>` : ''}</p>

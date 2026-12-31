@@ -148,7 +148,7 @@ export function applyFilters(all, f, ctx) {
     }
     if (f.hideApp && sp.elig === 'loyalty') continue;
     if (f.minStatus === 'verified' && sp.fresh.status !== 'verified') continue;
-    if (f.minStatus === 'listed' && sp.fresh.status === 'check') continue;
+    if (f.minStatus === 'listed' && ['check', 'unconfirmed'].includes(sp.fresh.status)) continue;
     if (f.endingWithin != null && !(sp.until && daysBetween(now.date, sp.until) <= f.endingWithin && sp.until >= now.date)) continue;
     if (f.newWithin != null && !(sp.added && daysBetween(sp.added, now.date) <= f.newWithin)) continue;
 

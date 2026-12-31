@@ -3,6 +3,7 @@
 export const regions = [
   { id: 'stellenbosch', name: 'Stellenbosch', centre: [-33.9360, 18.8610], zoom: 13 },
   { id: 'cape-town', name: 'Cape Town', centre: [-33.9550, 18.4700], zoom: 11 },
+  { id: 'garden-route', name: 'Garden Route', centre: [-34.0100, 22.9200], zoom: 10 },
 ];
 
 export const areas = [
@@ -30,6 +31,14 @@ export const areas = [
   { id: 'ct-blouberg', region: 'cape-town', name: 'Blouberg, Table View, Big Bay & Milnerton', short: 'Blouberg', centre: [-33.8250, 18.4900] },
   { id: 'ct-north', region: 'cape-town', name: 'Durbanville, Bellville & Northern Suburbs', short: 'Northern Suburbs', centre: [-33.8650, 18.6200] },
   { id: 'ct-helderberg', region: 'cape-town', name: 'Somerset West, Strand & Gordon\'s Bay', short: 'Helderberg', centre: [-34.0900, 18.8500] },
+
+  // ── Garden Route (Knysna and about 50 km around it, plus all of George; not Mossel Bay) ──
+  { id: 'gr-knysna', region: 'garden-route', name: 'Knysna', short: 'Knysna', centre: [-34.0480, 23.0480], zoom: 13 },
+  { id: 'gr-plett', region: 'garden-route', name: 'Plettenberg Bay', short: 'Plett', centre: [-34.0450, 23.3650], zoom: 13 },
+  { id: 'gr-george', region: 'garden-route', name: 'George', short: 'George', centre: [-33.9650, 22.4600], zoom: 12 },
+  { id: 'gr-sedgefield', region: 'garden-route', name: 'Sedgefield', short: 'Sedgefield', centre: [-34.0200, 22.8150], zoom: 13 },
+  { id: 'gr-wilderness', region: 'garden-route', name: 'Wilderness & Hoekwil', short: 'Wilderness', centre: [-33.9850, 22.5950], zoom: 13 },
+  { id: 'gr-keurbooms', region: 'garden-route', name: 'Keurbooms, the Crags & Nature’s Valley', short: 'Keurbooms', centre: [-33.9900, 23.4700], zoom: 12 },
 ];
 
 // Landmarks used for "near …" quick searches (distance ranking).
@@ -38,6 +47,8 @@ export const landmarks = [
   { id: 'braak', region: 'stellenbosch', name: 'Die Braak', coords: [-33.9378, 18.8598] },
   { id: 'uct', region: 'cape-town', name: 'UCT Upper Campus', coords: [-33.9577, 18.4612] },
   { id: 'va', region: 'cape-town', name: 'V&A Waterfront', coords: [-33.9036, 18.4209] },
+  { id: 'nmu-george', region: 'garden-route', name: 'Nelson Mandela University, George Campus', coords: [-33.9650, 22.5350] },
+  { id: 'knysna-wf', region: 'garden-route', name: 'Knysna Waterfront', coords: [-34.0410, 23.0456] },
 ];
 
 // South African public holidays. Many specials exclude them.

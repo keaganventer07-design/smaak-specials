@@ -23,7 +23,7 @@ let now = sastNow();
 const saved = new Set(store.get('saved', []));
 
 // Where you're looking and what you can spend. Shared by every page.
-const SCOPES = [['all', 'All'], ['cape-town', 'Cape Town'], ['stellenbosch', 'Stellenbosch']];
+const SCOPES = [['all', 'All'], ['cape-town', 'Cape Town'], ['stellenbosch', 'Stellenbosch'], ['garden-route', 'Garden Route']];
 let scope = SCOPES.some(([id]) => id === store.get('scope', 'all')) ? store.get('scope', 'all') : 'all';
 let subArea = '';
 let budget = null; // rand per person; null means no limit
@@ -145,7 +145,7 @@ function route(soft = false) {
 
 function setPage(view, title) {
   app.dataset.view = view;
-  document.title = title ? `${title} | Smaak` : 'Smaak — this week’s food specials in Cape Town and Stellenbosch';
+  document.title = title ? `${title} | Smaak` : 'Smaak — this week’s food specials in Cape Town, Stellenbosch and the Garden Route';
 }
 
 function keepScroll(soft, fn) {
@@ -156,10 +156,11 @@ function keepScroll(soft, fn) {
 
 // ── Shared pieces: area tabs and the budget slider ─────────────────
 const regionName = (id) => DB.regions.find((r) => r.id === id)?.name || '';
+const inRegion = (id) => (id === 'garden-route' ? 'the Garden Route' : regionName(id));
 const areaName = (id) => DB.areas.find((a) => a.id === id)?.short || '';
 function scopeText() {
   if (subArea) return ` in ${areaName(subArea)}`;
-  return scope === 'all' ? '' : ` in ${regionName(scope)}`;
+  return scope === 'all' ? '' : ` ${scope === 'garden-route' ? 'on' : 'in'} ${inRegion(scope)}`;
 }
 
 function areaBar() {
@@ -172,7 +173,7 @@ function areaBar() {
     <button type="button" class="bpill" data-jump${budget == null ? ' hidden' : ''} aria-label="Budget up to R${budget ?? ''} per person. Change it.">${budget == null ? '' : `<small>Max</small>R${budget}`}</button>
   </div></div>
   ${subs.length ? `<div class="subtabs-wrap"><div class="subtabs" role="group" aria-label="Neighbourhood">
-    <button type="button" data-sub="" aria-pressed="${!subArea}">All of ${esc(regionName(scope))}</button>
+    <button type="button" data-sub="" aria-pressed="${!subArea}">All of ${esc(inRegion(scope))}</button>
     ${subs.map((a) => `<button type="button" data-sub="${a.id}" aria-pressed="${subArea === a.id}" title="${esc(a.name)}">${esc(a.short)}</button>`).join('')}
   </div></div>` : ''}`;
 }
@@ -330,7 +331,7 @@ function masthead() {
       <h1 class="mast-title">Smaak<span class="brand-dot">.</span></h1>
       <button type="button" class="mast-share" data-share-page aria-label="Share Smaak">${ui.share}<span>Share</span></button>
     </div>
-    <p class="mast-dek">The week’s food and drink specials in Cape Town and Stellenbosch, checked daily and ranked by value.</p>
+    <p class="mast-dek">The week’s food and drink specials in Cape Town, Stellenbosch and the Garden Route, checked daily and ranked by value.</p>
     <p class="mast-foot kicker"><span>${esc(fmtDate(now.date, { weekday: 'long', day: 'numeric', month: 'long' }))}</span><a href="#/updates">Updated ${esc(updatedText())}</a></p>
     ${hols.length ? `<p class="mast-note">${hols.map((d) => `<b>${d === now.date ? 'Today' : `${DAY_NAMES[dayOf(d)]} ${fmtDate(d, { day: 'numeric', month: 'long' })}`}</b> is ${esc(DB.publicHolidays[d])}`).join('. ')}. Specials that don’t run on public holidays are left out on ${hols.length > 1 ? 'those days' : 'that day'}.</p>` : ''}
   </header>`;
@@ -353,7 +354,7 @@ function updatedText() {
 function moreLinks() {
   const all = DB.specials.filter((s) => scope === 'all' || s.region === scope).length;
   return `<nav class="more" aria-label="More from Smaak">
-    <a href="#/index"><div><b>The index</b><span>All ${all} specials${scope === 'all' ? '' : ` in ${esc(regionName(scope))}`}, by day, with search and filters.</span></div>${ui.arrow}</a>
+    <a href="#/index"><div><b>The index</b><span>All ${all} specials${scope === 'all' ? '' : ` ${scope === 'garden-route' ? 'on' : 'in'} ${esc(inRegion(scope))}`}, by day, with search and filters.</span></div>${ui.arrow}</a>
     <a href="#/plan"><div><b>Plan for a group</b><span>Say how many people and the total budget. We do the maths.</span></div>${ui.arrow}</a>
   </nav>`;
 }
@@ -463,7 +464,7 @@ const CRAVE = ['burger', 'pizza', 'steak', 'sushi', 'seafood', 'breakfast', 'lun
 function run(f = F) {
   const ctx = { now, holidays: DB.publicHolidays };
   const base = { ...f, maxPP: null, areas: subArea ? new Set([subArea]) : new Set() };
-  const regions = scope === 'all' ? ['cape-town', 'stellenbosch'] : [scope];
+  const regions = scope === 'all' ? DB.regions.map((r) => r.id) : [scope];
   const parts = regions.map((r) => applyFilters(DB.specials, { ...base, region: r }, ctx));
   let results = parts.flatMap((p) => p.results);
   if (budget != null) results = results.filter((r) => fits(r.sp, budget));
@@ -617,8 +618,8 @@ function locateMe(fromSheet = false) {
   toast('Finding you');
   navigator.geolocation.getCurrentPosition((pos) => {
     const here = [pos.coords.latitude, pos.coords.longitude];
-    const centre = DB.regions.find((r) => r.id === (scope === 'all' ? 'cape-town' : scope)).centre;
-    if (haversineKm(here, centre) > 80) toast('You seem to be far from Cape Town and Stellenbosch. Distances will be large.');
+    const near = DB.regions.filter((r) => scope === 'all' || r.id === scope);
+    if (near.every((r) => haversineKm(here, r.centre) > 80)) toast(`You seem to be far from ${scope === 'all' ? 'the places we cover' : inRegion(scope)}. Distances will be large.`);
     F.near = here; F.nearLabel = 'you'; F.nearKm = null; F.sort = 'distance';
     if (fromSheet) closeSheet();
     route(true);
@@ -699,7 +700,7 @@ async function drawMap(list, elId, opts = {}) {
     try { sessionStorage.removeItem('smaak:map-reload'); } catch { /* private mode */ }
     const region = DB.regions.find((r) => r.id === (scope === 'all' ? 'cape-town' : scope));
     const focus = subArea ? DB.areas.find((a) => a.id === subArea) : null;
-    mapMod.draw(elId, list, { centre: focus?.centre || region.centre, zoom: focus ? 14 : scope === 'all' ? 10 : region.zoom, near: F.near, onOpen: (id) => { location.hash = `#/s/${id}`; }, ...opts });
+    mapMod.draw(elId, list, { centre: focus?.centre || region.centre, zoom: focus ? focus.zoom || 14 : scope === 'all' ? 10 : region.zoom, near: F.near, onOpen: (id) => { location.hash = `#/s/${id}`; }, ...opts });
   } catch (e) {
     const el = document.getElementById(elId);
     if (el) el.innerHTML = '<p class="map-fail">The map couldn’t load. The list still works.</p>';
@@ -744,7 +745,7 @@ function renderPlan() {
   setPage('plan', 'Plan for a group');
   const days = upcomingDays(now.date);
   const date = planState.when === 'today' ? now.date : planState.when === 'any' ? null : planState.when;
-  const regions = scope === 'all' ? ['cape-town', 'stellenbosch'] : [scope];
+  const regions = scope === 'all' ? DB.regions.map((r) => r.id) : [scope];
   const list = regions.flatMap((r) => plan(DB.specials, { region: r, people: planState.people, budget: planState.budget, date, holidays: DB.publicHolidays, areas: subArea ? new Set([subArea]) : null, kind: planState.kind }))
     .sort((a, b) => b.sp.value.score - a.sp.value.score || a.total - b.total);
   app.innerHTML = `
@@ -805,7 +806,7 @@ function renderUpdates() {
     <p class="page-dek">Release of ${fmtDate(DB.dataDate, { day: 'numeric', month: 'long', year: 'numeric' })}. Specials drop off on their end date automatically, even between updates.</p>
     <div class="fresh-cards">${DB.regions.map((r) => {
       const n = all.filter((x) => x.region === r.id).length;
-      const parts = [['verified', count('verified', r.id)], ['listed', count('listed', r.id)], ['check', count('check', r.id)]];
+      const parts = Object.keys(STATUS).map((k) => [k, count(k, r.id)]).filter(([k, c]) => c || k !== 'unconfirmed');
       return `<section class="fresh-card" aria-label="${esc(r.name)}">
         <div class="fc-head"><h2>${esc(r.name)}</h2><span>${n} active specials</span></div>
         <div class="stack" aria-hidden="true">${parts.filter(([, c]) => c).map(([k, c]) => `<i class="sk-${k}" style="flex:${c}"></i>`).join('')}</div>
@@ -818,7 +819,7 @@ function renderUpdates() {
     ${ending.length ? `<ol class="rows">${ending.map((sp) => renderRow({ sp, live: null }, { saved, now, wide: true })).join('')}</ol>` : '<p class="hint">Nothing ending soon.</p>'}
 
     <h2 class="group">Added in the last 7 days <small>${recent.length}</small></h2>
-    <p class="hint">${recent.length} new specials across both regions.</p>
+    <p class="hint">${recent.length} new specials across all regions.</p>
 
     <h2 class="group">Change log</h2>
     ${DB.changelog.length ? `<ol class="changelog">${[...DB.changelog].reverse().map((c) => `<li><time>${fmtDate(c.date, { day: 'numeric', month: 'short', year: 'numeric' })}</time><div><b>${esc(c.summary)}</b>${c.items?.length ? `<ul>${c.items.slice(0, 30).map((i) => `<li>${esc(i)}</li>`).join('')}${c.items.length > 30 ? `<li>and ${c.items.length - 30} more</li>` : ''}</ul>` : ''}</div></li>`).join('')}</ol>` : '<p class="hint">No changes recorded yet.</p>'}
@@ -833,13 +834,14 @@ function renderAbout() {
   <article class="page prose">
     <p class="kicker">How Smaak works</p>
     <h1 class="page-title">Honest specials, ranked by value.</h1>
-    <p class="page-dek">Smaak lists food and drink specials across Greater Cape Town and Stellenbosch. Every listing links to where we found it and says when it was last checked.</p>
+    <p class="page-dek">Smaak lists food and drink specials across Greater Cape Town, Stellenbosch and the Garden Route. Every listing links to where we found it and says when it was last checked.</p>
 
     <h2>How sure are we?</h2>
     <dl class="statuses">
       ${Object.entries(STATUS).map(([k, s]) => `<div><dt>${statusChip(k)}</dt><dd>${esc(s.explain)}</dd></div>`).join('')}
     </dl>
     <p>Labels age on their own. A special verified today becomes Listed after 30 days and Check first after 60, unless it is checked again. When sources disagree, we show the venue’s own price and say so.</p>
+    <p>Some deals we’ve seen but can’t confirm, mostly on the Garden Route, where small places post a special once and move on. We still list them, marked Unconfirmed. Open one to read where we found it and what might have changed. To hide them, choose Verified and recently listed only under Filters.</p>
 
     <h2>Prices and the budget slider</h2>
     <p>Prices are per person where the venue says how many a deal feeds. A deal for two at R200 counts as R100 each. When a venue doesn’t say, we use the full price, so nothing looks cheaper than it is.</p>
@@ -874,7 +876,7 @@ function renderAbout() {
     <p>Solid pins sit on the venue’s street address. Dashed pins are in the right neighbourhood but not on the exact spot.</p>
 
     <h2>Spotted something wrong?</h2>
-    <p>Specials change fast. Confirm with the venue before you go, especially for anything marked Check first.</p>
+    <p>Specials change fast. Confirm with the venue before you go, especially for anything marked Check first or Unconfirmed.</p>
     <p class="hint">Map data © OpenStreetMap contributors.</p>
   </article>`;
 }
@@ -896,7 +898,7 @@ function pageShareData() {
   const [view, id] = location.hash.replace(/^#\/?/, '').split('/');
   const v = view === 'v' && DB.venueById[id];
   if (v) return { title: `${v.name} on Smaak`, text: `Food and drink specials at ${v.name}.`, url: `${siteOrigin()}/#/v/${v.id}` };
-  return { title: 'Smaak', text: 'This week’s food and drink specials in Cape Town and Stellenbosch, checked daily and ranked by value.', url: `${siteOrigin()}/` };
+  return { title: 'Smaak', text: 'This week’s food and drink specials in Cape Town, Stellenbosch and the Garden Route, checked daily and ranked by value.', url: `${siteOrigin()}/` };
 }
 
 // Opens the phone's share sheet. Where there isn't one, copies the link instead.
