@@ -417,7 +417,7 @@
   "to": null,
   "until": "2027-04-30",
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-31"
  },
  "lepommier-kids-half": {
   "title": "Kids eat half price (Mon–Thu evenings)",
@@ -429,7 +429,7 @@
   "to": null,
   "until": "2027-04-30",
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-31"
  },
  "lepommier-pensioners": {
   "title": "Pensioners’ Tuesday: 15% off",
@@ -441,7 +441,7 @@
   "to": null,
   "until": "2027-04-30",
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-31"
  },
  "alluvia-pensioners": {
   "title": "Pensioners’ Wednesday: tuna melt toastie R75",
@@ -465,7 +465,127 @@
   "to": "16:00",
   "until": "2027-12-31",
   "validFrom": null,
-  "checked": "2026-12-15"
+  "checked": "2026-12-31"
+ },
+ "lanzerac-afternoon-tea": {
+  "title": "Saturday afternoon tea: R420 pp",
+  "venue": "lanzerac",
+  "price": 420,
+  "deal": null,
+  "days": "sat",
+  "from": "14:00",
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "lanzerac-gentlemans-tea": {
+  "title": "Saturday Gentleman’s Tea + whisky tasting: R490 pp",
+  "venue": "lanzerac",
+  "price": 490,
+  "deal": null,
+  "days": "sat",
+  "from": "14:00",
+  "to": "17:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "lanzerac-seven-course": {
+  "title": "Seven courses with wine pairing: R1,200 pp",
+  "venue": "lanzerac",
+  "price": 1200,
+  "deal": null,
+  "days": "fri,sat",
+  "from": "18:00",
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "library-three-for-two": {
+  "title": "Fine water tasting: 3 for the price of 2",
+  "venue": "library-lanzerac",
+  "price": 700,
+  "deal": null,
+  "days": "daily",
+  "from": "09:00",
+  "to": "15:00",
+  "until": "2027-01-09",
+  "validFrom": "2026-12-17",
+  "checked": "2026-12-31"
+ },
+ "hoseki-omakase": {
+  "title": "Lunch omakase: 3 courses, R1,750 pp",
+  "venue": "hoseki",
+  "price": 1750,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "13:45",
+  "until": "2027-01-10",
+  "validFrom": "2026-11-24",
+  "checked": "2026-12-31"
+ },
+ "zorgvliet-picnic-two": {
+  "title": "Picnic for two with a bottle of wine: R750",
+  "venue": "zorgvliet",
+  "price": 750,
+  "deal": null,
+  "days": "daily",
+  "from": "11:00",
+  "to": "16:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "zorgvliet-picnic-family": {
+  "title": "Family picnic for four with wine: R1,300",
+  "venue": "zorgvliet",
+  "price": 1300,
+  "deal": null,
+  "days": "daily",
+  "from": "11:00",
+  "to": "16:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "alluvia-picnic": {
+  "title": "Picnic for two with a bottle of wine: R875",
+  "venue": "alluvia",
+  "price": 875,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "15:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "lepommier-food-wine": {
+  "title": "Food & wine pairings: R170 pp",
+  "venue": "le-pommier",
+  "price": 170,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": "2027-04-30",
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "lepommier-kids-pairing": {
+  "title": "Kids’ pairing: R115",
+  "venue": "le-pommier",
+  "price": 115,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": "2027-04-30",
+  "validFrom": null,
+  "checked": "2026-12-31"
  },
  "duvin-wed-pizza": {
   "title": "2-for-1 large pizzas",
@@ -1787,18 +1907,6 @@
   "validFrom": null,
   "checked": "2026-11-23"
  },
- "harringtons-hh": {
-  "title": "Happy hour: 40% off tapas & classic cocktails",
-  "venue": "harringtons",
-  "price": null,
-  "deal": "{\"type\":\"pct\",\"pct\":40,\"on\":\"tapas & classic cocktails\"}",
-  "days": "wed,thu,fri,sat",
-  "from": "17:00",
-  "to": "19:00",
-  "until": "2026-12-30",
-  "validFrom": null,
-  "checked": "2026-12-24"
- },
  "mamacitas-harrington-bogo": {
   "title": "Tuesday 2-for-1 cocktails",
   "venue": "mamacitas-harrington",
@@ -2180,18 +2288,6 @@
   "from": "18:00",
   "to": "22:00",
   "until": "2026-12-31",
-  "validFrom": null,
-  "checked": "2026-12-24"
- },
- "noah-pasta-wed": {
-  "title": "Wednesday pasta + wine or lager: R230",
-  "venue": "noah-charles-hope",
-  "price": 230,
-  "deal": null,
-  "days": "wed",
-  "from": null,
-  "to": null,
-  "until": "2026-12-30",
   "validFrom": null,
   "checked": "2026-12-24"
  },
@@ -4079,6 +4175,18 @@
   "validFrom": null,
   "checked": "2026-11-18"
  },
+ "brasserie-pizza": {
+  "title": "Monday: half-price pizza",
+  "venue": "brasserie-tokai",
+  "price": null,
+  "deal": "{\"type\":\"pct\",\"pct\":50,\"on\":\"pizzas\"}",
+  "days": "mon",
+  "from": "16:00",
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
  "cattlebaron-westlake-sunday": {
   "title": "Sunday lunch: R169 pp",
   "venue": "cattle-baron-westlake",
@@ -4162,6 +4270,282 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-10"
+ },
+ "brasserie-lunch-club": {
+  "title": "Lunch Club: a main + a drink, R150",
+  "venue": "brasserie-tokai",
+  "price": 150,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri,sat",
+  "from": "12:00",
+  "to": "18:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "brasserie-burger-wed": {
+  "title": "Wednesday burger night: R100",
+  "venue": "brasserie-tokai",
+  "price": 100,
+  "deal": null,
+  "days": "wed",
+  "from": "16:00",
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "brasserie-ribs-fri": {
+  "title": "Friday ribs: R150",
+  "venue": "brasserie-tokai",
+  "price": 150,
+  "deal": null,
+  "days": "fri",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "brasserie-sunday-roast": {
+  "title": "Sunday roast: R198",
+  "venue": "brasserie-tokai",
+  "price": 198,
+  "deal": null,
+  "days": "sun",
+  "from": "12:00",
+  "to": "15:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "simons-picnic": {
+  "title": "Picnic basket for two at Groot Constantia: R995",
+  "venue": "simons-gc",
+  "price": 995,
+  "deal": null,
+  "days": "daily",
+  "from": "10:00",
+  "to": "16:30",
+  "until": "2027-02-28",
+  "validFrom": "2026-09-18",
+  "checked": "2026-12-31"
+ },
+ "simons-high-tea": {
+  "title": "High tea with bubbly: R455 pp",
+  "venue": "simons-gc",
+  "price": 455,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "bistro1682-tapas": {
+  "title": "Summer tapas for two: R670",
+  "venue": "bistro-1682",
+  "price": 670,
+  "deal": null,
+  "days": "daily",
+  "from": "17:00",
+  "to": "20:30",
+  "until": "2027-04-30",
+  "validFrom": "2026-10-16",
+  "checked": "2026-12-31"
+ },
+ "tryn-summer-menu": {
+  "title": "Summer menu: 3 courses, R755 pp",
+  "venue": "tryn",
+  "price": 755,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "20:45",
+  "until": "2027-04-30",
+  "validFrom": "2026-10-01",
+  "checked": "2026-12-31"
+ },
+ "steenberg-moonshine": {
+  "title": "Moonshine jazz evening + picnic for two: R1,400",
+  "venue": "tryn",
+  "price": 1400,
+  "deal": null,
+  "days": "thu",
+  "from": "17:00",
+  "to": null,
+  "until": "2027-03-04",
+  "validFrom": "2027-03-04",
+  "checked": "2026-12-31"
+ },
+ "hussar-steenberg-classics": {
+  "title": "Hussar Classics: 2 courses, R359 pp",
+  "venue": "hussar-steenberg",
+  "price": 359,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "23:00",
+  "until": "2027-01-31",
+  "validFrom": "2026-11-03",
+  "checked": "2026-12-31"
+ },
+ "hussar-steenberg-celebrations": {
+  "title": "Festive three-course menus: from R335 pp",
+  "venue": "hussar-steenberg",
+  "price": 335,
+  "deal": null,
+  "days": "daily",
+  "from": "12:00",
+  "to": "23:00",
+  "until": "2027-01-31",
+  "validFrom": "2026-11-03",
+  "checked": "2026-12-31"
+ },
+ "beyond-nye": {
+  "title": "New Year’s Eve dinner: R2,200 pp",
+  "venue": "beyond",
+  "price": 2200,
+  "deal": null,
+  "days": "thu",
+  "from": "18:30",
+  "to": "20:30",
+  "until": "2026-12-31",
+  "validFrom": "2026-12-31",
+  "checked": "2026-12-31"
+ },
+ "beyond-nyd-lunch": {
+  "title": "New Year’s Day lunch: 5 courses, R1,550 pp",
+  "venue": "beyond",
+  "price": 1550,
+  "deal": null,
+  "days": "fri",
+  "from": "12:00",
+  "to": "14:30",
+  "until": "2027-01-01",
+  "validFrom": "2027-01-01",
+  "checked": "2026-12-31"
+ },
+ "beyond-nyd-dinner": {
+  "title": "New Year’s Day dinner: 7 courses, R1,950 pp",
+  "venue": "beyond",
+  "price": 1950,
+  "deal": null,
+  "days": "fri",
+  "from": "18:00",
+  "to": "20:30",
+  "until": "2027-01-01",
+  "validFrom": "2027-01-01",
+  "checked": "2026-12-31"
+ },
+ "blanko-nye": {
+  "title": "New Year’s Eve set menu: R1,450 pp",
+  "venue": "blanko",
+  "price": 1450,
+  "deal": null,
+  "days": "thu",
+  "from": "19:00",
+  "to": null,
+  "until": "2026-12-31",
+  "validFrom": "2026-12-31",
+  "checked": "2026-12-31"
+ },
+ "incognito-nye": {
+  "title": "New Year’s Eve party: R400 pp",
+  "venue": "incognito",
+  "price": 400,
+  "deal": null,
+  "days": "thu",
+  "from": "19:00",
+  "to": null,
+  "until": "2026-12-31",
+  "validFrom": "2026-12-31",
+  "checked": "2026-12-31"
+ },
+ "cellars-high-tea": {
+  "title": "Weekend high tea with bubbly: R525",
+  "venue": "cellars-hohenort",
+  "price": 525,
+  "deal": null,
+  "days": "sat,sun",
+  "from": "11:00",
+  "to": "13:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "chardonnay-constantia-pizza": {
+  "title": "Thursday pizza night: free wine or lager",
+  "venue": "chardonnay-deli-constantia",
+  "price": null,
+  "deal": "{\"type\":\"free\",\"item\":\"a glass of house wine or large lager\",\"with\":\"any pizza\"}",
+  "days": "thu",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-19"
+ },
+ "chardonnay-uitsig-pizza": {
+  "title": "Thursday pizza night: free wine or lager",
+  "venue": "chardonnay-deli-uitsig",
+  "price": null,
+  "deal": "{\"type\":\"free\",\"item\":\"a glass of house wine or large lager\",\"with\":\"any pizza\"}",
+  "days": "thu",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-19"
+ },
+ "mangiamo-lunch": {
+  "title": "Mon–Thu lunch menu: R120",
+  "venue": "mangiamo",
+  "price": 120,
+  "deal": null,
+  "days": "mon,tue,wed,thu",
+  "from": "12:00",
+  "to": "16:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-15"
+ },
+ "ramblingrose-coffee": {
+  "title": "Early coffee to go: R22",
+  "venue": "rambling-rose",
+  "price": 22,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri",
+  "from": "08:00",
+  "to": "09:00",
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-09"
+ },
+ "littlestream-pensioners": {
+  "title": "Pensioners’ menu: breakfasts and lunches from R50",
+  "venue": "little-stream",
+  "price": 50,
+  "deal": null,
+  "days": "tue,wed,thu,fri,sat,sun",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
+ },
+ "fynkos-picnic": {
+  "title": "Kirstenbosch picnic basket: R450",
+  "venue": "fynkos",
+  "price": 450,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri,sat",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-31"
  },
  "berthas-buttie": {
   "title": "Bacon & egg buttie: R45",
@@ -6742,18 +7126,6 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-16"
- },
- "vanhunks-slider": {
-  "title": "Weekend slider + bubbly: R69",
-  "venue": "van-hunks",
-  "price": 69,
-  "deal": null,
-  "days": "sat,sun",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-10-26"
  },
  "longsports-quarts": {
   "title": "Two Black Label quarts: R60",
