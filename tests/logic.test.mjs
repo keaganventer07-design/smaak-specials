@@ -119,7 +119,7 @@ const ctx = { now: { date: '2026-12-15', day: 'tue', minutes: 19 * 60 }, holiday
 test('every special has a resolvable venue inside its region', () => {
   for (const s of DB.specials) {
     assert.ok(s.venueObj, s.id);
-    assert.ok(['stellenbosch', 'cape-town'].includes(s.region));
+    assert.ok(['stellenbosch', 'cape-town', 'garden-route'].includes(s.region));
   }
 });
 
@@ -138,6 +138,33 @@ test('regions never leak into each other', () => {
   assert.ok(stb.every((r) => r.sp.region === 'stellenbosch'));
   const ct = applyFilters(DB.specials, F({ region: 'cape-town' }), ctx).results;
   assert.ok(ct.every((r) => r.sp.region === 'cape-town'));
+});
+
+test('Garden Route: every town has specials, and none come from outside it', () => {
+  const gr = applyFilters(DB.specials, F({ region: 'garden-route' }), ctx).results;
+  assert.ok(gr.every((r) => r.sp.region === 'garden-route'));
+  for (const a of data.areas.filter((x) => x.region === 'garden-route')) assert.ok(gr.some((r) => r.sp.area === a.id), a.id);
+});
+
+test('unconfirmed deals are labelled, rank lower and can be hidden', () => {
+  const sp = { price: 89, serves: 1, tags: [], kind: 'food', sources: [{ kind: 'official', checked: '2026-12-15' }] };
+  assert.equal(freshness({ ...sp, tip: 'We saw it once.' }, '2026-12-16').status, 'unconfirmed');
+  assert.ok(valueScore(sp, 'unconfirmed').score < valueScore(sp, 'check').score);
+  const sure = applyFilters(DB.specials, F({ region: 'garden-route', minStatus: 'listed' }), ctx).results;
+  assert.ok(sure.length && sure.every((r) => !r.sp.tip));
+  const tips = data.specials.filter((s) => s.tip).map((s) => s.tip);
+  assert.equal(new Set(tips).size, tips.length, 'each tip is written for its own deal');
+});
+
+test('the weekly issue composes for every region', async () => {
+  const { weekPool, compose } = await import('../src/ui/issue.js');
+  const now = { date: '2026-12-31', day: 'thu', minutes: 17 * 60 };
+  const db = enrich(JSON.parse(JSON.stringify(data)), now.date);
+  for (const scope of ['all', ...data.regions.map((r) => r.id)]) {
+    const { blocks } = compose(weekPool(db, { scope, area: '', now }), { DB: db, budget: null, scope, area: '', now });
+    assert.ok(blocks.length > 3, scope);
+    for (const b of blocks.filter((x) => x.type === 'lead' || x.type === 'quote')) assert.notEqual(b.item.sp.fresh.status, 'unconfirmed');
+  }
 });
 
 test('budget filter only admits priced specials at or under the limit', () => {

@@ -1,12 +1,12 @@
 # Smaak
 
-**Food and drink specials in Cape Town and Stellenbosch: what's on tonight, what it really costs, and how sure we are it's still running.**
+**Food and drink specials in Cape Town, Stellenbosch and the Garden Route: what's on tonight, what it really costs, and how sure we are it's still running.**
 
 Smaak is a fast static site (vanilla JS + Vite, no framework, no backend). All specials live in plain JavaScript files under `data/`, are validated at build time, and ship as one `data.json`.
 
 ## What it does
 
-- **Two regions**, switchable from the top bar, each with its own neighbourhoods (13 Cape Town areas, 8 Stellenbosch areas).
+- **Three regions**, switchable from the top bar, each with its own areas (13 in Cape Town, 8 in Stellenbosch, 6 Garden Route towns).
 - **Today / any day of the next week / any day**, with live “On now · until 18:30”, “Starts in 20 min” and “Finished for today” states in South African time.
 - **Public-holiday aware**: specials that exclude public holidays are marked as not running on SA public holidays (e.g. 16 Dec).
 - **Search that understands plain language**: `pizza under R100 friday`, `sushi tonight`, `happy hour now`.
@@ -15,7 +15,7 @@ Smaak is a fast static site (vanilla JS + Vite, no framework, no backend). All s
 - **Sorting**: best value, lowest price per person, biggest saving, ending soonest, newest, nearest.
 - **Value score (0–100)** with a visible breakdown: price per person, deal strength and certainty (see *How it works* in the app).
 - **“The maths” receipt** on every special: what you pay, how many it serves, per-person cost, normal price, saving, inclusions, minimum spend. Unknowns are shown as unknown.
-- **Verification labels** that age by themselves: *Verified* (venue's own site ≤30 days), *Recently listed* (dated directory ≤60 days), *Check before you go*.
+- **Verification labels** that age by themselves: *Verified* (venue's own site ≤30 days), *Recently listed* (dated directory ≤60 days), *Check before you go*. *Unconfirmed* marks a deal we have a real lead for but can't confirm, with a plain explanation of where we saw it.
 - **Planner**: “What can 4 people get for R500?” multiplies bundles honestly.
 - **Map** with price pins (solid = street address, dashed = approximate).
 - **Venue pages** with a week-at-a-glance table.
@@ -38,6 +38,9 @@ data/areas.js          regions, neighbourhoods, landmarks, public holidays
 data/sources.js        reusable source records (URL, kind, date checked)
 data/stellenbosch.js   Stellenbosch venues + specials
 data/capetown.js       Cape Town venues + specials
+data/gardenroute.js    Knysna, Sedgefield, Wilderness, Plett and Keurbooms venues + specials
+data/george.js         George venues + specials
+data/gardenroute-shared.js  source helpers and chain deals used by both
 data/changelog.json    release notes shown on the Updates page
 data/snapshot.json     last released state (used to work out what changed)
 scripts/build-data.mjs validates everything → public/data.json (fails the build on bad data)

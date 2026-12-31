@@ -6,8 +6,9 @@ const DRINK_WORDS = /\b(wine|beer|lager|ale|draught|cocktail|margarita|spritz|bu
 
 export const STATUS = {
   verified: { label: 'Verified', short: 'Verified', explain: "Checked on the venue's own website or menu within the last 30 days." },
-  listed: { label: 'Recently listed', short: 'Listed', explain: 'Listed by a specials directory or local publication within the last 60 days, but not yet confirmed on the venue’s own channels.' },
+  listed: { label: 'Recently listed', short: 'Listed', explain: 'Seen within the last 60 days in a specials directory, a local publication or a copy of the venue’s own post, but not on the venue’s own site.' },
   check: { label: 'Check before you go', short: 'Check first', explain: 'Our most recent source is older than 60 days or undated. The deal may have changed.' },
+  unconfirmed: { label: 'Unconfirmed', short: 'Unconfirmed', explain: 'We have a real lead for this one but couldn’t confirm it’s still on. Open it to read where we saw it and what might have changed.' },
 };
 
 /** Most recent checked date across a special's sources, and whether any official source is fresh. */
@@ -22,7 +23,8 @@ export function freshness(special, today) {
   const age = newest ? daysBetween(newest, today) : null;
   const officialAge = newestOfficial ? daysBetween(newestOfficial, today) : null;
   let status = 'check';
-  if (officialAge !== null && officialAge <= 30) status = 'verified';
+  if (special.tip) status = 'unconfirmed';
+  else if (officialAge !== null && officialAge <= 30) status = 'verified';
   else if (age !== null && age <= 60) status = 'listed';
   return { status, checked: newest, age, officialChecked: newestOfficial };
 }
@@ -92,7 +94,7 @@ export function valueScore(sp, status) {
   }
   parts.deal = Math.round(clamp(deal));
 
-  const base = { verified: 100, listed: 75, check: 35 }[status];
+  const base = { verified: 100, listed: 75, check: 35, unconfirmed: 20 }[status];
   const fr = frictions(sp);
   parts.certainty = Math.round(clamp(base - fr.reduce((a, f) => a + f.weight, 0)));
 

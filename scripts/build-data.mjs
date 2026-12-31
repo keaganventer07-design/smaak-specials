@@ -8,6 +8,8 @@ import { regions, areas, landmarks, publicHolidays } from '../data/areas.js';
 import { sources as sourceRefs } from '../data/sources.js';
 import * as stb from '../data/stellenbosch.js';
 import * as ct from '../data/capetown.js';
+import * as gr from '../data/gardenroute.js';
+import * as geo from '../data/george.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Set(process.argv.slice(2));
@@ -26,11 +28,12 @@ const HHMM = /^([01]\d|2[0-4]):[0-5]\d$/;
 const BOUNDS = {
   stellenbosch: { lat: [-34.06, -33.80], lng: [18.68, 19.02] },
   'cape-town': { lat: [-34.25, -33.74], lng: [18.30, 18.95] },
+  'garden-route': { lat: [-34.12, -33.88], lng: [22.35, 23.65] },
 };
 
 const areaById = Object.fromEntries(areas.map((a) => [a.id, a]));
-const venues = [...stb.venues, ...ct.venues];
-const specials = [...stb.specials, ...ct.specials];
+const venues = [...stb.venues, ...ct.venues, ...gr.venues, ...geo.venues];
+const specials = [...stb.specials, ...ct.specials, ...gr.specials, ...geo.specials];
 const venueById = {};
 
 for (const v of venues) {
@@ -70,6 +73,9 @@ for (const sp of specials) {
   if (sp.price != null && sp.serves === undefined) err(`${where}: priced specials must say how many people they serve (use null if unknown)`);
   if (sp.was != null && sp.price != null && sp.was <= sp.price) err(`${where}: normal price must exceed special price`);
   if (!Array.isArray(sp.src) || !sp.src.length) err(`${where}: at least one source required`);
+
+  // `tip` = a real lead we couldn't confirm. It has to say, in plain words, where we saw it and what might be wrong.
+  if (sp.tip !== undefined && (typeof sp.tip !== 'string' || sp.tip.trim().length < 60)) err(`${where}: tip must explain where we saw the deal and what might have changed`);
 
   // Resolve sources
   sp.sources = (sp.src || []).map((s) => {

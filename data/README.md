@@ -43,6 +43,7 @@ Keep venues even after their specials end — history and old share links still 
 | `branchUnconfirmed` | `true` when a chain deal's branch participation is assumed. Costs certainty points. |
 | `src` | Sources: `{ ref: 'off-blowfish' }` (from data/sources.js), optionally with `checked: 'YYYY-MM-DD'`, or a full inline `{ label, url, kind: 'official'|'listing'|'press', checked }`. |
 | `note` | Anything a diner should know about the evidence (conflicting prices, undated source…). |
+| `tip` | Only for a deal with a real lead that can't be confirmed. Two or three plain sentences on where we saw it and what might have changed. Makes the status “Unconfirmed” whatever the source dates say. Remove it once confirmed. |
 | `added` | Date first added (drives “New this week”). |
 
 When sources disagree, use the venue's own figure and explain the conflict in `note`.
