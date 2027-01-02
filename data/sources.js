@@ -129,9 +129,9 @@ export const sources = {
   'rcz-campsbay': { label: 'Restaurants.co.za – Camps Bay specials', url: 'https://www.restaurants.co.za/specials/western-cape/camps-bay', kind: 'listing', checked: '2027-01-01' },
   'rcz-clifton': { label: 'Restaurants.co.za – Clifton specials', url: 'https://www.restaurants.co.za/specials/western-cape/clifton', kind: 'listing', checked: '2026-12-27' },
   // Checked during research on 28 Dec 2026
-  'off-two4one': { label: 'Two4One Kitchen & Bar – website', url: 'https://two4one.co.za/', kind: 'official', checked: '2026-12-28' },
-  'off-taproom-sr': { label: 'The Taproom Salt River – events & specials', url: 'https://taproomsaltriver.co.za/', kind: 'official', checked: '2026-12-28' },
-  'off-b74': { label: 'B74 – 2026 food menu', url: 'https://b74cptcom.squarespace.com/s/BISTRO-74-FOOD-MENU-2026.pdf', kind: 'official', checked: '2026-12-28' },
+  'off-two4one': { label: 'Two4One Kitchen & Bar – website', url: 'https://two4one.co.za/', kind: 'official', checked: '2027-01-02' },
+  'off-taproom-sr': { label: 'The Taproom Salt River – events & specials', url: 'https://taproomsaltriver.co.za/', kind: 'official', checked: '2027-01-02' },
+  'off-b74': { label: 'B74 – 2026 food menu', url: 'https://b74cptcom.squarespace.com/s/BISTRO-74-FOOD-MENU-2026.pdf', kind: 'official', checked: '2027-01-02' },
   'off-b74-web': { label: 'B74 – website and cocktail menu', url: 'https://b74cptcom.squarespace.com/', kind: 'official', checked: '2026-12-28' },
   'off-lifeisgood': { label: 'Life is Good Café – website', url: 'https://lifeisgoodcafe.co.za/', kind: 'official', checked: '2026-12-28' },
   'dp-reverie': { label: 'Reverie Social Table – Dineplan booking page', url: 'https://www.dineplan.com/restaurant/reverie-social-table', kind: 'official', checked: '2026-12-28' },
@@ -162,7 +162,7 @@ export const sources = {
   'off-chilli': { label: 'The Chilli Bar – website', url: 'https://www.thechillibar.com/', kind: 'official', checked: '2026-12-30' },
   'off-eotb-mid': { label: 'Eat Out The Box – mid-week deals', url: 'https://eatoutthebox.co.za/menu/mid-week-deals/', kind: 'official', checked: '2026-12-30' },
   'off-eotb-all': { label: 'Eat Out The Box – all-week deals', url: 'https://eatoutthebox.co.za/menu/all-week-deals/', kind: 'official', checked: '2026-12-30' },
-  'off-binrashied': { label: 'Bin Rashied – promotions', url: 'https://binrashied.co.za/promotions/', kind: 'official', checked: '2026-12-30' },
+  'off-binrashied': { label: 'Bin Rashied – promotions', url: 'https://binrashied.co.za/promotions/', kind: 'official', checked: '2027-01-02' },
   'dp-kleinezalze': { label: 'Dineplan – Kleine Zalze Restaurant', url: 'https://www.dineplan.com/restaurant/kleine-zalze-restaurant', kind: 'official', checked: '2026-12-30' },
   'off-brasserie-menu': { label: 'The Brasserie Tokai – menu and Lunch Club', url: 'https://brasseriect.co.za/menu/', kind: 'official', checked: '2026-12-31' },
   'off-brasserie-specials': { label: 'The Brasserie Tokai – weekly specials', url: 'https://brasseriect.co.za/promo-landing-page-weekly-specials/', kind: 'official', checked: '2026-12-31' },
@@ -187,4 +187,6 @@ export const sources = {
   'off-alluvia-picnic': { label: 'Alluvia – picnics', url: 'https://www.alluvia.co.za/picnics-in-the-cape-winelands/', kind: 'official', checked: '2026-12-31' },
   'dp-postcard': { label: 'Postcard Café – specials on its Dineplan booking page', url: 'https://www.dineplan.com/restaurant/postcard-cafe-at-starkcond-wine-estate', kind: 'official', checked: '2026-12-31' },
   'off-fynkos-picnic': { label: 'Fynkos – Finger Food Picnic', url: 'https://fynkos.co.za/product/finger-food-picnic/', kind: 'official', checked: '2026-12-31' },
+  // Checked during research on 2 Jan 2027
+  'off-motherland-breakfast': { label: 'Motherland Coffee – breakfast menu', url: 'https://www.motherlandcoffee.com/wp-content/uploads/2026/07/July-Update-Breakfast-menu-17-July-web.pdf', kind: 'official', checked: '2027-01-02' },
 };
