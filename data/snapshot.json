@@ -443,18 +443,6 @@
   "validFrom": null,
   "checked": "2026-12-31"
  },
- "alluvia-pensioners": {
-  "title": "Pensioners’ Wednesday: tuna melt toastie R75",
-  "venue": "alluvia",
-  "price": 75,
-  "deal": null,
-  "days": "wed",
-  "from": null,
-  "to": null,
-  "until": null,
-  "validFrom": null,
-  "checked": "2026-10-28"
- },
  "postcard-sunday-lunch": {
   "title": "Sunday lunch in the valley: 2 courses R465",
   "venue": "postcard-cafe",
@@ -3897,7 +3885,7 @@
   "to": null,
   "until": "2027-01-31",
   "validFrom": "2026-12-01",
-  "checked": "2026-12-30"
+  "checked": "2027-01-02"
  },
  "binrashied-diepriver-family": {
   "title": "Family combo: R399.90",
@@ -3909,7 +3897,7 @@
   "to": null,
   "until": "2027-01-31",
   "validFrom": "2026-12-01",
-  "checked": "2026-12-30"
+  "checked": "2027-01-02"
  },
  "sibs-three-tacos": {
   "title": "3 tacos: R190",
@@ -4173,30 +4161,6 @@
   "to": "23:00",
   "until": "2027-01-31",
   "validFrom": "2026-11-03",
-  "checked": "2026-12-31"
- },
- "beyond-nyd-lunch": {
-  "title": "New Year’s Day lunch: 5 courses, R1,550 pp",
-  "venue": "beyond",
-  "price": 1550,
-  "deal": null,
-  "days": "fri",
-  "from": "12:00",
-  "to": "14:30",
-  "until": "2027-01-01",
-  "validFrom": "2027-01-01",
-  "checked": "2026-12-31"
- },
- "beyond-nyd-dinner": {
-  "title": "New Year’s Day dinner: 7 courses, R1,950 pp",
-  "venue": "beyond",
-  "price": 1950,
-  "deal": null,
-  "days": "fri",
-  "from": "18:00",
-  "to": "20:30",
-  "until": "2027-01-01",
-  "validFrom": "2027-01-01",
   "checked": "2026-12-31"
  },
  "cellars-high-tea": {
@@ -6537,7 +6501,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "two4one-hh": {
   "title": "Happy hour: 2-for-1 drinks",
@@ -6561,7 +6525,7 @@
   "to": "18:00",
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "taproom-sr-burgers": {
   "title": "Monday burgers: R85",
@@ -6573,7 +6537,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "taproom-sr-tuesday": {
   "title": "Tuesday cheeseburger + lager: R100",
@@ -6585,7 +6549,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "taproom-sr-wings": {
   "title": "Wednesday wings + 2L of lager: R160",
@@ -6597,7 +6561,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "taproom-sr-pizza": {
   "title": "Thursday: 2 pizzas + 2 lagers, R320",
@@ -6609,7 +6573,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "b74-burgers": {
   "title": "Friday: 2 burgers for R299",
@@ -6621,7 +6585,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "b74-pizzas": {
   "title": "Saturday: 2 pizzas for R299",
@@ -6633,7 +6597,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "b74-baskets": {
   "title": "Sunday: 2 snack baskets for R299",
@@ -6645,7 +6609,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-28"
+  "checked": "2027-01-02"
  },
  "b74-jamjars": {
   "title": "Happy hour jam-jar cocktails: R55",
@@ -6766,6 +6730,30 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-16"
+ },
+ "motherland-breakfast": {
+  "title": "Egg & cheese muffin + tall cappuccino: R79",
+  "venue": "motherland-woodstock",
+  "price": 79,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2027-01-02"
+ },
+ "binrashied-saltriver-family": {
+  "title": "Family combo: R399.90",
+  "venue": "bin-rashied-salt-river",
+  "price": 399.9,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": "2027-01-31",
+  "validFrom": "2026-12-01",
+  "checked": "2027-01-02"
  },
  "longsports-quarts": {
   "title": "Two Black Label quarts: R60",
@@ -7701,7 +7689,7 @@
   "to": null,
   "until": "2027-02-22",
   "validFrom": null,
-  "checked": "2026-12-31"
+  "checked": "2027-01-02"
  },
  "lookout-aperol": {
   "title": "Monday: two-for-one Aperol, 16:00 to 18:00",
@@ -7713,7 +7701,7 @@
   "to": "18:00",
   "until": "2027-02-22",
   "validFrom": null,
-  "checked": "2026-12-31"
+  "checked": "2027-01-02"
  },
  "simons-hh": {
   "title": "Friday happy hour: all drinks half price",
@@ -7725,7 +7713,7 @@
   "to": "19:00",
   "until": "2027-02-26",
   "validFrom": null,
-  "checked": "2026-12-31"
+  "checked": "2027-01-02"
  },
  "emilys-wednesday": {
   "title": "Wednesday: two courses, R280 a head",
@@ -7737,7 +7725,7 @@
   "to": null,
   "until": "2027-02-24",
   "validFrom": null,
-  "checked": "2026-12-31"
+  "checked": "2027-01-02"
  },
  "simons-pizza": {
   "title": "Wednesday: any wood-fired pizza, R125",
@@ -7797,7 +7785,7 @@
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-12-16"
+  "checked": "2027-01-01"
  },
  "sportsmans-sat": {
   "title": "Saturday: any two pizzas, R220",
@@ -7846,18 +7834,6 @@
   "until": null,
   "validFrom": null,
   "checked": null
- },
- "fatfish-fishchips": {
-  "title": "Tuesday and Thursday lunch: two fish and chips, R200",
-  "venue": "fat-fish-plett",
-  "price": 200,
-  "deal": null,
-  "days": "tue,thu",
-  "from": "12:00",
-  "to": "16:00",
-  "until": null,
-  "validFrom": null,
-  "checked": "2024-04-23"
  },
  "roadside-monday": {
   "title": "Monday breakfast and a cappuccino: R99",
@@ -7932,16 +7908,16 @@
   "checked": "2026-09-03"
  },
  "kepasa-taco-tuesday": {
-  "title": "Taco Tuesday with tequila: R99",
+  "title": "Taco Tuesday with a drink: R115",
   "venue": "ke-pasa",
-  "price": 99,
+  "price": 115,
   "deal": null,
   "days": "tue",
   "from": null,
   "to": null,
   "until": null,
   "validFrom": null,
-  "checked": "2026-08-11"
+  "checked": "2026-09-01"
  },
  "bella-valle-pizza": {
   "title": "Thursday: two classic pizzas, R199",
@@ -8039,6 +8015,78 @@
   "validFrom": null,
   "checked": "2026-10-30"
  },
+ "whale-monday": {
+  "title": "Monday: whale waffle and a milkshake, R98",
+  "venue": "waffling-whale",
+  "price": 98,
+  "deal": null,
+  "days": "mon",
+  "from": null,
+  "to": null,
+  "until": "2027-12-31",
+  "validFrom": null,
+  "checked": "2027-01-02"
+ },
+ "whale-tuesday": {
+  "title": "Tuesday: kids’ waffle and milkshake, R89",
+  "venue": "waffling-whale",
+  "price": 89,
+  "deal": null,
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": "2027-12-31",
+  "validFrom": null,
+  "checked": "2027-01-02"
+ },
+ "whale-wednesday": {
+  "title": "Wednesday: bacon and egg waffle with a cappuccino, R98",
+  "venue": "waffling-whale",
+  "price": 98,
+  "deal": null,
+  "days": "wed",
+  "from": null,
+  "to": null,
+  "until": "2027-12-31",
+  "validFrom": null,
+  "checked": "2027-01-02"
+ },
+ "whale-thursday": {
+  "title": "Thursday: chicken burger and chips, R80",
+  "venue": "waffling-whale",
+  "price": 80,
+  "deal": null,
+  "days": "thu",
+  "from": null,
+  "to": null,
+  "until": "2027-12-31",
+  "validFrom": null,
+  "checked": "2027-01-02"
+ },
+ "slops-oysters": {
+  "title": "Oyster and a glass of Tranquille: R80",
+  "venue": "slops-plett",
+  "price": 80,
+  "deal": null,
+  "days": "daily",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-12-14"
+ },
+ "dailygrind-breakfast": {
+  "title": "Two eggs, sourdough and a cappuccino: R65",
+  "venue": "daily-grind-plett",
+  "price": 65,
+  "deal": null,
+  "days": "mon,tue,wed,thu,fri,sat",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-10-26"
+ },
  "riverside-lunch": {
   "title": "Lunch on the river with a glass of wine: R135",
   "venue": "riverside-keurbooms",
@@ -8050,6 +8098,30 @@
   "until": null,
   "validFrom": null,
   "checked": "2026-11-19"
+ },
+ "feeding-toastie": {
+  "title": "Toastie Tuesday: chicken mayo with chips or salad, R75",
+  "venue": "feeding-station",
+  "price": 75,
+  "deal": null,
+  "days": "tue",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-03"
+ },
+ "feeding-curry": {
+  "title": "Meat-free Monday: vegan curry and rice, R130",
+  "venue": "feeding-station",
+  "price": 130,
+  "deal": null,
+  "days": "mon",
+  "from": null,
+  "to": null,
+  "until": null,
+  "validFrom": null,
+  "checked": "2026-11-02"
  },
  "moss-pensioners": {
   "title": "Pensioners’ breakfast and coffee: R99",
